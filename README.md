@@ -75,3 +75,7 @@ python3 tools/build_pages.py
 When CSS or JS changes, bump the `?v=` number in `index.html` first, then run it.
 
 The site is an installable app (`manifest.webmanifest`, `sw.js`, `js/pwa.js`).
+
+## Kannada and English
+
+The site reads in Kannada or English. `js/i18n.js` picks the language (from `?lang=kn` or `?lang=en`, then the reader's saved choice, then the browser's languages) and draws the language switch in the top bar. Page text is written in both languages, as `<span data-l="kn">` and `<span data-l="en">`, and the stylesheet shows the reader's one. Kannada forms of the poets' names, dates, genres and status come from `i18n.json` in the data folder; `tools/build_data.py` adds them to `js/data.js`.

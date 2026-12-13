@@ -1,8 +1,9 @@
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var KD = '೦೧೨೩೪೫೬೭೮೯';
-  var knNum = function (n) { return String(n).replace(/\d/g, function (d) { return KD[d]; }); };
+  var CK = window.CK || { lang: 'kn', t: function (k) { return k; }, num: String };
+  var T = CK.t, EN = CK.lang === 'en';
+  var knNum = CK.num;
   var PAGE = 12;
   var state = { q: '', period: 'any', type: 'any', status: 'any', shown: PAGE };
   var mapState = { kind: 'any', period: 'any', place: '' };
@@ -15,7 +16,7 @@
     if (s === 'reference') return 'reference';
     return 'attested';
   }
-  var STATUS = { extant: 'ಪಠ್ಯ ಉಳಿದಿದೆ', attested: 'ಉಲ್ಲೇಖ ಮಾತ್ರ', reference: 'ಆಕರ' };
+  var STATUS = { extant: T('st_extant'), attested: T('st_attested'), reference: T('st_reference') };
 
   // RFC 4180 CSV: quoted fields, doubled quotes, newlines inside quotes.
   function parseCSV(text) {
@@ -44,7 +45,21 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  var periodOf = function (v) { return CFG.periods.filter(function (x) { return x.value === v; })[0] || { kn: v, color: '#777' }; };
+  var periodOf = function (v) { return CFG.periods.filter(function (x) { return x.value === v; })[0] || { value: v, kn: v, color: '#777' }; };
+
+  // The same field in the reader's language: English from the catalogue, Kannada from the i18n columns.
+  function I(k) { return (CFG.i18n || {})[k] || {}; }
+  function perF(p, f) { return EN ? ((I('periods')[p.value] || {})[f] || p[f]) : p[f]; }
+  function perLabel(p) { return EN ? ((I('periods')[p.value] || {}).label || p.value) : p.kn; }
+  function typeL(t) { return EN ? (I('types')[t] || t) : (CFG.types[t] || t); }
+  function kindL(k) { return EN ? (I('kinds_en')[k] || PL.kinds[k]) : PL.kinds[k]; }
+  function placeL(p) { return EN ? p.en : p.kn; }
+  function fld(w, en, kn) { return EN ? w[en] : (w[kn] || w[en]); }
+  function author(w) { return fld(w, 'author_or_attribution', 'author_kn'); }
+  function wdate(w) { return fld(w, 'composition_date', 'date_kn'); }
+  function title(w) { return EN ? (w.title_roman || w.title_kannada) : (w.title_kannada || w.title_roman); }
+  function subtitle(w) { return w.title_roman && w.title_kannada ? (EN ? w.title_kannada : w.title_roman) : ''; }
+  var SUBLANG = EN ? 'kn' : 'en';
 
   // A rough year for ordering: a written year, else the middle of the named century.
   function yearOf(s) {
@@ -61,7 +76,7 @@
     var m = (s || '').match(/\b(\d{3,4})\b/);
     if (m) return knNum(m[1]);
     m = (s || '').match(/(\d{1,2})(?:st|nd|rd|th)/);
-    return m ? knNum(m[1]) + 'ನೇ ಶ.' : '';
+    return m ? (EN ? m[0] + ' c.' : knNum(m[1]) + T('century')) : '';
   }
 
   function placesOf(id) { return (PL.works[id] || []).map(function (p) { return { key: p[0], kind: p[1], place: PL.places[p[0]] }; }).filter(function (p) { return p.place; }); }
@@ -72,11 +87,11 @@
     var b = el('button', { type: 'button', 'class': 'cardbtn', 'data-id': w.id });
     var per = periodOf(w.period);
     b.style.setProperty('--era', per.color);
-    b.appendChild(el('span', { 'class': 'kind' }, (CFG.types[w.record_type] || w.record_type) + ' · ' + per.kn));
-    b.appendChild(el('span', { 'class': 'ttl' }, w.title_kannada || w.title_roman));
-    if (w.title_roman) b.appendChild(el('span', { 'class': 'roman', lang: 'en' }, w.title_roman));
-    var meta = [w.author_or_attribution, w.composition_date].filter(Boolean).join(' · ');
-    if (meta) b.appendChild(el('span', { 'class': 'meta', lang: 'en' }, meta));
+    b.appendChild(el('span', { 'class': 'kind' }, typeL(w.record_type) + ' · ' + perLabel(per)));
+    b.appendChild(el('span', { 'class': 'ttl', lang: EN && w.title_roman ? 'en' : 'kn' }, title(w)));
+    if (subtitle(w)) b.appendChild(el('span', { 'class': 'roman', lang: SUBLANG }, subtitle(w)));
+    var meta = [author(w), wdate(w)].filter(Boolean).join(' · ');
+    if (meta) b.appendChild(el('span', { 'class': 'meta' }, meta));
     var grp = statusGroup(w.survival_status);
     if (grp !== 'reference') b.appendChild(el('span', { 'class': 'status ' + grp }, STATUS[grp]));
     li.appendChild(b);
@@ -87,28 +102,28 @@
     var w = byId[id]; if (!w) return;
     var d = $('#dbody'), per = periodOf(w.period); d.textContent = '';
     d.style.setProperty('--era', per.color);
-    d.appendChild(el('p', { 'class': 'kind' }, (CFG.types[w.record_type] || w.record_type) + ' · ' + per.kn));
-    d.appendChild(el('h2', { id: 'dtitle' }, w.title_kannada || w.title_roman));
-    if (w.title_roman) d.appendChild(el('p', { 'class': 'roman', lang: 'en' }, w.title_roman));
+    d.appendChild(el('p', { 'class': 'kind' }, typeL(w.record_type) + ' · ' + perLabel(per)));
+    d.appendChild(el('h2', { id: 'dtitle' }, title(w)));
+    if (subtitle(w)) d.appendChild(el('p', { 'class': 'roman', lang: SUBLANG }, subtitle(w)));
     if (w.alternate_titles) d.appendChild(el('p', { 'class': 'alt' }, w.alternate_titles));
     var dl = el('dl');
-    [['ಕವಿ', w.author_or_attribution], ['ಕಾಲ', w.composition_date], ['ಪ್ರಕಾರ', w.genre],
-     ['ಭಾಷೆ', w.language && w.language !== 'Kannada' ? w.language : ''], ['ಸ್ಥಿತಿ', w.survival_status]].forEach(function (r) {
-      if (!r[1]) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', { lang: 'en' }, r[1]));
+    [[T('poet'), author(w)], [T('date'), wdate(w)], [T('genre'), fld(w, 'genre', 'genre_kn')],
+     [T('lang'), w.language && w.language !== 'Kannada' ? fld(w, 'language', 'language_kn') : ''], [T('survival'), fld(w, 'survival_status', 'status_kn')]].forEach(function (r) {
+      if (!r[1]) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1]));
     });
     var pl = placesOf(w.id);
     if (pl.length) {
-      dl.appendChild(el('dt', {}, 'ಸ್ಥಳ'));
+      dl.appendChild(el('dt', {}, T('place')));
       var dd = el('dd');
       pl.forEach(function (p) {
-        var a = el('button', { type: 'button', 'class': 'linkish', 'data-place': p.key }, p.place.kn + ' (' + PL.kinds[p.kind] + ')');
+        var a = el('button', { type: 'button', 'class': 'linkish', 'data-place': p.key }, placeL(p.place) + ' (' + kindL(p.kind) + ')');
         dd.appendChild(a);
       });
       dl.appendChild(dd);
     }
     d.appendChild(dl);
     if (w.notes) d.appendChild(el('p', { 'class': 'dnote', lang: 'en' }, w.notes));
-    var pg = el('a', { 'class': 'pagelink', href: '/works/' + w.id.toLowerCase() + '/' }, 'ಈ ಕೃತಿಯ ಪುಟ ತೆರೆಯಿರಿ');
+    var pg = el('a', { 'class': 'pagelink', href: '/works/' + w.id.toLowerCase() + '/' }, T('open_page'));
     d.appendChild(el('p', {}, '')).appendChild(pg);
     d.appendChild(el('p', { 'class': 'rid', lang: 'en' }, w.id));
     var dlg = $('#detail');
@@ -147,11 +162,11 @@
       if (state.q.trim()) shown.sort(function (a, b) { return b.s - a.s || a.n - b.n; });
       ul.textContent = '';
       shown.slice(0, state.shown).forEach(function (x) { ul.appendChild(x.it.node); });
-      $('#count').textContent = knNum(shown.length) + ' / ' + knNum(items.length) + ' ದಾಖಲೆಗಳು';
+      $('#count').textContent = knNum(shown.length) + ' / ' + knNum(items.length) + ' ' + T('records');
       $('#empty').hidden = shown.length > 0;
       var left = shown.length - state.shown;
       $('#more').hidden = left <= 0;
-      $('#more').textContent = 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ (' + knNum(Math.max(left, 0)) + ')';
+      $('#more').textContent = T('more') + ' (' + knNum(Math.max(left, 0)) + ')';
     }
     try {
       var u = new URL(location.href);
@@ -168,17 +183,17 @@
     var w = it.w, per = periodOf(w.period);
     var b = el('button', { type: 'button', 'class': 'pickcard', 'data-id': w.id });
     b.style.setProperty('--era', per.color);
-    b.appendChild(el('span', { 'class': 'big' }, w.title_kannada));
-    b.appendChild(el('span', { 'class': 'roman', lang: 'en' }, w.title_roman));
-    b.appendChild(el('span', { 'class': 'meta', lang: 'en' }, [w.author_or_attribution, w.composition_date].filter(Boolean).join(' · ')));
-    b.appendChild(el('span', { 'class': 'kind' }, per.kn + ' · ' + (w.genre || '')));
+    b.appendChild(el('span', { 'class': 'big' }, title(w)));
+    if (subtitle(w)) b.appendChild(el('span', { 'class': 'roman', lang: SUBLANG }, subtitle(w)));
+    b.appendChild(el('span', { 'class': 'meta' }, [author(w), wdate(w)].filter(Boolean).join(' · ')));
+    b.appendChild(el('span', { 'class': 'kind' }, perLabel(per) + ' · ' + (fld(w, 'genre', 'genre_kn') || '')));
     box.appendChild(b);
   }
 
   function buildHome(rows) {
     var quick = $('#quick');
     (CFG.featured || []).forEach(function (f) {
-      var b = el('button', { type: 'button', 'class': 'chip' }, f[0]);
+      var b = el('button', { type: 'button', 'class': 'chip' }, EN ? (I('featured_en')[f[0]] || f[0]) : f[0]);
       b.addEventListener('click', function () { setQuery(f[1]); });
       quick.appendChild(b);
     });
@@ -189,8 +204,8 @@
       placesOf(w.id).forEach(function (p) { placesUsed[p.key] = 1; });
     });
     var stats = $('#stats');
-    [[knNum(rows.length), 'ದಾಖಲೆಗಳು', null], [knNum(extant), 'ಪಠ್ಯ ಉಳಿದ ಕೃತಿಗಳು', 'extant'],
-     [knNum(Object.keys(authors).length) + '+', 'ಕವಿಗಳು', null], [knNum(Object.keys(placesUsed).length), 'ನಕ್ಷೆಯ ಸ್ಥಳಗಳು', 'map']].forEach(function (s) {
+    [[knNum(rows.length), T('s_records'), null], [knNum(extant), T('s_extant'), 'extant'],
+     [knNum(Object.keys(authors).length) + '+', T('s_poets'), null], [knNum(Object.keys(placesUsed).length), T('s_places'), 'map']].forEach(function (s) {
       var li = el('li'), b = el('button', { type: 'button', 'class': 'stat' });
       b.appendChild(el('strong', {}, s[0])); b.appendChild(el('span', {}, s[1]));
       b.addEventListener('click', function () {
@@ -206,20 +221,20 @@
       if (!n) return;
       var li = el('li'), b = el('button', { type: 'button', 'class': 'eratile' });
       b.style.setProperty('--era', p.color);
-      b.appendChild(el('span', { 'class': 'yrs' }, p.years));
-      b.appendChild(el('strong', {}, p.name));
-      b.appendChild(el('span', { 'class': 'n' }, knNum(n) + ' ದಾಖಲೆಗಳು'));
+      b.appendChild(el('span', { 'class': 'yrs' }, perF(p, 'years')));
+      b.appendChild(el('strong', {}, perF(p, 'name')));
+      b.appendChild(el('span', { 'class': 'n' }, knNum(n) + ' ' + T('records')));
       b.addEventListener('click', function () { allMode = false; state.period = p.value; state.shown = PAGE; render(); });
       li.appendChild(b); tiles.appendChild(li);
     });
     var present = function (field) { var s = {}; rows.forEach(function (r) { s[r[field]] = 1; }); return s; };
     var per = present('period'), typ = present('record_type');
     var again = function () { allMode = false; state.shown = PAGE; render(); };
-    pillRow($('#periods'), [{ k: 'any', label: 'ಎಲ್ಲ ಕಾಲ' }].concat(CFG.periods.filter(function (p) { return per[p.value]; })
-      .map(function (p) { return { k: p.value, label: p.kn, title: p.value, color: p.color }; })), state, 'period', again);
-    pillRow($('#types'), [{ k: 'any', label: 'ಎಲ್ಲ ಬಗೆ' }].concat(Object.keys(CFG.types).filter(function (t) { return typ[t]; })
-      .map(function (t) { return { k: t, label: CFG.types[t], title: t }; })), state, 'type', again);
-    pillRow($('#status'), [{ k: 'any', label: 'ಎಲ್ಲ ಸ್ಥಿತಿ' }, { k: 'extant', label: STATUS.extant, title: 'Text survives' },
+    pillRow($('#periods'), [{ k: 'any', label: T('all_periods') }].concat(CFG.periods.filter(function (p) { return per[p.value]; })
+      .map(function (p) { return { k: p.value, label: perLabel(p), title: p.value, color: p.color }; })), state, 'period', again);
+    pillRow($('#types'), [{ k: 'any', label: T('all_types') }].concat(Object.keys(CFG.types).filter(function (t) { return typ[t]; })
+      .map(function (t) { return { k: t, label: typeL(t), title: t }; })), state, 'type', again);
+    pillRow($('#status'), [{ k: 'any', label: T('all_status') }, { k: 'extant', label: STATUS.extant, title: 'Text survives' },
       { k: 'attested', label: STATUS.attested, title: 'Attested or reported; text to locate or verify' }], state, 'status', again);
     surprise();
   }
@@ -229,10 +244,10 @@
   function renderAll() {
     var ul = $('#cards'); ul.textContent = '';
     items.slice(0, state.shown).forEach(function (it) { ul.appendChild(it.node); });
-    $('#count').textContent = knNum(items.length) + ' ದಾಖಲೆಗಳು';
+    $('#count').textContent = knNum(items.length) + ' ' + T('records');
     $('#empty').hidden = true;
     var left = items.length - state.shown; $('#more').hidden = left <= 0;
-    $('#more').textContent = 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ (' + knNum(Math.max(left, 0)) + ')';
+    $('#more').textContent = T('more') + ' (' + knNum(Math.max(left, 0)) + ')';
   }
 
   // ---------- Timeline ----------
@@ -247,23 +262,23 @@
       var mk = el('div', { 'class': 'tl-marker' }); mk.appendChild(el('div', { 'class': 'tl-dot' })); mk.appendChild(el('div', { 'class': 'tl-line' }));
       era.appendChild(mk);
       var body = el('div', { 'class': 'tl-body' });
-      body.appendChild(el('span', { 'class': 'tl-badge' }, p.years));
-      body.appendChild(el('h2', {}, p.name));
-      body.appendChild(el('p', { 'class': 'tl-desc' }, p.desc + ' (' + knNum(ws.length) + ' ದಾಖಲೆಗಳು)'));
+      body.appendChild(el('span', { 'class': 'tl-badge' }, perF(p, 'years')));
+      body.appendChild(el('h2', {}, perF(p, 'name')));
+      body.appendChild(el('p', { 'class': 'tl-desc' }, perF(p, 'desc') + ' (' + knNum(ws.length) + ' ' + T('records') + ')'));
       var row = el('div', { 'class': 'tl-works' });
       ws.forEach(function (x, j) {
         var w = x.w, grp = statusGroup(w.survival_status);
-        var b = el('button', { type: 'button', 'class': 'tl-chip ' + grp, 'data-id': w.id, title: w.title_roman });
+        var b = el('button', { type: 'button', 'class': 'tl-chip ' + grp, 'data-id': w.id, title: subtitle(w) || title(w) });
         if (j >= 10) b.classList.add('extra');
         var yl = yearLabel(w.composition_date);
         if (yl) b.appendChild(el('span', { 'class': 'y' }, yl));
-        b.appendChild(el('span', { 'class': 't' }, w.title_kannada || w.title_roman));
-        if (w.author_or_attribution) b.appendChild(el('span', { 'class': 'a', lang: 'en' }, w.author_or_attribution.replace(/\s*\(.*$/, '')));
+        b.appendChild(el('span', { 'class': 't' }, title(w)));
+        if (author(w)) b.appendChild(el('span', { 'class': 'a' }, author(w).replace(/\s*\(.*$/, '')));
         row.appendChild(b);
       });
       if (ws.length > 10) {
-        var more = el('button', { type: 'button', 'class': 'tl-more' }, '+' + knNum(ws.length - 10) + ' ಇನ್ನಷ್ಟು');
-        more.addEventListener('click', function () { row.classList.toggle('open'); more.textContent = row.classList.contains('open') ? 'ಕಡಿಮೆ ತೋರಿಸಿ' : '+' + knNum(ws.length - 10) + ' ಇನ್ನಷ್ಟು'; });
+        var more = el('button', { type: 'button', 'class': 'tl-more' }, '+' + knNum(ws.length - 10) + ' ' + T('more_n'));
+        more.addEventListener('click', function () { row.classList.toggle('open'); more.textContent = row.classList.contains('open') ? T('less') : '+' + knNum(ws.length - 10) + ' ' + T('more_n'); });
         body.appendChild(row); body.appendChild(more);
       } else body.appendChild(row);
       era.appendChild(body);
@@ -275,7 +290,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   function sv(tag, attrs) { var e = document.createElementNS(SVGNS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
   function proj(lat, lon) { return [(lon - MAP.lon0) * MAP.k * MAP.cos, (MAP.lat1 - lat) * MAP.k]; }
-  var KINDCOL = { seen: '#8B4513', created: '#2E4057', home: '#CD5C5C' };
+  var KINDCOL = { seen: '#1a1a1a', created: '#6b6b6b', home: '#ffffff' };
 
   function buildMap(rows) {
     var svg = $('#mapsvg');
@@ -284,10 +299,10 @@
     Object.keys(MAP.states).forEach(function (k) { g.appendChild(sv('path', { d: MAP.states[k], 'class': 'st' + (k === 'ka' ? ' ka' : '') })); });
     svg.appendChild(g);
     svg.appendChild(sv('g', { id: 'dots' }));
-    pillRow($('#mapkinds'), [{ k: 'any', label: 'ಎಲ್ಲ ಸ್ಥಳಗಳು' }].concat(Object.keys(PL.kinds).map(function (k) { return { k: k, label: PL.kinds[k], color: KINDCOL[k] }; })), mapState, 'kind', drawDots);
+    pillRow($('#mapkinds'), [{ k: 'any', label: T('all_places') }].concat(Object.keys(PL.kinds).map(function (k) { return { k: k, label: kindL(k), color: KINDCOL[k] }; })), mapState, 'kind', drawDots);
     var per = {}; rows.forEach(function (r) { per[r.period] = 1; });
-    pillRow($('#mapperiods'), [{ k: 'any', label: 'ಎಲ್ಲ ಕಾಲ' }].concat(CFG.periods.filter(function (p) { return per[p.value] && p.value !== 'Research references'; })
-      .map(function (p) { return { k: p.value, label: p.kn, color: p.color }; })), mapState, 'period', drawDots);
+    pillRow($('#mapperiods'), [{ k: 'any', label: T('all_periods') }].concat(CFG.periods.filter(function (p) { return per[p.value] && p.value !== 'Research references'; })
+      .map(function (p) { return { k: p.value, label: perLabel(p), color: p.color }; })), mapState, 'period', drawDots);
     Array.prototype.forEach.call($('#mapkinds').children, function (b) { if (b.getAttribute('data-k') !== 'any') b.classList.add('swatch'); });
     drawDots();
   }
@@ -313,9 +328,9 @@
       var r = 6 + Math.sqrt(gr.works.length) * 3.2;
       var g = sv('g', { 'class': 'dot' + (mapState.place === k ? ' on' : ''), tabindex: '0', role: 'button', 'data-place': k });
       g.appendChild(sv('circle', { cx: xy[0].toFixed(1), cy: xy[1].toFixed(1), r: r.toFixed(1), fill: KINDCOL[main] }));
-      var t = sv('text', { x: (xy[0] + r + 3).toFixed(1), y: (xy[1] + 4).toFixed(1) }); t.textContent = gr.place.kn.replace(/\s*\(.*$/, '');
+      var t = sv('text', { x: (xy[0] + r + 3).toFixed(1), y: (xy[1] + 4).toFixed(1) }); t.textContent = placeL(gr.place).replace(/\s*\(.*$/, '');
       if (gr.works.length > 1 || mapState.place === k) g.appendChild(t);
-      var tt = sv('title'); tt.textContent = gr.place.kn + ': ' + knNum(gr.works.length); g.appendChild(tt);
+      var tt = sv('title'); tt.textContent = placeL(gr.place) + ': ' + knNum(gr.works.length); g.appendChild(tt);
       dots.appendChild(g);
     });
     if (mapState.place && !groups[mapState.place]) mapState.place = '';
@@ -324,27 +339,27 @@
   function side(groups, keys) {
     var s = $('#mapside'); s.textContent = '';
     if (!mapState.place) {
-      s.appendChild(el('h2', {}, 'ಸ್ಥಳಗಳು'));
-      if (!keys.length) { s.appendChild(el('p', { 'class': 'fine' }, 'ಈ ಆಯ್ಕೆಗೆ ಯಾವ ಸ್ಥಳವೂ ಇಲ್ಲ.')); return; }
+      s.appendChild(el('h2', {}, T('places')));
+      if (!keys.length) { s.appendChild(el('p', { 'class': 'fine' }, T('no_places'))); return; }
       var ul = el('ul', { 'class': 'plist' });
       keys.forEach(function (k) {
-        var li = el('li'), b = el('button', { type: 'button', 'class': 'linkish', 'data-place': k }, groups[k].place.kn);
+        var li = el('li'), b = el('button', { type: 'button', 'class': 'linkish', 'data-place': k }, placeL(groups[k].place));
         li.appendChild(b); li.appendChild(el('span', { 'class': 'n' }, knNum(groups[k].works.length))); ul.appendChild(li);
       });
       s.appendChild(ul);
       return;
     }
     var gr = groups[mapState.place];
-    var back = el('button', { type: 'button', 'class': 'linkish back' }, '← ಎಲ್ಲ ಸ್ಥಳಗಳು');
+    var back = el('button', { type: 'button', 'class': 'linkish back' }, '← ' + T('all_places'));
     back.addEventListener('click', function () { mapState.place = ''; drawDots(); });
     s.appendChild(back);
-    s.appendChild(el('h2', {}, gr.place.kn));
-    s.appendChild(el('p', { 'class': 'roman', lang: 'en' }, gr.place.en));
+    s.appendChild(el('h2', {}, placeL(gr.place)));
+    s.appendChild(el('p', { 'class': 'roman', lang: SUBLANG }, EN ? gr.place.kn : gr.place.en));
     var ul2 = el('ul', { 'class': 'wlist' });
     gr.works.forEach(function (x) {
-      var li = el('li'), b = el('button', { type: 'button', 'class': 'linkish', 'data-id': x.w.id }, x.w.title_kannada || x.w.title_roman);
+      var li = el('li'), b = el('button', { type: 'button', 'class': 'linkish', 'data-id': x.w.id }, title(x.w));
       li.appendChild(b);
-      li.appendChild(el('span', { 'class': 'k k-' + x.kind }, PL.kinds[x.kind]));
+      li.appendChild(el('span', { 'class': 'k k-' + x.kind }, kindL(x.kind)));
       ul2.appendChild(li);
     });
     s.appendChild(ul2);
@@ -369,9 +384,10 @@
       return {
         w: w, node: card(w), prep: KS.prepare([
           { text: [w.title_kannada, w.title_roman, w.alternate_titles].join(' '), weight: 3 },
-          { text: w.author_or_attribution, weight: 2 },
+          { text: [w.author_or_attribution, w.author_kn].join(' '), weight: 2 },
           { text: [w.genre, w.record_type, cfg.types[w.record_type] || '', w.period, periodOf(w.period).kn, w.composition_date,
-            w.language, w.survival_status, w.notes, w.id].concat(pl).join(' '), weight: 1 }
+            w.language, w.survival_status, w.notes, w.id, w.genre_kn, w.date_kn, w.status_kn, w.language_kn, (I('types')[w.record_type] || ''),
+            ((I('periods')[w.period] || {}).name || '')].concat(pl).join(' '), weight: 1 }
         ])
       };
     });
@@ -406,7 +422,7 @@
     route(); render();
   }
 
-  function fail() { var e = $('#empty'); $('#results').hidden = false; e.hidden = false; e.textContent = 'ಕೃತಿಗಳ ಪಟ್ಟಿ ತೆರೆಯಲಾಗಲಿಲ್ಲ.'; }
+  function fail() { var e = $('#empty'); $('#results').hidden = false; e.hidden = false; e.textContent = T('fail'); }
   var D = window.PORTAL_DATA;
   if (D) start(D.cfg, D.rows || parseCSV(D.csv), D.places, D.map);
   else fail();

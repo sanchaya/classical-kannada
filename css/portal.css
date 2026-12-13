@@ -1,4 +1,4 @@
-:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e8e8e8; --soft:#f4f4f4; }
+:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e8e8e8; --soft:#f6f5f1; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 110px; }

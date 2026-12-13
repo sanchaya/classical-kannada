@@ -1,4 +1,4 @@
-// Built by tools/build_pages.py. Pages: network first, then the saved copy. Files: saved copy first.
+// Built by tools/build_pages.py. Pages and the text index: network first, then the saved copy. Other files: saved copy first.
 var CACHE = 'cks-__VERSION__';
 var SHELL = __SHELL__;
 self.addEventListener('install', function (e) {
@@ -12,11 +12,13 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  if (r.mode === 'navigate') {
+  // Navigation and the full-text search index (texts/idx/*.json): network first, saved copy when offline.
+  if (r.mode === 'navigate' || new URL(r.url).pathname.indexOf('/texts/idx/') === 0) {
     e.respondWith(fetch(r).then(function (res) {
-      var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); return res;
+      if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); }
+      return res;
     }).catch(function () {
-      return caches.match(r).then(function (m) { return m || caches.match('/'); });
+      return caches.match(r).then(function (m) { return m || (r.mode === 'navigate' ? caches.match('/') : Response.error()); });
     }));
     return;
   }
