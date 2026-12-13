@@ -143,7 +143,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 
 /* metre marks: U (laghu) or — (guru) over each syllable, and the metre's name */
 .rd ruby.rd-sy { ruby-position: over; }
-.rd ruby.rd-sy rt { font-size: .5em; line-height: 1; color: var(--mu, var(--mute)); font-family: system-ui, sans-serif; letter-spacing: 0; user-select: none; }
+.rd ruby.rd-sy rt { font-size: .5em; line-height: 1; color: var(--mu, var(--mute)); font-family: system-ui, sans-serif; letter-spacing: 0; user-select: none; position: relative; top: -.45em; }
 .rd ruby.rd-G rt { color: var(--fg); font-weight: 700; }
 .rd[data-metre="on"] .rd-cols { line-height: 2.4; }
 .rd[data-metre="on"][data-lh="compact"] .rd-cols { line-height: 2.05; }
