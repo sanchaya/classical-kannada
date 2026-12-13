@@ -219,6 +219,7 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
   .quick::-webkit-scrollbar { display: none; }
   .quick .chip { flex: none; }
   #intro { display: flex; flex-direction: column; }
+  #intro > * { margin-left: 0; margin-right: 0; width: 100%; }
   #intro .ckline { order: 1; margin-top: 14px; }
   #intro .surprise:not(.ckline) { order: 2; }
   #intro .stats { order: 3; }

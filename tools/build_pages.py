@@ -90,7 +90,7 @@ def topbar(cur):
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', B(t, te)) for h, k, t, te in tabs)
     return ['<div class="stick"><div class="stick-in"><header class="top"><div class="brand">'
             '<a class="logo" href="/" aria-label="%s"><img src="/img/logo.png" alt="%s" height="40"></a>'
-            '<a class="projname" href="/" aria-label="%s"><span class="pn-full">%s</span><span class="pn-short" aria-hidden="true">%s</span></a></div></header>' % (B('ಮುಖಪುಟ', 'Home'), B('ಸಂಚಯ', 'Sanchaya'), B(NAME, NAME_EN), B(NAME, NAME_EN), B('ಅಭಿಜಾತ ಕನ್ನಡ', 'Classical Kannada')),
+            '<a class="projname" href="/"><span class="pn-full">%s</span><span class="pn-short">%s</span></a></div></header>' % (B('ಮುಖಪುಟ', 'Home'), B('ಸಂಚಯ', 'Sanchaya'), B(NAME, NAME_EN), B('ಅಭಿಜಾತ ಕನ್ನಡ', 'Classical Kannada')),
             '<nav class="tabs" aria-label="%s">%s</nav>' % (B('ವಿಭಾಗಗಳು', 'Sections'), nav),
             '<nav class="langs" data-langs aria-label="%s"></nav></div></div>' % B('ಭಾಷೆ', 'Language')]
 
