@@ -123,3 +123,20 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rd-about { margin: 10px 0; font-size: .88rem; }
 .rd-about summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .rd-about p { margin: .5em 0; color: var(--mu); }
+/* Read aloud */
+.rd-tts { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-bottom: 1px solid var(--ln); background: var(--bg); }
+.rd-tts[hidden] { display: none; }
+.rd-tts-st { flex: 1; min-width: 0; font-size: .9rem; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-tts-sl { display: flex; align-items: center; gap: 4px; font-size: .85rem; color: var(--mu); }
+.rd-tts-sp { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--ln); border-radius: 8px; padding: 4px 6px; min-height: 36px; }
+.rd-tts-pp { font-size: 1.05rem; }
+.rd-tts-msg { align-items: flex-start; }
+.rd-tts-note { flex: 1; font-size: .88rem; line-height: 1.5; max-height: 40vh; overflow: auto; }
+.rd-tts-note p { margin: 4px 0; }
+.rd-tts-note p:first-child { font-weight: 600; }
+.rd-speak { background: var(--hl); box-shadow: inset 3px 0 0 var(--fg); }
+@media (max-width: 420px) { .rd-tts-sw { display: none; } }
+/* The site's bottom bar, kept under the page-turn bar while reading */
+.rd-foot { flex: none; }
+.rd-foot:empty { display: none; }
+.rd .rd-foot .supportbar { position: relative; z-index: auto; }

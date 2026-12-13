@@ -42,7 +42,15 @@
     exp: ['ರಫ್ತು', 'Export'], imp: ['ಆಮದು', 'Import'], imported: ['ಆಮದಾಯಿತು', 'Imported'], bad: ['ಈ ಕಡತವನ್ನು ಓದಲಾಗಲಿಲ್ಲ', 'That file could not be read'],
     stanza: ['ಪದ್ಯ', 'stanza'], keys: ['← → ಪುಟ ತಿರುಗಿಸಿ · Esc ಮುಚ್ಚಿ', '← → turn pages · Esc closes'],
     fmt: ['ರೂಪ', 'Style'], acc: ['ನೋಡಿದ ದಿನ', 'accessed'], site: ['ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ', 'Classical Kannada Sanchaya'],
-    work: ['ಕೃತಿ', 'Work'], tools: ['ಓದುವ ಸಾಧನಗಳು', 'Reading tools']
+    work: ['ಕೃತಿ', 'Work'], tools: ['ಓದುವ ಸಾಧನಗಳು', 'Reading tools'],
+    listen: ['ಓದಿ ಕೇಳಿಸಿ', 'Read aloud'], play: ['ಓದು', 'Play'], pause: ['ತಡೆ', 'Pause'], speed: ['ವೇಗ', 'Speed'],
+    from_here: ['ಇಲ್ಲಿಂದ ಕೇಳಿ', 'Listen from here'], paused: ['ನಿಂತಿದೆ', 'Paused'], t_end: ['ಕೃತಿ ಮುಗಿಯಿತು', 'End of the work'],
+    t_err: ['ಓದುವುದು ನಿಂತುಹೋಯಿತು. ಮತ್ತೆ ಒತ್ತಿ.', 'Reading stopped. Press play to try again.'],
+    nospeech: ['ಈ ಬ್ರೌಸರ್ ಪಠ್ಯವನ್ನು ಓದಿ ಹೇಳಲಾರದು.', 'This browser cannot read text aloud.'],
+    novoice: ['ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಹಾಗಾಗಿ ಓದಿ ಹೇಳಲಾಗುತ್ತಿಲ್ಲ. ಬೇರೆ ಭಾಷೆಯ ಧ್ವನಿಯಲ್ಲಿ ಕನ್ನಡವನ್ನು ಓದಿಸುವುದಿಲ್ಲ.', 'This device has no Kannada voice, so the text cannot be read aloud. It will not be read in another language\u2019s voice.'],
+    nv_android: ['ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್: ಸೆಟ್ಟಿಂಗ್ಸ್ › ಸಿಸ್ಟಮ್ › ಭಾಷೆಗಳು › ಪಠ್ಯದಿಂದ ಧ್ವನಿ (Text-to-speech) › Speech Services by Google › ಧ್ವನಿ ಮಾಹಿತಿ ಸೇರಿಸಿ › ಕನ್ನಡ. ಆಮೇಲೆ ಈ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ. ಫೋನಿಗೆ ತಕ್ಕಂತೆ ಹೆಸರುಗಳು ಸ್ವಲ್ಪ ಬೇರೆ ಇರಬಹುದು.', 'Android phone: Settings › System › Languages › Text-to-speech output › Speech Services by Google › Install voice data › Kannada, then open this page again. The names can differ a little from phone to phone.'],
+    nv_desk: ['ಕಂಪ್ಯೂಟರ್: Microsoft Edge ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿಗಳು ಮೊದಲೇ ಇವೆ.', 'Computer: the Microsoft Edge browser comes with Kannada voices.'],
+    nv_ios: ['ಐಫೋನ್, ಐಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿರಬಹುದು.', 'iPhone and iPad may not offer a Kannada voice yet.']
   };
   function L(k) { var s = S[k]; return s ? s[EN ? 1 : 0] : k; }
   function num(n) { return window.CK ? CK.num(n) : String(n); }
@@ -408,7 +416,7 @@
     }
 
     // ---------- the reader ----------
-    var rd = null, siteIn = null, siteParts = [], view, cols, posEl, bar2, prog, titleEl, partNow = -1, page = 0, pages = 1, step = 1, picked = null, actBar, opener = null, layoutTimer, closedAt = 0;
+    var rd = null, siteIn = null, footIn = null, siteParts = [], ttsBar, ttsBtn, view, cols, posEl, bar2, prog, titleEl, partNow = -1, page = 0, pages = 1, step = 1, picked = null, actBar, opener = null, layoutTimer, closedAt = 0;
 
     function build() {
       titleEl = el('h2', { id: 'rd-title', text: TITLE });
@@ -416,6 +424,8 @@
       var bc = btn(L('contents'), { 'class': 'rd-ib', onclick: showContents }, [el('span', { 'aria-hidden': 'true', text: '☰' })]);
       var bs = btn(L('settings'), { 'class': 'rd-ib rd-aa', onclick: showSettings }, [el('span', { 'aria-hidden': 'true', text: 'Aa' })]);
       var bm = btn(L('mylist'), { 'class': 'rd-ib', onclick: function () { openSaved(rd); } }, [el('span', { 'aria-hidden': 'true', text: '☆' })]);
+      ttsBtn = btn(L('listen'), { 'class': 'rd-ib', 'aria-pressed': 'false', onclick: function () { if (ttsBar.hidden) ttsOpen(); else ttsClose(); } }, [el('span', { 'aria-hidden': 'true', text: '🔊' })]);
+      ttsBar = el('div', { 'class': 'rd-tts', role: 'region', 'aria-label': L('listen'), hidden: true });
       cols = el('div', { 'class': 'rd-cols', lang: 'kn' });
       view = el('div', { 'class': 'rd-view' }, [cols]);
       var pv = btn(L('prev'), { 'class': 'rd-nav rd-prev', onclick: function () { turn(-1); } }, [el('span', { 'aria-hidden': 'true', text: '‹' })]);
@@ -425,10 +435,11 @@
       actBar = el('div', { 'class': 'rd-act', role: 'toolbar', 'aria-label': L('tools'), hidden: true });
       bar2 = el('div', { 'class': 'rd-bot' }, [pv, posEl, nx]);
       siteIn = el('div', { 'class': 'stick-in' });
+      footIn = el('div', { 'class': 'rd-foot' });
       rd = el('div', { 'class': 'rd', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rd-title' }, [
         el('div', { 'class': 'stick rd-site' }, [siteIn]),
-        el('div', { 'class': 'rd-top' }, [x, titleEl, el('div', { 'class': 'rd-tbtn' }, [bc, bm, bs])]),
-        prog, view, actBar, bar2,
+        el('div', { 'class': 'rd-top' }, [x, titleEl, el('div', { 'class': 'rd-tbtn' }, [ttsBtn, bc, bm, bs])]),
+        prog, ttsBar, view, actBar, bar2, footIn,
         el('p', { 'class': 'rd-sr', text: L('keys') })
       ]);
       document.body.appendChild(rd);
@@ -454,6 +465,7 @@
       view.addEventListener('scroll', function () { if (cfg.layout === 'scroll') { clearTimeout(layoutTimer); layoutTimer = setTimeout(remember, 300); posScroll(); } });
       window.addEventListener('resize', function () { if (rd && !rd.hidden) { clearTimeout(layoutTimer); layoutTimer = setTimeout(function () { relayout(); }, 120); } });
       window.addEventListener('popstate', function () { if (rd && !rd.hidden && !(history.state && history.state.rd)) close(true); });
+      if (window.speechSynthesis && speechSynthesis.getVoices) try { speechSynthesis.getVoices(); } catch (e) {}
       applyCfg();
     }
 
@@ -492,6 +504,10 @@
       }
       cols.innerHTML = h.join('');
       cols.setAttribute('aria-label', p.title);
+      if (tts.i >= 0 && blocks[tts.i]) {
+        if (blocks[tts.i].part !== pi) { if (tts.playing) ttsPause(); }
+        else ttsMark(cols.querySelector('[data-id="' + blocks[tts.i].id + '"]'));
+      }
     }
 
     function measure() {
@@ -600,6 +616,7 @@
       } }, [el('span', { 'aria-hidden': 'true', text: '☆' }), document.createTextNode(' ' + (s ? L('saved') : L('save')))]);
       actBar.appendChild(el('span', { 'class': 'rd-actl', text: label }));
       actBar.appendChild(star);
+      actBar.appendChild(btn(L('from_here'), { 'class': 'rd-small', onclick: function () { unpick(); ttsOpen(b.i); } }, [el('span', { 'aria-hidden': 'true', text: '▶' }), document.createTextNode(' ' + L('from_here'))]));
       actBar.appendChild(btn(L('note'), { 'class': 'rd-small', onclick: function () { noteFor(b, node, label); } }, [el('span', { 'aria-hidden': 'true', text: '✎' }), document.createTextNode(' ' + L('note'))]));
       actBar.appendChild(btn(L('cite'), { 'class': 'rd-small', onclick: function () { cite(b); } }));
       var lk = btn(L('link'), { 'class': 'rd-small', onclick: function () { copyText(BASE + PATH + '#' + b.id, lk); } });
@@ -712,18 +729,137 @@
       sh.box.classList.add('rd-side');
     }
 
-    // The site's own top bar (logo, name, language) stays at the top while reading.
+    // The site's own top bar (logo, name, language) and its bottom bar stay in view while reading.
     function siteBar(show) {
       if (show) {
         siteParts = [];
-        ['.stick .top', '.stick .langs'].forEach(function (q) {
-          var n = document.querySelector(q);
-          if (n && !siteIn.contains(n)) { siteParts.push([n, n.parentNode, n.nextSibling]); siteIn.appendChild(n); }
+        [['.stick .top', siteIn], ['.stick .langs', siteIn], ['.supportbar', footIn]].forEach(function (q) {
+          var n = document.querySelector(q[0]);
+          if (n && !rd.contains(n)) { siteParts.push([n, n.parentNode, n.nextSibling]); q[1].appendChild(n); }
         });
       } else {
         siteParts.slice().reverse().forEach(function (p) { p[1].insertBefore(p[0], p[2] && p[2].parentNode === p[1] ? p[2] : null); });
         siteParts = [];
       }
+    }
+
+    // ---------- read aloud, with the device's own Kannada voice ----------
+    var tts = { i: -1, playing: false, voice: null, seq: 0, chunks: [], j: 0, node: null };
+    var RATES = [0.75, 1, 1.25, 1.5];
+    var rate = +get('ck-tts-rate', 1); if (RATES.indexOf(rate) < 0) rate = 1;
+    function knVoice() {
+      var vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+      var kn = vs.filter(function (v) { return /^kn([-_]|$)/i.test(v.lang || ''); });
+      return { any: vs.length > 0, v: kn.filter(function (v) { return v['default']; })[0] || kn[0] || null };
+    }
+    function findVoice(cb) {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return cb(null, 'nospeech');
+      var r = knVoice();
+      if (r.v || r.any) return cb(r.v, r.v ? null : 'novoice');
+      var done = false;
+      function fin() { if (done) return; done = true; var x = knVoice(); cb(x.v, x.v ? null : 'novoice'); }
+      try { speechSynthesis.addEventListener('voiceschanged', fin); } catch (e) {}
+      setTimeout(fin, 1500);
+    }
+    function clean(t) { return t.replace(/॥\s*[೦-೯0-9]*\s*॥?/g, ' ').replace(/[|“”"]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+    // Short pieces: some browsers stop a long utterance part way.
+    function chunk(b) {
+      var out = [], cur = '';
+      b.lines.forEach(function (ln) {
+        ln = clean(ln); if (!ln) return;
+        if (cur && (cur + ' ' + ln).length > 220) { out.push(cur); cur = ln; } else cur = cur ? cur + ' ' + ln : ln;
+        while (cur.length > 260) { var k = cur.lastIndexOf(' ', 220); if (k < 80) k = 220; out.push(cur.slice(0, k)); cur = cur.slice(k).trim(); }
+      });
+      if (cur) out.push(cur);
+      return out;
+    }
+    function ttsMark(n) {
+      if (tts.node && tts.node !== n) tts.node.classList.remove('rd-speak');
+      tts.node = n || null; if (n) { n.classList.add('rd-speak'); n.classList.remove('rd-target'); }
+    }
+    function ttsLabel(b) { return b.h ? b.lines.join(' ') : (b.head ? b.head + ' · ' : '') + L('stanza') + ' ' + num(b.n); }
+    function ttsDraw(msg) {
+      ttsBar.textContent = '';
+      if (msg) {
+        ttsBar.classList.add('rd-tts-msg');
+        var box = el('div', { 'class': 'rd-tts-note' }, [el('p', { text: L(msg) })]);
+        if (msg === 'novoice') ['nv_android', 'nv_desk', 'nv_ios'].forEach(function (k) { box.appendChild(el('p', { text: L(k) })); });
+        ttsBar.appendChild(box);
+        ttsBar.appendChild(btn(L('close'), { 'class': 'rd-ib', onclick: ttsClose }, [el('span', { 'aria-hidden': 'true', text: '✕' })]));
+        return;
+      }
+      ttsBar.classList.remove('rd-tts-msg');
+      var pb = btn(tts.playing ? L('pause') : L('play'), { 'class': 'rd-ib rd-tts-pp', onclick: function () { if (tts.playing) ttsPause(); else ttsPlay(); } }, [el('span', { 'aria-hidden': 'true', text: tts.playing ? '⏸' : '▶' })]);
+      var st = el('span', { 'class': 'rd-tts-st', lang: 'kn', 'aria-live': 'off', text: tts.i >= 0 ? ttsLabel(blocks[tts.i]) + (tts.playing ? '' : ' · ' + L('paused')) : L('listen') });
+      var sel = el('select', { 'aria-label': L('speed'), 'class': 'rd-tts-sp' });
+      RATES.forEach(function (r) { var o = el('option', { value: String(r), text: (EN ? String(r) : num(r)) + '×' }); if (r === rate) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener('change', function () { rate = +sel.value; put('ck-tts-rate', rate); if (tts.playing) { tts.seq++; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(function () { speakChunk(); }, 60); } });
+      ttsBar.appendChild(pb); ttsBar.appendChild(st);
+      ttsBar.appendChild(el('label', { 'class': 'rd-tts-sl' }, [el('span', { 'class': 'rd-tts-sw', text: L('speed') }), sel]));
+      ttsBar.appendChild(btn(L('close'), { 'class': 'rd-ib', onclick: ttsClose }, [el('span', { 'aria-hidden': 'true', text: '✕' })]));
+    }
+    function ttsShow(on) {
+      var anchor = firstOnPage() && firstOnPage().getAttribute('data-id');
+      if (ttsBar.hidden === !on) return;
+      ttsBar.hidden = !on; ttsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      relayout(tts.playing && tts.i >= 0 ? blocks[tts.i].id : anchor);
+    }
+    function ttsOpen(from) {
+      findVoice(function (v, err) {
+        tts.voice = v;
+        if (err) { ttsDraw(err); ttsShow(true); say(L(err)); return; }
+        ttsShow(true);
+        ttsPlay(from);
+      });
+    }
+    function ttsClose() { ttsPause(true); ttsMark(null); tts.i = -1; ttsShow(false); ttsBtn.focus(); }
+    function ttsStartIndex() {
+      if (tts.i >= 0 && blocks[tts.i].part === partNow) {
+        var n = cols.querySelector('[data-id="' + blocks[tts.i].id + '"]');
+        if (n && (cfg.layout !== 'pages' || pageOf(n) === page)) return tts.i;
+      }
+      var f = firstOnPage(); return f ? byId[f.getAttribute('data-id')].i : 0;
+    }
+    function ttsPlay(from) {
+      if (!tts.voice) return ttsOpen(from);
+      tts.playing = true;
+      var i = typeof from === 'number' ? from : ttsStartIndex();
+      ttsBlock(i);
+    }
+    function ttsPause(quiet) {
+      var was = tts.playing; tts.playing = false; tts.seq++;
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      if (!quiet && was) ttsDraw();
+    }
+    function ttsBlock(i) {
+      if (i >= blocks.length) { ttsPause(); ttsMark(null); tts.i = -1; ttsDraw(); say(L('t_end')); return; }
+      var b = blocks[i];
+      tts.i = i; tts.chunks = chunk(b); tts.j = 0;
+      if (b.part !== partNow) showPart(b.part, 'start', b.id);
+      var n = cols.querySelector('[data-id="' + b.id + '"]');
+      ttsMark(n);
+      if (n) { if (cfg.layout === 'pages') { var p = pageOf(n); if (p !== page) go(p, true); } else n.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' }); }
+      ttsDraw();
+      if (!tts.chunks.length) return ttsBlock(i + 1);
+      tts.seq++;
+      try { speechSynthesis.cancel(); } catch (e) {}
+      setTimeout(speakChunk, 30);
+    }
+    function speakChunk() {
+      if (!tts.playing) return;
+      var my = ++tts.seq, b = blocks[tts.i];
+      var u = new SpeechSynthesisUtterance(tts.chunks[tts.j] || '');
+      u.voice = tts.voice; u.lang = tts.voice.lang || 'kn-IN'; u.rate = rate;
+      u.onend = function () {
+        if (my !== tts.seq || !tts.playing) return;
+        if (++tts.j < tts.chunks.length) speakChunk(); else ttsBlock(b.i + 1);
+      };
+      u.onerror = function (e) {
+        if (my !== tts.seq || (e && (e.error === 'interrupted' || e.error === 'canceled'))) return;
+        ttsPause(true); ttsDraw(); var st = ttsBar.querySelector('.rd-tts-st'); if (st) st.textContent = L('t_err');
+      };
+      tts.u = u;
+      speechSynthesis.speak(u);
     }
 
     function open(id, toc) {
@@ -747,6 +883,7 @@
     function close(fromPop) {
       if (!rd || rd.hidden) return;
       unpick();
+      ttsPause(true); ttsMark(null); tts.i = -1; ttsBar.hidden = true; ttsBtn.setAttribute('aria-pressed', 'false');
       rd.hidden = true; closedAt = Date.now();
       siteBar(false);
       document.documentElement.classList.remove('rd-lock');
