@@ -406,11 +406,6 @@
 
   function fail() { var e = $('#empty'); $('#results').hidden = false; e.hidden = false; e.textContent = 'ಕೃತಿಗಳ ಪಟ್ಟಿ ತೆರೆಯಲಾಗಲಿಲ್ಲ.'; }
   var D = window.PORTAL_DATA;
-  if (D) start(D.cfg, parseCSV(D.csv), D.places, D.map);
-  else Promise.all([
-    fetch('./data/sanchaya.json').then(function (r) { return r.json(); }),
-    fetch('./data/catalogue.csv').then(function (r) { return r.text(); }),
-    fetch('./data/places.json').then(function (r) { return r.json(); }),
-    fetch('./data/map.json').then(function (r) { return r.json(); })
-  ]).then(function (v) { start(v[0], parseCSV(v[1]), v[2], v[3]); }).catch(fail);
+  if (D) start(D.cfg, D.rows || parseCSV(D.csv), D.places, D.map);
+  else fail();
 })();
