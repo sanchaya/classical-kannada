@@ -1,35 +1,101 @@
 [
- {"id": "karnata", "url": "https://karnata.sanchaya.net/", "og": "https://karnata.sanchaya.net/og-image.png",
-  "kn": "ಕರ್ನಾಟ ಸಂಚಯ", "en": "Karnata Sanchaya",
-  "dkn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಭೂಪಟ: ರಾಜವಂಶಗಳು, ಅರಸರು, ಯುದ್ಧಗಳು, ಸಂಸ್ಕೃತಿ", "den": "Karnataka's history on a map: kingdoms, rulers, wars and culture"},
- {"id": "bhasha", "url": "https://bhasha.sanchaya.net/", "og": "https://bhasha.sanchaya.net/img/og.png",
-  "kn": "ಭಾಷಾ ಸಂಚಯ", "en": "Bhasha Sanchaya",
-  "dkn": "ಜಗತ್ತಿನ ಭಾಷೆಗಳು ಮತ್ತು ಉಪಭಾಷೆಗಳು, ಬಳಕೆಯಲ್ಲಿರುವವು ಮತ್ತು ಮರೆಯಾದವು, ಒಂದೇ ನಕ್ಷೆಯಲ್ಲಿ", "den": "The world's languages and dialects, living and lost, on one map"},
- {"id": "pada", "url": "https://pada.sanchaya.net/",
-  "kn": "ಪದ ಸಂಚಯ", "en": "Pada Sanchaya",
-  "dkn": "ಹಲವು ಕನ್ನಡ ನಿಘಂಟುಗಳಲ್ಲಿ ಒಂದೇ ಹುಡುಕಾಟ", "den": "Many Kannada dictionaries in one search"},
- {"id": "kagga", "url": "https://kagga.sanchaya.net/",
-  "kn": "ಕಗ್ಗ ಸಂಚಯ", "en": "Kagga Sanchaya",
-  "dkn": "ಮಂಕುತಿಮ್ಮನ ಕಗ್ಗದ ಪದ್ಯಗಳು, ದಿನಕ್ಕೊಂದು", "den": "Verses of the Mankutimmana Kagga, one for each day"},
- {"id": "fonts", "url": "https://fonts.sanchaya.net/", "og": "https://fonts.sanchaya.net/assets/social/default.png",
-  "kn": "ಅಕ್ಷರರೂಪ ಸಂಚಯ", "en": "Kannada Fonts",
-  "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಪಟ್ಟಿ, ಮುನ್ನೋಟ ಮತ್ತು ಉಚಿತ ಡೌನ್‌ಲೋಡ್", "den": "An index of Kannada fonts, with previews and free downloads"},
- {"id": "converter", "url": "https://converter.sanchaya.net/",
-  "kn": "ಅಕ್ಷರರೂಪ ಪರಿವರ್ತಕ", "en": "Font Converter",
-  "dkn": "ನುಡಿ, ಶ್ರೀಲಿಪಿ ಮೊದಲಾದ ಹಳೆಯ ಫಾಂಟ್‌ಗಳ ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್‌ಗೆ", "den": "Turns text in Nudi, ShreeLipi and other old fonts into Unicode"},
- {"id": "nudiyakshara", "url": "https://dani.sanchaya.net/",
-  "kn": "ನುಡಿಯಕ್ಷರ", "en": "Nudiyakshara",
-  "dkn": "ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ", "den": "Speak Kannada and get Unicode text, in the browser"},
- {"id": "kittel", "url": "https://kittel.sanchaya.net/",
-  "kn": "ಕಿಟೆಲ್ ಸಂಚಯ", "en": "Kittel Sanchaya",
-  "dkn": "ಫರ್ಡಿನಾಂಡ್ ಕಿಟೆಲ್ ಅವರ ಬದುಕು ಮತ್ತು ಕೃತಿಗಳು", "den": "The life and works of Ferdinand Kittel"},
- {"id": "gandhi", "url": "https://gandhi.sanchaya.net/",
-  "kn": "ಗಾಂಧಿ ಸಂಚಯ", "en": "Gandhi Sanchaya",
-  "dkn": "ಗಾಂಧಿ ಕುರಿತ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು", "den": "Digital Kannada books on Gandhi"},
- {"id": "kvn", "url": "https://kvn.sanchaya.net/",
-  "kn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಸಂಚಯ", "en": "K. V. Narayana Sanchaya",
-  "dkn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಅವರ ಕನ್ನಡ ಪುಸ್ತಕಗಳು, ಓದಲು ಮುಕ್ತ", "den": "Dr. K. V. Narayana's Kannada books, free to read"},
- {"id": "janapada", "url": "https://janapadavichara.sanchaya.net/",
-  "kn": "ಜನಪದ ವಿಚಾರ", "en": "Janapada Vichara",
-  "dkn": "ಜನಪದ ವಿಚಾರ ಪತ್ರಿಕೆಯ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳು", "den": "Digital issues of the Janapada Vichara magazine"}
+ {
+  "id": "karnata",
+  "url": "https://karnata.sanchaya.net/",
+  "og": "https://karnata.sanchaya.net/og-image.png",
+  "kn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಭೂಪಟ",
+  "en": "Karnataka Historical Atlas",
+  "dkn": "ರಾಜವಂಶಗಳು, ಅರಸರು, ಯುದ್ಧಗಳು ಮತ್ತು ಸಂಸ್ಕೃತಿ, ನಕ್ಷೆಯ ಮೇಲೆ",
+  "den": "Kingdoms, rulers, wars and culture of Karnataka, on a map"
+ },
+ {
+  "id": "vachana",
+  "url": "https://vachana.sanchaya.net/",
+  "kn": "ವಚನ ಸಂಚಯ",
+  "en": "Vachana Sanchaya",
+  "dkn": "ಶರಣರ ವಚನಗಳ ಸಂಗ್ರಹ, ಪದ ಮತ್ತು ವಚನಕಾರರ ಹುಡುಕಾಟದೊಂದಿಗೆ",
+  "den": "The vachanas of the Sharanas, searchable by word and by poet"
+ },
+ {
+  "id": "bhasha",
+  "url": "https://bhasha.sanchaya.net/",
+  "og": "https://bhasha.sanchaya.net/img/og.png",
+  "kn": "ಭಾಷಾ ಸಂಚಯ",
+  "en": "Bhasha Sanchaya",
+  "dkn": "ಜಗತ್ತಿನ ಭಾಷೆಗಳು ಮತ್ತು ಉಪಭಾಷೆಗಳು, ಬಳಕೆಯಲ್ಲಿರುವವು ಮತ್ತು ಮರೆಯಾದವು, ಒಂದೇ ನಕ್ಷೆಯಲ್ಲಿ",
+  "den": "The world's languages and dialects, living and lost, on one map"
+ },
+ {
+  "id": "pada",
+  "url": "https://pada.sanchaya.net/",
+  "kn": "ಪದ ಸಂಚಯ",
+  "en": "Pada Sanchaya",
+  "dkn": "ಹಲವು ಕನ್ನಡ ನಿಘಂಟುಗಳಲ್ಲಿ ಒಂದೇ ಹುಡುಕಾಟ",
+  "den": "Many Kannada dictionaries in one search"
+ },
+ {
+  "id": "kagga",
+  "url": "https://kagga.sanchaya.net/",
+  "kn": "ಕಗ್ಗ ಸಂಚಯ",
+  "en": "Kagga Sanchaya",
+  "dkn": "ಮಂಕುತಿಮ್ಮನ ಕಗ್ಗದ ಪದ್ಯಗಳು, ದಿನಕ್ಕೊಂದು",
+  "den": "Verses of the Mankutimmana Kagga, one for each day"
+ },
+ {
+  "id": "fonts",
+  "url": "https://fonts.sanchaya.net/",
+  "og": "https://fonts.sanchaya.net/assets/social/default.png",
+  "kn": "ಅಕ್ಷರರೂಪ ಸಂಚಯ",
+  "en": "Kannada Fonts",
+  "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಪಟ್ಟಿ, ಮುನ್ನೋಟ ಮತ್ತು ಉಚಿತ ಡೌನ್‌ಲೋಡ್",
+  "den": "An index of Kannada fonts, with previews and free downloads"
+ },
+ {
+  "id": "converter",
+  "url": "https://converter.sanchaya.net/",
+  "kn": "ಅಕ್ಷರರೂಪ ಪರಿವರ್ತಕ",
+  "en": "Font Converter",
+  "dkn": "ನುಡಿ, ಶ್ರೀಲಿಪಿ ಮೊದಲಾದ ಹಳೆಯ ಫಾಂಟ್‌ಗಳ ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್‌ಗೆ",
+  "den": "Turns text in Nudi, ShreeLipi and other old fonts into Unicode"
+ },
+ {
+  "id": "nudiyakshara",
+  "url": "https://dani.sanchaya.net/",
+  "kn": "ನುಡಿಯಕ್ಷರ",
+  "en": "Nudiyakshara",
+  "dkn": "ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ",
+  "den": "Speak Kannada and get Unicode text, in the browser"
+ },
+ {
+  "id": "kittel",
+  "url": "https://kittel.sanchaya.net/",
+  "kn": "ಕಿಟೆಲ್ ಸಂಚಯ",
+  "en": "Kittel Sanchaya",
+  "dkn": "ಫರ್ಡಿನಾಂಡ್ ಕಿಟೆಲ್ ಅವರ ಬದುಕು ಮತ್ತು ಕೃತಿಗಳು",
+  "den": "The life and works of Ferdinand Kittel"
+ },
+ {
+  "id": "gandhi",
+  "url": "https://gandhi.sanchaya.net/",
+  "kn": "ಗಾಂಧಿ ಸಂಚಯ",
+  "en": "Gandhi Sanchaya",
+  "dkn": "ಗಾಂಧಿ ಕುರಿತ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು",
+  "den": "Digital Kannada books on Gandhi"
+ },
+ {
+  "id": "kvn",
+  "url": "https://kvn.sanchaya.net/",
+  "kn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಸಂಚಯ",
+  "en": "K. V. Narayana Sanchaya",
+  "dkn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಅವರ ಕನ್ನಡ ಪುಸ್ತಕಗಳು, ಓದಲು ಮುಕ್ತ",
+  "den": "Dr. K. V. Narayana's Kannada books, free to read"
+ },
+ {
+  "id": "janapada",
+  "url": "https://janapadavichara.sanchaya.net/",
+  "kn": "ಜನಪದ ವಿಚಾರ",
+  "en": "Janapada Vichara",
+  "dkn": "ಜನಪದ ವಿಚಾರ ಪತ್ರಿಕೆಯ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳು",
+  "den": "Digital issues of the Janapada Vichara magazine"
+ }
 ]
