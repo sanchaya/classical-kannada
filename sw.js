@@ -1,6 +1,6 @@
 // Built by tools/build_pages.py. Pages and the text index: network first, then the saved copy. Other files: saved copy first.
-var CACHE = 'cks-202612132230';
-var SHELL = ["/", "/works/", "/en/works/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612132230", "/css/portal.css?v=202612132230", "/css/site.css?v=202612132230", "/css/page.css?v=202612132230", "/js/i18n.js?v=202612132230", "/js/search.js?v=202612132230", "/js/data.js?v=202612132230", "/js/texts.js?v=202612132230", "/js/app.js?v=202612132230", "/js/pwa.js?v=202612132230", "/js/fulltext.js?v=202612132230", "/js/reader.js?v=202612132230", "/css/reader.css?v=202612132230"];
+var CACHE = 'cks-202612132300';
+var SHELL = ["/", "/works/", "/en/works/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612132300", "/css/portal.css?v=202612132300", "/css/site.css?v=202612132300", "/css/page.css?v=202612132300", "/js/i18n.js?v=202612132300", "/js/search.js?v=202612132300", "/js/data.js?v=202612132300", "/js/texts.js?v=202612132300", "/js/app.js?v=202612132300", "/js/pwa.js?v=202612132300", "/js/fulltext.js?v=202612132300", "/js/reader.js?v=202612132300", "/css/reader.css?v=202612132300"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });

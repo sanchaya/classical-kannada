@@ -365,14 +365,23 @@
     s.appendChild(el('p', { 'class': 'roman', lang: SUBLANG }, EN ? gr.place.kn : gr.place.en));
     var ul2 = el('ul', { 'class': 'wlist' });
     gr.works.forEach(function (x) {
-      var li = el('li'), b = el('button', { type: 'button', 'class': 'linkish', 'data-id': x.w.id }, title(x.w));
-      li.appendChild(b);
+      // Each work links to its own page, in the language the reader is using.
+      var href = (EN ? '/en/works/' : '/works/') + x.w.id.toLowerCase() + '/';
+      var li = el('li'), main = el('span', { 'class': 'wl' });
+      main.appendChild(el('a', { href: href }, title(x.w)));
+      if (TX[x.w.id]) main.appendChild(el('a', { 'class': 'status read', href: href + '#text' }, T('st_read')));
+      li.appendChild(main);
       li.appendChild(el('span', { 'class': 'k k-' + x.kind }, kindL(x.kind)));
       ul2.appendChild(li);
     });
     s.appendChild(ul2);
   }
-  function pickPlace(k) { mapState.place = k; drawDots(); }
+  function pickPlace(k) {
+    mapState.place = k; drawDots();
+    // On phones the list sits under the map, so bring it into view after a tap.
+    var s = $('#mapside');
+    if (s && window.matchMedia && window.matchMedia('(max-width: 760px)').matches && s.scrollIntoView) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   // ---------- Tabs ----------
   function route() {
