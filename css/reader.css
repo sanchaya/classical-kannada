@@ -106,3 +106,16 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rd-mynote { margin: 4px 0; font-size: .88rem; font-style: italic; }
 .rd-saved .rd-small { margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .rd-prog i { transition: none; } }
+/* Other scripts: system fonts, so nothing extra is downloaded. */
+.rd .rd-l[lang^="kn-"]:not([lang="kn-Latn"]), .rd .rd-sc[lang^="kn-"]:not([lang="kn-Latn"]) { font-family: system-ui, "Noto Sans", sans-serif; }
+.rd .rd-l[lang="kn-fonipa"], .rd .rd-sc[lang="kn-fonipa"] { font-family: "Noto Sans", "Charis SIL", "Doulos SIL", "Segoe UI", system-ui, sans-serif; }
+.rd .rd-sc[lang="kn-Latn"] { font-family: "Noto Sans Kannada", system-ui, sans-serif; }
+.rd-sbs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2em; }
+.rd-sbs .rd-l { display: inline; }
+.rd-sbs .rd-sc + .rd-sc { color: var(--mu); }
+.rd[data-layout="scroll"][data-both="side"] .rd-cols { max-width: 1180px; }
+.rd-set[hidden] { display: none; }
+.rd-set select { font: inherit; padding: 6px 8px; max-width: 100%; border: 1px solid var(--ln); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.rd-about { margin: 10px 0; font-size: .88rem; }
+.rd-about summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.rd-about p { margin: .5em 0; color: var(--mu); }

@@ -1,5 +1,6 @@
 /* Reading tools for the work pages: a page-turning reader, reading settings,
-   Kannada in Latin letters (ISO 15919, IAST, ITRANS), citations, and
+   Kannada in Latin letters (ISO 15919, IAST, ITRANS, IPA) and other Indian
+   scripts, citations, and
    favourites and notes that stay in the reader's own browser. */
 (function () {
   'use strict';
@@ -24,6 +25,11 @@
     theme: ['ಬಣ್ಣ', 'Colours'], t_auto: ['ಸಾಧನದಂತೆ', 'Device'], t_light: ['ಬಿಳಿ', 'Light'], t_sepia: ['ಹಳದಿ ಕಾಗದ', 'Sepia'], t_dark: ['ಕಪ್ಪು', 'Dark'], t_contrast: ['ಹೆಚ್ಚು ಕಾಂಟ್ರಾಸ್ಟ್', 'High contrast'],
     font: ['ಅಕ್ಷರ ಶೈಲಿ', 'Font'], f_sans: ['ಸರಳ', 'Sans'], f_serif: ['ಸೆರಿಫ್', 'Serif'],
     script: ['ಲಿಪಿ', 'Script'], s_kn: ['ಕನ್ನಡ', 'Kannada'], both: ['ಕನ್ನಡವನ್ನೂ ತೋರಿಸಿ', 'Show the Kannada too'],
+    b_off: ['ಬೇಡ', 'No'], b_lines: ['ಸಾಲಿನ ಕೆಳಗೆ', 'Line by line'], b_side: ['ಪಕ್ಕಪಕ್ಕ', 'Side by side'],
+    g_latin: ['ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳು', 'Latin letters'], g_indian: ['ಇತರ ಭಾರತೀಯ ಲಿಪಿಗಳು', 'Other Indian scripts'],
+    s_ipa: ['IPA ಉಚ್ಚಾರ', 'IPA (sounds)'], s_deva: ['ದೇವನಾಗರಿ', 'Devanagari'], s_beng: ['ಬಂಗಾಳಿ', 'Bengali (Bangla)'], s_telu: ['ತೆಲುಗು', 'Telugu'],
+    s_taml: ['ತಮಿಳು', 'Tamil'], s_mlym: ['ಮಲಯಾಳಂ', 'Malayalam'], s_gujr: ['ಗುಜರಾತಿ', 'Gujarati'], s_guru: ['ಗುರುಮುಖಿ', 'Gurmukhi (Punjabi)'],
+    about: ['ಲಿಪಿಗಳ ಬಗ್ಗೆ', 'About scripts'], trans: ['ಇಂಗ್ಲಿಷ್ ಅನುವಾದ', 'English translation'],
     layout: ['ಓದುವ ರೀತಿ', 'Layout'], l_pages: ['ಪುಟಗಳು', 'Pages'], l_scroll: ['ಸುರುಳಿ', 'Scroll'],
     cols: ['ಅಂಕಣಗಳು', 'Columns'], c_auto: ['ಸ್ವಯಂ', 'Auto'], c_1: ['ಒಂದು', 'One'], c_2: ['ಎರಡು', 'Two'],
     reset: ['ಮೊದಲಿನಂತೆ', 'Reset'],
@@ -44,8 +50,10 @@
   // ---------- storage ----------
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var DEF = { size: 110, lh: 'normal', theme: 'auto', font: 'sans', script: 'kn', both: false, layout: 'pages', cols: 'auto' };
+  var DEF = { size: 110, lh: 'normal', theme: 'auto', font: 'sans', script: 'kn', both: 'off', layout: 'pages', cols: 'auto' };
   var cfg = Object.assign({}, DEF, get('ck-reader', {}));
+  // Older settings kept a plain true or false here.
+  if (cfg.both === true) cfg.both = 'lines'; else if (cfg.both !== 'lines' && cfg.both !== 'side') cfg.both = 'off';
   function saveCfg() { put('ck-reader', cfg); }
   var SAVED = 'ck-saved';
   function savedAll() { var a = get(SAVED, []); return Array.isArray(a) ? a : []; }
@@ -111,7 +119,85 @@
   var lastWasVirama = false;
   window.CKTranslit = translit;
 
-  var SCRIPTS = [['kn', 's_kn'], ['iso', 'ISO 15919'], ['iast', 'IAST'], ['itrans', 'ITRANS']];
+  // ---------- Kannada to other Indian scripts ----------
+  // Unicode gives the Indian scripts the same layout, so most letters move by a fixed
+  // offset. These tables hold the letters that a script lacks or places elsewhere.
+  var IND = {
+    deva: { base: 0x0900, tag: 'kn-Deva', fix: { 'ೞ': 'ऴ', 'ೕ': '' } },
+    beng: { base: 0x0980, tag: 'kn-Beng', fix: { 'ಎ': 'এ', 'ಒ': 'ও', 'ೆ': 'ে', 'ೊ': 'ো', 'ಱ': 'র', 'ಳ': 'ল', 'ೞ': 'ল', 'ವ': 'ব', 'ೕ': '' } },
+    telu: { base: 0x0C00, tag: 'kn-Telu', fix: { 'ೞ': 'ఴ', 'ೕ': '' } },
+    taml: { base: 0x0B80, tag: 'kn-Taml', fix: { 'ೞ': 'ழ', 'ಂ': 'ம்', 'ಋ': 'ரு', 'ೠ': 'ரூ', 'ಌ': 'லு', 'ೡ': 'லூ', 'ೃ': '்ரு', 'ೄ': '்ரூ', 'ಽ': '', 'ೕ': '',
+      'ಖ': 'க²', 'ಗ': 'க³', 'ಘ': 'க⁴', 'ಛ': 'ச²', 'ಝ': 'ஜ²', 'ಠ': 'ட²', 'ಡ': 'ட³', 'ಢ': 'ட⁴', 'ಥ': 'த²', 'ದ': 'த³', 'ಧ': 'த⁴', 'ಫ': 'ப²', 'ಬ': 'ப³', 'ಭ': 'ப⁴' } },
+    mlym: { base: 0x0D00, tag: 'kn-Mlym', fix: { 'ೞ': 'ഴ', 'ೕ': '' } },
+    gujr: { base: 0x0A80, tag: 'kn-Gujr', fix: { 'ಎ': 'એ', 'ಒ': 'ઓ', 'ೆ': 'ે', 'ೊ': 'ો', 'ಱ': 'ર', 'ೞ': 'ળ', 'ೕ': '' } },
+    guru: { base: 0x0A00, tag: 'kn-Guru', fix: { 'ಎ': 'ਏ', 'ಒ': 'ਓ', 'ೆ': 'ੇ', 'ೊ': 'ੋ', 'ಱ': 'ਰ', 'ೞ': 'ਲ਼', 'ಷ': 'ਸ਼', 'ಋ': 'ਰਿ', 'ೠ': 'ਰੀ', 'ಌ': 'ਲਿ', 'ೡ': 'ਲੀ', 'ೃ': '੍ਰਿ', 'ೄ': '੍ਰੀ', 'ಽ': '', 'ೕ': '' } }
+  };
+  var SIGNS = /[ಾ-್ೕೖ]/;
+  function toIndic(src, code) {
+    var s = IND[code], out = '', sup = '';
+    src = String(src).normalize('NFC');
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i], cp = ch.charCodeAt(0), t;
+      if (s.fix[ch] != null) t = s.fix[ch];
+      else if (cp >= 0x0C80 && cp <= 0x0CFF) t = String.fromCharCode(s.base + cp - 0x0C80);
+      else t = ch;
+      // Tamil marks a missing sound with a small number after the syllable: க² kha, க³ ga, க⁴ gha.
+      var m = /^(.)([²³⁴])$/.exec(t);
+      if (m) { if (sup) out += sup; out += m[1]; sup = m[2]; continue; }
+      if (sup && SIGNS.test(ch)) {
+        if (t.charAt(0) === '்' && t.length > 1) { out += '்' + sup + t.slice(1); sup = ''; continue; }
+        out += t + sup; sup = ''; continue;
+      }
+      if (sup) { out += sup; sup = ''; }
+      out += t;
+    }
+    out += sup;
+    if (code === 'guru') {
+      // Gurmukhi doubles a consonant with the addak and writes the nasal as tippi after a short vowel.
+      out = out.replace(/([\u0A15-\u0A39]\u0A3C?)\u0A4D\1/g, '\u0A71$1')
+        .replace(/([\u0A15-\u0A39\u0A3C\u0A3F\u0A41\u0A05\u0A07\u0A09])\u0A02/g, '$1\u0A70');
+    }
+    return out;
+  }
+
+  // ---------- Kannada to broad IPA ----------
+  var IPA_V = { 'ಅ': 'a', 'ಆ': 'aː', 'ಇ': 'i', 'ಈ': 'iː', 'ಉ': 'u', 'ಊ': 'uː', 'ಋ': 'ɾu', 'ೠ': 'ɾuː', 'ಌ': 'lu', 'ೡ': 'luː', 'ಎ': 'e', 'ಏ': 'eː', 'ಐ': 'ai̯', 'ಒ': 'o', 'ಓ': 'oː', 'ಔ': 'au̯' };
+  var IPA_S = { 'ಾ': 'aː', 'ಿ': 'i', 'ೀ': 'iː', 'ು': 'u', 'ೂ': 'uː', 'ೃ': 'ɾu', 'ೄ': 'ɾuː', 'ೢ': 'lu', 'ೣ': 'luː', 'ೆ': 'e', 'ೇ': 'eː', 'ೈ': 'ai̯', 'ೊ': 'o', 'ೋ': 'oː', 'ೌ': 'au̯', 'ೕ': '' };
+  var IPA_C = { 'ಕ': 'k', 'ಖ': 'kʰ', 'ಗ': 'g', 'ಘ': 'gʱ', 'ಙ': 'ŋ', 'ಚ': 'tʃ', 'ಛ': 'tʃʰ', 'ಜ': 'dʒ', 'ಝ': 'dʒʱ', 'ಞ': 'ɲ', 'ಟ': 'ʈ', 'ಠ': 'ʈʰ', 'ಡ': 'ɖ', 'ಢ': 'ɖʱ', 'ಣ': 'ɳ',
+    'ತ': 't̪', 'ಥ': 't̪ʰ', 'ದ': 'd̪', 'ಧ': 'd̪ʱ', 'ನ': 'n', 'ಪ': 'p', 'ಫ': 'pʰ', 'ಬ': 'b', 'ಭ': 'bʱ', 'ಮ': 'm', 'ಯ': 'j', 'ರ': 'ɾ', 'ಱ': 'r', 'ಲ': 'l', 'ಳ': 'ɭ', 'ವ': 'ʋ', 'ಶ': 'ʃ', 'ಷ': 'ʂ', 'ಸ': 's', 'ಹ': 'h', 'ೞ': 'ɻ' };
+  // The nasal ಂ takes the place of the consonant after it.
+  var NAS = { 'ಕ': 'ŋ', 'ಖ': 'ŋ', 'ಗ': 'ŋ', 'ಘ': 'ŋ', 'ಚ': 'ɲ', 'ಛ': 'ɲ', 'ಜ': 'ɲ', 'ಝ': 'ɲ', 'ಟ': 'ɳ', 'ಠ': 'ɳ', 'ಡ': 'ɳ', 'ಢ': 'ɳ', 'ತ': 'n̪', 'ಥ': 'n̪', 'ದ': 'n̪', 'ಧ': 'n̪', 'ನ': 'n̪' };
+  function toIPA(src) {
+    src = String(src).normalize('NFC');
+    var out = '', pend = null;
+    function flush(v) { if (pend !== null) { out += pend + v; pend = null; } }
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i];
+      if (IPA_C[ch]) { flush('a'); pend = IPA_C[ch]; }
+      else if (IPA_S[ch] != null) { if (pend !== null) { out += pend + IPA_S[ch]; pend = null; } else out += IPA_S[ch]; }
+      else if (ch === '್') { if (pend !== null) { out += pend; pend = null; } }
+      else if (ch === '಼' || ch === '‌' || ch === '‍') { }
+      else {
+        flush('a');
+        if (IPA_V[ch]) out += IPA_V[ch];
+        else if (ch === 'ಂ' || ch === 'ಁ') out += NAS[src[i + 1]] || 'm';
+        else if (ch === 'ಃ') out += 'h';
+        else if (ch === 'ಽ') { }
+        else if (ch >= '೦' && ch <= '೯') out += String(ch.charCodeAt(0) - 0x0CE6);
+        else out += ch;
+      }
+    }
+    flush('a');
+    // A doubled consonant is written once with a length mark: akka becomes akːa.
+    return out.replace(/(t̪|d̪|n̪|tʃ|dʒ|[kgŋɲʈɖɳnpbmjɾrlɭɻʋʃʂsh])\1/g, '$1ː');
+  }
+
+  function convert(t, sc) { return IND[sc] ? toIndic(t, sc) : sc === 'ipa' ? toIPA(t) : translit(t, sc); }
+  function scriptTag(sc) { return IND[sc] ? IND[sc].tag : sc === 'ipa' ? 'kn-fonipa' : 'kn-Latn'; }
+  window.CKScript = convert;
+
+  var LATIN = [['iso', 'ISO 15919'], ['iast', 'IAST'], ['itrans', 'ITRANS'], ['ipa', 's_ipa']];
+  var INDIAN = [['deva', 's_deva', 'देवनागरी'], ['beng', 's_beng', 'বাংলা'], ['telu', 's_telu', 'తెలుగు'], ['taml', 's_taml', 'தமிழ்'], ['mlym', 's_mlym', 'മലയാളം'], ['gujr', 's_gujr', 'ગુજરાતી'], ['guru', 's_guru', 'ਗੁਰਮੁਖੀ']];
 
   // ---------- small DOM helpers ----------
   function el(tag, attrs, kids) {
@@ -377,13 +463,20 @@
       rd.setAttribute('data-font', cfg.font);
       rd.setAttribute('data-layout', cfg.layout);
       rd.setAttribute('data-script', cfg.script);
+      rd.setAttribute('data-both', cfg.script === 'kn' ? 'off' : cfg.both);
     }
 
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     function lineHTML(t) {
-      var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
       if (cfg.script === 'kn') return '<span class="rd-l">' + esc(t) + '</span>';
-      var lat = '<span class="rd-l" lang="kn-Latn">' + esc(translit(t, cfg.script)) + '</span>';
-      return cfg.both ? '<span class="rd-l rd-kn">' + esc(t) + '</span>' + lat : lat;
+      var lat = '<span class="rd-l" lang="' + scriptTag(cfg.script) + '">' + esc(convert(t, cfg.script)) + '</span>';
+      return cfg.both === 'lines' ? '<span class="rd-l rd-kn">' + esc(t) + '</span>' + lat : lat;
+    }
+    // Side by side: the Kannada in one column and the chosen script in the other.
+    function sideHTML(b) {
+      var sep = b.h ? ' ' : '<br>';
+      return '<span class="rd-sc" lang="kn">' + b.lines.map(function (t) { return '<span class="rd-l">' + esc(t) + '</span>'; }).join(sep) + '</span>' +
+        '<span class="rd-sc" lang="' + scriptTag(cfg.script) + '">' + b.lines.map(function (t) { return '<span class="rd-l">' + esc(convert(t, cfg.script)) + '</span>'; }).join(sep) + '</span>';
     }
 
     function render(pi) {
@@ -392,7 +485,8 @@
       for (var i = p.from; i < p.to; i++) {
         var b = blocks[i], s = savedFind(PATH + '#' + b.id);
         var cls = 'rd-b' + (b.h ? ' rd-h' : '') + (b.lines.length <= 8 ? ' rd-keep' : '') + (s ? ' rd-fav' + (s.note ? ' rd-hasnote' : '') : '');
-        h.push((b.h ? '<h3' : '<p') + ' class="' + cls + '" data-id="' + b.id + '" tabindex="0">' + b.lines.map(lineHTML).join(b.h ? ' ' : (cfg.script !== 'kn' && cfg.both ? '' : '<br>')) + (b.h ? '</h3>' : '</p>'));
+        var side = cfg.script !== 'kn' && cfg.both === 'side';
+        h.push((b.h ? '<h3' : '<p') + ' class="' + cls + (side ? ' rd-sbs' : '') + '" data-id="' + b.id + '" tabindex="0">' + (side ? sideHTML(b) : b.lines.map(lineHTML).join(b.h ? ' ' : (cfg.script !== 'kn' && cfg.both === 'lines' ? '' : '<br>'))) + (b.h ? '</h3>' : '</p>'));
       }
       cols.innerHTML = h.join('');
       cols.setAttribute('aria-label', p.title);
@@ -401,8 +495,9 @@
     function measure() {
       var vw = view.clientWidth, vh = view.clientHeight;
       if (cfg.layout !== 'pages') { cols.style.cssText = ''; pages = 1; step = 1; return; }
-      var two = cfg.cols === '2' || (cfg.cols === 'auto' && vw >= 1000 && cfg.size <= 150);
-      var maxW = two ? 1180 : 720, gap = two ? 56 : 40;
+      var side = cfg.script !== 'kn' && cfg.both === 'side';
+      var two = !side && (cfg.cols === '2' || (cfg.cols === 'auto' && vw >= 1000 && cfg.size <= 150));
+      var maxW = two || side ? 1180 : 720, gap = two ? 56 : 40;
       var w = Math.max(200, Math.min(vw - 32, maxW));
       cols.style.width = w + 'px';
       cols.style.height = Math.max(160, vh - 24) + 'px';
@@ -551,10 +646,48 @@
       fs.appendChild(row);
       return fs;
     }
+    function scriptPicker(onSet) {
+      var fs = el('fieldset', { 'class': 'rd-set' }, [el('legend', { text: L('script') })]);
+      var sel = el('select', { id: 'rd-script', 'aria-label': L('script') }, [el('option', { value: 'kn', text: 'ಕನ್ನಡ' + (EN ? ' · Kannada' : '') })]);
+      var g1 = el('optgroup', { label: L('g_latin') }), g2 = el('optgroup', { label: L('g_indian') });
+      LATIN.forEach(function (o) { g1.appendChild(el('option', { value: o[0], text: S[o[1]] ? L(o[1]) : o[1] })); });
+      INDIAN.forEach(function (o) { g2.appendChild(el('option', { value: o[0], text: o[2] + ' · ' + L(o[1]) })); });
+      sel.appendChild(g1); sel.appendChild(g2);
+      sel.value = cfg.script; if (sel.value !== cfg.script) { cfg.script = 'kn'; sel.value = 'kn'; }
+      sel.addEventListener('change', function () { cfg.script = sel.value; saveCfg(); onSet(); });
+      fs.appendChild(el('div', { 'class': 'rd-row' }, [sel]));
+      return fs;
+    }
+    function aboutScripts() {
+      var A = EN ? [
+        'The text is kept in Kannada, in Unicode. Every other script here is made from it in your browser, letter by letter.',
+        'ISO 15919: the international standard for Indian scripts in Latin letters. It keeps every Kannada letter apart, including ಱ ṟ and ೞ ḻ.',
+        'IAST: the older scholarly scheme, close to ISO 15919 but writing ṛ and ṃ.',
+        'ITRANS: plain keyboard letters, easy to type and search.',
+        'IPA: a broad reading in the International Phonetic Alphabet, close to how the words are read today. It is a guide, not a record of how the poets spoke.',
+        'Devanagari, Bengali, Telugu, Tamil, Malayalam, Gujarati and Gurmukhi follow each script\u2019s Unicode block.',
+        'What is lost: Bengali, Gujarati and Gurmukhi have no short e and o, so ಎ and ಒ become long. They have no ಱ, written as r, and no ೞ, written as l or ḷ. Bengali also writes ಳ as l and ವ as b. Gurmukhi writes ಶ and ಷ alike. Tamil has no aspirated or voiced stops, so these carry small numbers: kha is க², ga is க³, gha is க⁴. Some phone fonts may not show Telugu ఴ.',
+        'English translation: none of our 18 works has an English translation that is free to share yet. When one is, it will sit beside the text here.'
+      ] : [
+        'ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್ ಕನ್ನಡದಲ್ಲೇ ಇಡಲಾಗಿದೆ. ಉಳಿದ ಎಲ್ಲ ಲಿಪಿಗಳೂ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಅಕ್ಷರಕ್ಕೆ ಅಕ್ಷರವಾಗಿ ಮೂಡುತ್ತವೆ.',
+        'ISO 15919: ಭಾರತೀಯ ಲಿಪಿಗಳನ್ನು ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯುವ ಅಂತರರಾಷ್ಟ್ರೀಯ ಮಾನಕ. ಱ ṟ, ೞ ḻ ಸೇರಿ ಎಲ್ಲ ಕನ್ನಡ ಅಕ್ಷರಗಳನ್ನೂ ಬೇರೆಬೇರೆಯಾಗಿ ಉಳಿಸುತ್ತದೆ.',
+        'IAST: ಹಳೆಯ ವಿದ್ವತ್ ಪದ್ಧತಿ. ISO 15919ಕ್ಕೆ ಹತ್ತಿರ, ಆದರೆ ṛ, ṃ ಬಳಸುತ್ತದೆ.',
+        'ITRANS: ಕೀಲಿಮಣೆಯ ಸಾಮಾನ್ಯ ಅಕ್ಷರಗಳು. ಟೈಪ್ ಮಾಡಲು, ಹುಡುಕಲು ಸುಲಭ.',
+        'IPA: ಅಂತರರಾಷ್ಟ್ರೀಯ ಧ್ವನಿಲಿಪಿಯಲ್ಲಿ ಇಂದಿನ ಓದಿಗೆ ಹತ್ತಿರವಾದ ಸ್ಥೂಲ ಉಚ್ಚಾರ. ಇದು ಓದಲು ನೆರವು ಮಾತ್ರ, ಕವಿಗಳ ಕಾಲದ ಉಚ್ಚಾರದ ದಾಖಲೆಯಲ್ಲ.',
+        'ದೇವನಾಗರಿ, ಬಂಗಾಳಿ, ತೆಲುಗು, ತಮಿಳು, ಮಲಯಾಳಂ, ಗುಜರಾತಿ, ಗುರುಮುಖಿ ಲಿಪಿಗಳು ಆಯಾ ಯೂನಿಕೋಡ್ ವಿಭಾಗವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.',
+        'ಏನು ಕಳೆದುಹೋಗುತ್ತದೆ: ಬಂಗಾಳಿ, ಗುಜರಾತಿ, ಗುರುಮುಖಿಗಳಲ್ಲಿ ಹ್ರಸ್ವ ಎ, ಒ ಇಲ್ಲ. ಅಲ್ಲಿ ಎ, ಒ ದೀರ್ಘವಾಗುತ್ತವೆ. ಱ ರ ಆಗುತ್ತದೆ, ೞ ಲ ಅಥವಾ ಳ ಆಗುತ್ತದೆ. ಬಂಗಾಳಿಯಲ್ಲಿ ಳ ಲ ಆಗುತ್ತದೆ, ವ ಬ ಆಗುತ್ತದೆ. ಗುರುಮುಖಿಯಲ್ಲಿ ಶ, ಷ ಒಂದೇ. ತಮಿಳಿನಲ್ಲಿ ಮಹಾಪ್ರಾಣ, ನಾದ ವ್ಯಂಜನಗಳಿಲ್ಲ. ಅವಕ್ಕೆ ಸಣ್ಣ ಅಂಕಿ ಸೇರುತ್ತದೆ: ಖ க², ಗ க³, ಘ க⁴. ಕೆಲವು ಫೋನ್ ಅಕ್ಷರಶೈಲಿಗಳಲ್ಲಿ ತೆಲುಗಿನ ఴ ಕಾಣದಿರಬಹುದು.',
+        'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ: ನಮ್ಮ ೧೮ ಕೃತಿಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ಮುಕ್ತವಾಗಿ ಹಂಚಬಹುದಾದ ಇಂಗ್ಲಿಷ್ ಅನುವಾದ ಇನ್ನೂ ಇಲ್ಲ. ಸಿಕ್ಕಾಗ ಇಲ್ಲೇ ಪಠ್ಯದ ಪಕ್ಕದಲ್ಲಿ ಬರುತ್ತದೆ.'
+      ];
+      var d = el('details', { 'class': 'rd-about' }, [el('summary', { text: L('about') })]);
+      A.forEach(function (t) { d.appendChild(el('p', { text: t })); });
+      return d;
+    }
     function showSettings() {
       var anchor = firstOnPage() && firstOnPage().getAttribute('data-id');
       function lay() { applyCfg(); relayout(anchor); }
       function rerender() { applyCfg(); render(partNow); relayout(anchor); }
+      var bothSet = radios('both', 'both', [['off', 'b_off'], ['lines', 'b_lines'], ['side', 'b_side']], rerender);
+      bothSet.hidden = cfg.script === 'kn';
       var sizeOut = el('output', { text: num(cfg.size) + '%' });
       function setSize(d) { cfg.size = Math.max(80, Math.min(220, cfg.size + d)); sizeOut.textContent = num(cfg.size) + '%'; saveCfg(); lay(); }
       var body = el('div', { 'class': 'rd-settings' }, [
@@ -566,12 +699,9 @@
         radios('spacing', 'lh', [['compact', 'compact'], ['normal', 'normal'], ['relaxed', 'relaxed']], lay),
         radios('theme', 'theme', [['auto', 't_auto'], ['light', 't_light'], ['sepia', 't_sepia'], ['dark', 't_dark'], ['contrast', 't_contrast']], applyCfg),
         radios('font', 'font', [['sans', 'f_sans'], ['serif', 'f_serif']], function () { applyCfg(); if (document.fonts && document.fonts.ready) document.fonts.load('1em "Noto Serif Kannada"', 'ಕ').then(function () { relayout(anchor); }, function () {}); relayout(anchor); }),
-        radios('script', 'script', SCRIPTS, rerender),
-        (function () {
-          var cb = el('input', { type: 'checkbox', id: 'rd-both' }); cb.checked = !!cfg.both;
-          cb.addEventListener('change', function () { cfg.both = cb.checked; saveCfg(); rerender(); });
-          return el('div', { 'class': 'rd-check' }, [cb, el('label', { 'for': 'rd-both', text: L('both') })]);
-        })(),
+        scriptPicker(function () { bothSet.hidden = cfg.script === 'kn'; rerender(); }),
+        bothSet,
+        aboutScripts(),
         radios('layout', 'layout', [['pages', 'l_pages'], ['scroll', 'l_scroll']], lay),
         radios('cols', 'cols', [['auto', 'c_auto'], ['1', 'c_1'], ['2', 'c_2']], lay),
         el('div', { 'class': 'rd-row' }, [btn(L('reset'), { 'class': 'btn', onclick: function () { cfg = Object.assign({}, DEF); saveCfg(); sh.close(); rerender(); showSettings(); } })])
