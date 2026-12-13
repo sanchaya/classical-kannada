@@ -40,8 +40,8 @@
       if (l || r) {
         var top = el.offsetTop + (el.clientHeight - 32) / 2;
         bl.style.top = br.style.top = top + 'px';
-        bl.style.left = (el.offsetLeft + 2) + 'px';
-        br.style.left = (el.offsetLeft + el.offsetWidth - 34) + 'px';
+        bl.style.left = (el.offsetLeft + 6) + 'px';
+        br.style.left = (el.offsetLeft + el.offsetWidth - 38) + 'px';
       }
     }
     function later() { if (!raf) raf = requestAnimationFrame(update); }
