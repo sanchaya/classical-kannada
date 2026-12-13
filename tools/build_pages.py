@@ -306,6 +306,52 @@ def build(d, v):
     return hashes
 
 
+def all_projects(v):
+    """/sanchaya/ and /en/sanchaya/: every live Sanchaya project, grouped, from tools/sanchaya_all.json.
+    Each opens in a new tab. Returns {path: content hash}."""
+    src = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
+    if not os.path.exists(src):
+        return {}
+    groups = json.load(open(src, encoding='utf-8'))
+    P = pre()
+    num = lambda n: str(n).translate(KD) if LANG == 'kn' else '{:,}'.format(n)
+    total = sum(len(g['items']) for g in groups)
+    units = {'books': ('ಪುಸ್ತಕಗಳು', 'books'), 'issues': ('ಸಂಚಿಕೆಗಳು', 'issues')}
+    if LANG == 'kn':
+        ttl = 'ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು | ' + NAME
+        desc = 'ಕನ್ನಡ ಸಂಚಯದ %s ಯೋಜನೆಗಳು: ನಿಘಂಟು, ಅಕ್ಷರರೂಪ ಮತ್ತು ಭಾಷಾ ಉಪಕರಣಗಳು, ಸಾಹಿತಿಗಳ ಸಮಗ್ರ ಸಾಹಿತ್ಯ, ಪತ್ರಿಕೆಗಳು, ಸಂಸ್ಥೆಗಳ ಪುಸ್ತಕಗಳು, ರೇಡಿಯೋ ಮತ್ತು ಟಿವಿ.' % num(total)
+    else:
+        ttl = 'All Sanchaya projects | ' + NAME_EN
+        desc = 'All %d Kannada Sanchaya projects: dictionaries, font and language tools, writers\' collected works, magazines, institutions\' books, radio and TV.' % total
+    url = SITE + P + '/sanchaya/'
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'url': url, 'name': ttl, 'description': desc,
+          'inLanguage': LANG, 'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}}
+    h = head(ttl, desc, '/sanchaya/', v, ld) + topbar('sanchaya')
+    nt = B(' (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)', ' (opens in a new tab)')
+    body = ['<main id="main" class="wpage spage"><h1>%s</h1><p class="tagline">%s</p>' % (
+        B('ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು', 'All Sanchaya projects'),
+        B('ಕನ್ನಡ ಸಂಚಯದ %s ಯೋಜನೆಗಳು. ಪ್ರತಿಯೊಂದೂ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.' % num(total),
+          '%d Kannada Sanchaya projects. Each one opens in a new tab.' % total))]
+    body.append('<nav class="sjump" aria-label="%s">%s</nav>' % (B('ವಿಭಾಗಗಳು', 'Sections'), ''.join(
+        '<a href="#%s">%s</a>' % (g['id'], B(g['kn'], g['en'])) for g in groups)))
+    for g in groups:
+        body.append('<section class="wl sl" id="%s"><h2>%s <small>%s</small></h2><ul>' % (g['id'], B(g['kn'], g['en']), num(len(g['items']))))
+        for it in g['items']:
+            meta = [x for x in (B(it.get('dkn'), it.get('den')),) if x]
+            if it.get('n') and g.get('unit'):
+                u = units[g['unit']]
+                meta.append('%s %s' % (num(it['n']), B(u[0], u[1])))
+            host = re.sub(r'^https?://|/$', '', it['url'])
+            body.append('<li><a href="%s" target="_blank" rel="noopener">%s<span class="sr">%s</span></a>%s<span class="sh">%s ↗</span></li>' % (
+                e(it['url']), B(it['kn'], it['en']), nt, ' <span class="meta">%s</span>' % ' · '.join(meta) if meta else '', e(host)))
+        body.append('</ul></section>')
+    body.append('</main>')
+    d = os.path.join(ROOT, P.strip('/'), 'sanchaya') if P else os.path.join(ROOT, 'sanchaya')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
+    return {P + '/sanchaya/': hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()}
+
+
 def showcase():
     """Other Sanchaya projects on the home page, from tools/projects.json. Each opens in a new tab.
     A project's own preview image is used where it has one; if that fails to load, or there is none,
@@ -324,6 +370,16 @@ def showcase():
             '<span class="pd"><span data-l="kn">%s</span><span data-l="en" lang="en">%s</span></span>'
             '<span class="ph">%s ↗<span class="sr"><span data-l="kn"> (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)</span><span data-l="en" lang="en"> (opens in a new tab)</span></span></span>'
             '</a></li>' % (e(pr['url']), e(pr.get('og') or fb), fb, e(pr['kn']), e(pr['en']), e(pr['dkn']), e(pr['den']), e(host)))
+    allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
+    if os.path.exists(allp):
+        n = sum(len(g['items']) for g in json.load(open(allp, encoding='utf-8')))
+        rows.append(
+            '<li><a class="pcard pall" href="/sanchaya/" data-l="kn"><span class="pbig" aria-hidden="true">%s</span>'
+            '<strong>ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು</strong><span class="pd">ಉಪಕರಣಗಳು, ಸಾಹಿತಿಗಳ ಸಂಚಯಗಳು, ಪತ್ರಿಕೆಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು, ಒಂದೇ ಪುಟದಲ್ಲಿ</span>'
+            '<span class="ph">%s ಯೋಜನೆಗಳು →</span></a>'
+            '<a class="pcard pall" href="/en/sanchaya/" data-l="en" lang="en"><span class="pbig" aria-hidden="true">%d</span>'
+            '<strong>All Sanchaya projects</strong><span class="pd">Tools, writers\' collections, magazines and more, on one page</span>'
+            '<span class="ph">%d projects →</span></a></li>' % (str(n).translate(KD), str(n).translate(KD), n, n))
     block = ('<!--projects--><section class="projsec" aria-labelledby="projh">'
              '<h2 class="psec" id="projh"><span data-l="kn">ಸಂಚಯದ ಇತರ ಯೋಜನೆಗಳು</span><span data-l="en" lang="en">More from Sanchaya</span></h2>'
              '<ul class="projects" data-hscroll>' + ''.join(rows) + '</ul></section><!--/projects-->')
@@ -349,6 +405,7 @@ def main():
     hashes = {}
     for LANG in ('kn', 'en'):
         hashes.update(build(d, v))
+        hashes.update(all_projects(v))
     LANG = 'kn'
 
     # The day each page's content last changed, so the sitemap's lastmod means something.
@@ -364,7 +421,7 @@ def main():
     open(lm_path, 'w', encoding='utf-8').write('{\n' + ',\n'.join('%s: %s' % (json.dumps(k), json.dumps(lm[k])) for k in sorted(lm)) + '\n}\n')
 
     # sitemap: both languages of each page, each listing the other as an alternate
-    paths = ['/works/'] + ['/works/%s/' % slug(w['id']) for w in rows]
+    paths = ['/works/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
           '  <url><loc>%s/</loc><lastmod>%s</lastmod></url>' % (SITE, lm['/'][1])]
@@ -381,7 +438,7 @@ def main():
         'window.CK_TEXTS=' + json.dumps({i: 1 for i in text_ids()}, separators=(',', ':')) + ';\n')
 
     # service worker
-    shell = ['/', '/works/', '/en/works/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
+    shell = ['/', '/works/', '/en/works/', '/sanchaya/', '/en/sanchaya/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'hscroll', 'pwa')]

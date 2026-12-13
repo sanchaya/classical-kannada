@@ -1,0 +1,850 @@
+[
+ {
+  "id": "tools",
+  "kn": "ಉಪಕರಣಗಳು, ನಿಘಂಟು ಮತ್ತು ನಕ್ಷೆಗಳು",
+  "en": "Tools, dictionaries and maps",
+  "unit": "",
+  "items": [
+   {
+    "url": "https://pada.sanchaya.net/",
+    "kn": "ಪದ ಸಂಚಯ",
+    "en": "Pada Sanchaya",
+    "dkn": "ಹಲವು ಕನ್ನಡ ನಿಘಂಟುಗಳಲ್ಲಿ ಒಂದೇ ಹುಡುಕಾಟ",
+    "den": "Many Kannada dictionaries in one search"
+   },
+   {
+    "url": "https://kagga.sanchaya.net/",
+    "kn": "ಕಗ್ಗ ಸಂಚಯ",
+    "en": "Kagga Sanchaya",
+    "dkn": "ಮಂಕುತಿಮ್ಮನ ಕಗ್ಗದ ಪದ್ಯಗಳು, ದಿನಕ್ಕೊಂದು",
+    "den": "Verses of the Mankutimmana Kagga, one for each day"
+   },
+   {
+    "url": "https://kittel.sanchaya.net/",
+    "kn": "ಕಿಟೆಲ್ ಸಂಚಯ",
+    "en": "Kittel Sanchaya",
+    "dkn": "ಫರ್ಡಿನಾಂಡ್ ಕಿಟೆಲ್ ಅವರ ಬದುಕು ಮತ್ತು ಕೃತಿಗಳು",
+    "den": "The life and works of Ferdinand Kittel"
+   },
+   {
+    "url": "https://karnata.sanchaya.net/",
+    "kn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಭೂಪಟ",
+    "en": "Karnataka Historical Atlas",
+    "dkn": "ರಾಜವಂಶಗಳು, ಅರಸರು, ಯುದ್ಧಗಳು ಮತ್ತು ಸಂಸ್ಕೃತಿ, ನಕ್ಷೆಯ ಮೇಲೆ",
+    "den": "Kingdoms, rulers, wars and culture of Karnataka, on a map"
+   },
+   {
+    "url": "https://bhasha.sanchaya.net/",
+    "kn": "ಭಾಷಾ ಸಂಚಯ",
+    "en": "Bhasha Sanchaya",
+    "dkn": "ಜಗತ್ತಿನ ಭಾಷೆಗಳು ಮತ್ತು ಉಪಭಾಷೆಗಳು, ಬಳಕೆಯಲ್ಲಿರುವವು ಮತ್ತು ಮರೆಯಾದವು, ಒಂದೇ ನಕ್ಷೆಯಲ್ಲಿ",
+    "den": "The world's languages and dialects, living and lost, on one map"
+   },
+   {
+    "url": "https://fonts.sanchaya.net/",
+    "kn": "ಅಕ್ಷರರೂಪ ಸಂಚಯ",
+    "en": "Kannada Fonts",
+    "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಪಟ್ಟಿ, ಮುನ್ನೋಟ ಮತ್ತು ಉಚಿತ ಡೌನ್‌ಲೋಡ್",
+    "den": "An index of Kannada fonts, with previews and free downloads"
+   },
+   {
+    "url": "https://converter.sanchaya.net/",
+    "kn": "ಅಕ್ಷರರೂಪ ಪರಿವರ್ತಕ",
+    "en": "Font Converter",
+    "dkn": "ನುಡಿ, ಶ್ರೀಲಿಪಿ ಮೊದಲಾದ ಹಳೆಯ ಫಾಂಟ್‌ಗಳ ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್‌ಗೆ",
+    "den": "Turns text in Nudi, ShreeLipi and other old fonts into Unicode"
+   },
+   {
+    "url": "https://dani.sanchaya.net/",
+    "kn": "ನುಡಿಯಕ್ಷರ",
+    "en": "Nudiyakshara",
+    "dkn": "ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ",
+    "den": "Speak Kannada and get Unicode text, in the browser"
+   },
+   {
+    "url": "https://chandassu.sanchaya.net/",
+    "kn": "ಛಂದಸ್ಸು ಸಂಚಯ",
+    "en": "Chandassu Sanchaya",
+    "dkn": "ಕನ್ನಡ ಪದ್ಯದ ಛಂದಸ್ಸನ್ನು ಗುರುತಿಸುವ ಉಪಕರಣ",
+    "den": "Finds the metre of a Kannada verse"
+   },
+   {
+    "url": "https://pustaka.sanchaya.net/",
+    "kn": "ಪುಸ್ತಕ ಸಂಚಯ",
+    "en": "Pustaka Sanchaya",
+    "dkn": "ಸುಮಾರು ಒಂದು ಲಕ್ಷದ ಇಪ್ಪತ್ತು ಸಾವಿರ ಕನ್ನಡ ಪುಸ್ತಕಗಳ ಪರಿವಿಡಿ",
+    "den": "An index of about 122,000 Kannada books"
+   },
+   {
+    "url": "https://vyakarana.sanchaya.net/",
+    "kn": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+    "en": "Kannada Grammar",
+    "dkn": "ಪಾಠ, ಉದಾಹರಣೆ ಮತ್ತು ಅಭ್ಯಾಸಗಳೊಂದಿಗೆ ವ್ಯಾಕರಣ ಕಲಿಕೆ",
+    "den": "Grammar lessons with examples and exercises"
+   },
+   {
+    "url": "https://kaibaraha.sanchaya.net/",
+    "kn": "ಕೈಬರಹ ಸಂಚಯ",
+    "en": "Kaibaraha Sanchaya",
+    "dkn": "ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ",
+    "den": "Write by hand and get Unicode text"
+   },
+   {
+    "url": "https://transcribe.sanchaya.net/",
+    "kn": "ಸಂಚಯ ಲಿಪ್ಯಂತರ",
+    "en": "Sanchaya Transcribe",
+    "dkn": "ಹಳೆಯ ಕೈಬರಹದ ದಾಖಲೆಗಳನ್ನು ಸ್ವಯಂಸೇವಕರು ಒಟ್ಟಾಗಿ ಓದಿ ಬರೆಯುವ ತಾಣ",
+    "den": "Volunteers transcribe old handwritten documents together"
+   },
+   {
+    "url": "https://typekannada.sanchaya.net/",
+    "kn": "ಕನ್ನಡ ಟೈಪಿಂಗ್ ಕಲಿಯಿರಿ",
+    "en": "Learn Kannada Typing",
+    "dkn": "ಉಚಿತ ಕನ್ನಡ ಟೈಪಿಂಗ್ ಪಾಠಗಳು",
+    "den": "Free Kannada typing lessons"
+   },
+   {
+    "url": "https://typetest.sanchaya.net/",
+    "kn": "ಅಕ್ಷರರೂಪ ಪರೀಕ್ಷೆ",
+    "en": "Type Test",
+    "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳನ್ನು ನಿಮ್ಮ ಪಠ್ಯದಲ್ಲಿ ಹೋಲಿಸಿ ನೋಡಿ",
+    "den": "Try Kannada fonts side by side with your own text"
+   },
+   {
+    "url": "https://sanchaya.github.io/karnata-keyboard/",
+    "kn": "ಕನ್ನಡ ಕೀಲಿಮಣೆ",
+    "en": "Kannada Keyboard",
+    "dkn": "ಪದ ಸಲಹೆಗಳೊಂದಿಗೆ ಕನ್ನಡ ಟೈಪ್ ಮಾಡಿ",
+    "den": "Type Kannada with word suggestions"
+   },
+   {
+    "url": "https://sanchaya.github.io/font-quality-inspector/",
+    "kn": "ಅಕ್ಷರರೂಪ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷಕ",
+    "en": "Font Quality Inspector",
+    "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಯೂನಿಕೋಡ್ ವ್ಯಾಪ್ತಿ ಮತ್ತು ನಿಯಮಗಳ ಪರಿಶೀಲನೆ",
+    "den": "Checks the Unicode coverage and shaping of Kannada fonts"
+   }
+  ]
+ },
+ {
+  "id": "lit",
+  "kn": "ಸಾಹಿತ್ಯ ಸಂಚಯಗಳು",
+  "en": "Literature collections",
+  "unit": "books",
+  "items": [
+   {
+    "url": "https://vachana.sanchaya.net/",
+    "kn": "ವಚನ ಸಂಚಯ",
+    "en": "Vachana Sanchaya",
+    "dkn": "ಶರಣರ ವಚನಗಳ ಸಂಗ್ರಹ, ಪದ ಮತ್ತು ವಚನಕಾರರ ಹುಡುಕಾಟದೊಂದಿಗೆ",
+    "den": "The vachanas of the Sharanas, searchable by word and by poet"
+   },
+   {
+    "url": "https://gandhi.sanchaya.net/",
+    "kn": "ಗಾಂಧಿ ಸಂಚಯ",
+    "en": "Gandhi Sanchaya",
+    "dkn": "ಗಾಂಧಿ ಕುರಿತ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು",
+    "den": "Digital Kannada books on Gandhi"
+   },
+   {
+    "url": "https://yakshagana.sanchaya.net/",
+    "kn": "ಯಕ್ಷಗಾನ ಪ್ರಸಂಗಗಳು",
+    "en": "Yakshagana Prasangas",
+    "n": 129,
+    "dkn": "",
+    "den": ""
+   }
+  ]
+ },
+ {
+  "id": "writers",
+  "kn": "ಸಾಹಿತಿಗಳ ಸಮಗ್ರ ಸಾಹಿತ್ಯ",
+  "en": "Collected works of writers",
+  "unit": "books",
+  "items": [
+   {
+    "url": "https://apmalathi.sanchaya.net/",
+    "kn": "ಎ. ಪಿ. ಮಾಲತಿ",
+    "en": "A. P. Malathi",
+    "n": 36,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://basavarajaswamy.sanchaya.net/",
+    "kn": "ಬಸವರಾಜ ಸ್ವಾಮಿ",
+    "en": "Basavaraja Swamy",
+    "n": 30,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://bhshridhar.sanchaya.net/",
+    "kn": "ಬಿ. ಎಚ್. ಶ್ರೀಧರ",
+    "en": "B. H. Shridhar",
+    "n": 50,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://cpnagaraj.sanchaya.net/",
+    "kn": "ಸಿ. ಪಿ. ನಾಗರಾಜ",
+    "en": "C. P. Nagaraj",
+    "n": 32,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://dsn.sanchaya.net/",
+    "kn": "ಡಿ. ಎಸ್. ನಾಗಭೂಷಣ",
+    "en": "D. S. Nagabhushana",
+    "n": 170,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://galaganatha.sanchaya.net/",
+    "kn": "ಗಳಗನಾಥ",
+    "en": "Galaganatha",
+    "n": 61,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://gamakashankara.sanchaya.net/",
+    "kn": "ಗಮಕಿ ಆರ್. ಶಂಕರನಾರಾಯಣ",
+    "en": "Gamaki R. Shankaranarayana",
+    "n": 18,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://gkrishnappa.sanchaya.net/",
+    "kn": "ಜಿ. ಕೃಷ್ಣಪ್ಪ",
+    "en": "G. Krishnappa",
+    "n": 27,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://gtn.sanchaya.net/",
+    "kn": "ಜಿ. ಟಿ. ನಾರಾಯಣರಾವ್",
+    "en": "G. T. Narayana Rao",
+    "n": 33,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://havanur.sanchaya.net/",
+    "kn": "ಶ್ರೀನಿವಾಸ ಹಾವನೂರ",
+    "en": "Srinivasa Havanur",
+    "n": 51,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://hdc.sanchaya.net/",
+    "kn": "ಎಚ್. ಡಿ. ಚಂದ್ರಪ್ಪ ಗೌಡ",
+    "en": "H. D. Chandrappa Gowda",
+    "n": 20,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kadanakuppe.sanchaya.net/",
+    "kn": "ಶಿವರಾಮು ಕಾಡನಕುಪ್ಪೆ",
+    "en": "Shivaramu Kadanakuppe",
+    "n": 13,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kaikini.sanchaya.net/",
+    "kn": "ಗೌರೀಶ ಕಾಯ್ಕಿಣಿ",
+    "en": "Gowreesh Kaikini",
+    "n": 32,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kamat.sanchaya.net/",
+    "kn": "ಕೃಷ್ಣಾನಂದ ಕಾಮತ್ ಮತ್ತು ಜೋತ್ಸ್ನಾ ಕಾಮತ್",
+    "en": "Krishnananda Kamat and Jyotsna Kamat",
+    "n": 56,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kanavi.sanchaya.net/",
+    "kn": "ಚೆನ್ನವೀರ ಕಣವಿ ಮತ್ತು ಶಾಂತಾದೇವಿ ಕಣವಿ",
+    "en": "Chennaveera Kanavi and Shantadevi Kanavi",
+    "n": 81,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://ksk.sanchaya.net/",
+    "kn": "ಕೇಶವ ಶರ್ಮ ಕೆ.",
+    "en": "Keshava Sharma K.",
+    "n": 77,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kvn.sanchaya.net/",
+    "kn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಸಂಚಯ",
+    "en": "K. V. Narayana Sanchaya",
+    "dkn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಅವರ ಕನ್ನಡ ಪುಸ್ತಕಗಳು, ಓದಲು ಮುಕ್ತ",
+    "den": "Dr. K. V. Narayana's Kannada books, free to read",
+    "n": 11
+   },
+   {
+    "url": "https://kvsubbanna.sanchaya.net/",
+    "kn": "ಕೆ. ವಿ. ಸುಬ್ಬಣ್ಣ",
+    "en": "K. V. Subbanna",
+    "n": 15,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://marakini.sanchaya.net/",
+    "kn": "ಸಬಿತಾ ಮರಕಿಣಿ ಮತ್ತು ಎಂ. ಬಿ. ಮರಕಿಣಿ",
+    "en": "Sabitha Marakini and M. B. Marakini",
+    "n": 11,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://mvenkataswamy.sanchaya.net/",
+    "kn": "ಎಂ. ವೆಂಕಟಸ್ವಾಮಿ",
+    "en": "M. Venkataswamy",
+    "n": 17,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://niranjana.sanchaya.net/",
+    "kn": "ನಿರಂಜನ",
+    "en": "Niranjana",
+    "n": 44,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://oln.sanchaya.net/",
+    "kn": "ಓ. ಎಲ್. ನಾಗಭೂಷಣ ಸ್ವಾಮಿ",
+    "en": "O. L. Nagabhushana Swamy",
+    "n": 14,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://padmashreedhar.sanchaya.net/",
+    "kn": "ಪದ್ಮಾ ಶ್ರೀಧರ್",
+    "en": "Padma Shreedhar",
+    "n": 34,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://pavem.sanchaya.net/",
+    "kn": "ಪಾ. ವೆಂ. ಆಚಾರ್ಯ",
+    "en": "Pa. Vem. Acharya",
+    "n": 68,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://pvn.sanchaya.net/",
+    "kn": "ಪಿ. ವಿ. ನಾರಾಯಣ",
+    "en": "P. V. Narayana",
+    "n": 48,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://ramjandarga.sanchaya.net/",
+    "kn": "ರಂಜಾನ್ ದರ್ಗಾ",
+    "en": "Ramjan Darga",
+    "n": 34,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://rlakshminarayana.sanchaya.net/",
+    "kn": "ಆರ್. ಲಕ್ಷ್ಮೀನಾರಾಯಣ",
+    "en": "R. Lakshminarayana",
+    "n": 23,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://rvbhandari.sanchaya.net/",
+    "kn": "ಆರ್. ವಿ. ಭಂಡಾರಿ",
+    "en": "R. V. Bhandari",
+    "n": 17,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://savitha.sanchaya.net/",
+    "kn": "ಸವಿತಾ ನಾಗಭೂಷಣ",
+    "en": "Savitha Nagabhushana",
+    "n": 22,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://shantanaik.sanchaya.net/",
+    "kn": "ಶಿರಗಾನಹಳ್ಳಿ ಶಾಂತನಾಯ್ಕ",
+    "en": "Shiraganahalli Shantanaik",
+    "n": 38,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://shirahatti.sanchaya.net/",
+    "kn": "ಲಕ್ಕಪ್ಪ ಅ. ಶಿರಹಟ್ಟಿ",
+    "en": "Lakkappa A. Shirahatti",
+    "n": 17,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://tranantharamu.sanchaya.net/",
+    "kn": "ಟಿ. ಆರ್. ಅನಂತರಾಮು",
+    "en": "T. R. Anantharamu",
+    "n": 32,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://vijayasubbaraj.sanchaya.net/",
+    "kn": "ವಿಜಯ ಸುಬ್ಬರಾಜ್",
+    "en": "Vijaya Subbaraj",
+    "n": 63,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://woodeypkrishna.sanchaya.net/",
+    "kn": "ವೂಡೇ ಪಿ. ಕೃಷ್ಣ",
+    "en": "Woodey P. Krishna",
+    "n": 55,
+    "dkn": "",
+    "den": ""
+   }
+  ]
+ },
+ {
+  "id": "mags",
+  "kn": "ಪತ್ರಿಕೆಗಳು",
+  "en": "Magazines and newspapers",
+  "unit": "issues",
+  "items": [
+   {
+    "url": "https://achala.sanchaya.net/",
+    "kn": "ಅಚಲ",
+    "en": "Achala",
+    "n": 143,
+    "dkn": "ತಿಂಗಳ ಪತ್ರಿಕೆ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://antaranga.sanchaya.net/",
+    "kn": "ಅಂತರಂಗ",
+    "en": "Antaranga",
+    "n": 36,
+    "dkn": "ವಾರಪತ್ರಿಕೆ",
+    "den": "Weekly"
+   },
+   {
+    "url": "https://arthamag.sanchaya.net/",
+    "kn": "ಅರ್ಥ",
+    "en": "Artha",
+    "n": 18,
+    "dkn": "ಅರ್ಥಶಾಸ್ತ್ರದ ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Economics monthly"
+   },
+   {
+    "url": "https://bhavana.sanchaya.net/",
+    "kn": "ಭಾವನಾ",
+    "en": "Bhavana",
+    "n": 16,
+    "dkn": "ಮಾಸಿಕ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://bisilabadhuku.sanchaya.net/",
+    "kn": "ಬಿಸಿಲ ಬದುಕು",
+    "en": "Bisila Baduku",
+    "n": 40,
+    "dkn": "ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://deevatige.sanchaya.net/",
+    "kn": "ದೀವಟಿಗೆ",
+    "en": "Deevatige",
+    "n": 23,
+    "dkn": "ವಾರ್ತಾಪತ್ರಿಕೆ",
+    "den": "Newspaper"
+   },
+   {
+    "url": "https://gaurilankesh.sanchaya.net/",
+    "kn": "ಗೌರಿ ಲಂಕೇಶ್ ಪತ್ರಿಕೆ",
+    "en": "Gauri Lankesh Patrike",
+    "n": 597,
+    "dkn": "ವಾರಪತ್ರಿಕೆ",
+    "den": "Weekly"
+   },
+   {
+    "url": "https://honganasu.sanchaya.net/",
+    "kn": "ಹೊಂಗನಸು",
+    "en": "Honganasu",
+    "n": 83,
+    "dkn": "ಬಿ. ಎಂ. ಶ್ರೀ ಪ್ರತಿಷ್ಠಾನದ ವಾರ್ತಾಪತ್ರ",
+    "den": "Newsletter of the B. M. Shri Foundation"
+   },
+   {
+    "url": "https://hosamanushya.sanchaya.net/",
+    "kn": "ಹೊಸ ಮನುಷ್ಯ",
+    "en": "Hosa Manushya",
+    "n": 171,
+    "dkn": "ಮಾಸಿಕ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://hosatu.sanchaya.net/",
+    "kn": "ಹೊಸತು",
+    "en": "Hosatu",
+    "n": 244,
+    "dkn": "ಮಾಸಿಕ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://janapadavichara.sanchaya.net/",
+    "kn": "ಜನಪದ ವಿಚಾರ",
+    "en": "Janapada Vichara",
+    "dkn": "ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Monthly",
+    "n": 208
+   },
+   {
+    "url": "https://kaanana.sanchaya.net/",
+    "kn": "ಕಾನನ",
+    "en": "Kaanana",
+    "n": 192,
+    "dkn": "ವನ್ಯವಿಜ್ಞಾನದ ಇ-ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Wildlife science e-magazine"
+   },
+   {
+    "url": "https://kanaka.sanchaya.net/",
+    "kn": "ಕನಕ",
+    "en": "Kanaka",
+    "n": 25,
+    "dkn": "ವಿಜ್ಞಾನ ಪತ್ರಿಕೆ",
+    "den": "Science magazine"
+   },
+   {
+    "url": "https://karmaveera.sanchaya.net/",
+    "kn": "ಕರ್ಮವೀರ",
+    "en": "Karmaveera",
+    "n": 145,
+    "dkn": "ವಾರಪತ್ರಿಕೆ",
+    "den": "Weekly"
+   },
+   {
+    "url": "https://kasturi.sanchaya.net/",
+    "kn": "ಕಸ್ತೂರಿ",
+    "en": "Kasturi",
+    "n": 482,
+    "dkn": "ಮಾಸಿಕ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://kutuhali.sanchaya.net/",
+    "kn": "ಕುತೂಹಲಿ",
+    "en": "Kutuhali",
+    "n": 36,
+    "dkn": "ವಿಜ್ಞಾನ ಪತ್ರಿಕೆ",
+    "den": "Science magazine"
+   },
+   {
+    "url": "https://lochana.sanchaya.net/",
+    "kn": "ಕರ್ನಾಟಕ ಲೋಚನ",
+    "en": "Karnataka Lochana",
+    "n": 70,
+    "dkn": "ಷಾಣ್ಮಾಸಿಕ ವಿದ್ವತ್ ಪತ್ರಿಕೆ",
+    "den": "Half-yearly research journal"
+   },
+   {
+    "url": "https://maathukathe.sanchaya.net/",
+    "kn": "ಮಾತುಕತೆ",
+    "en": "Maathukathe",
+    "n": 125,
+    "dkn": "ನೀನಾಸಂ ರಂಗಶಿಕ್ಷಣ ಕೇಂದ್ರದ ಪತ್ರಿಕೆ",
+    "den": "Magazine of the Ninasam theatre school"
+   },
+   {
+    "url": "https://mungaru.sanchaya.net/",
+    "kn": "ಮುಂಗಾರು",
+    "en": "Mungaru",
+    "n": 67,
+    "dkn": "ದಿನಪತ್ರಿಕೆ",
+    "den": "Newspaper"
+   },
+   {
+    "url": "https://munjavu.sanchaya.net/",
+    "kn": "ಮುಂಜಾವು",
+    "en": "Munjavu",
+    "n": 268,
+    "dkn": "ವಾರ್ತಾಪತ್ರಿಕೆ",
+    "den": "Newspaper"
+   },
+   {
+    "url": "https://naguvananda.sanchaya.net/",
+    "kn": "ನಗುವ ನಂದ",
+    "en": "Naguva Nanda",
+    "n": 35,
+    "dkn": "ವಾರಪತ್ರಿಕೆ",
+    "den": "Weekly"
+   },
+   {
+    "url": "https://nammamanasa.sanchaya.net/",
+    "kn": "ನಮ್ಮ ಮಾನಸ",
+    "en": "Namma Manasa",
+    "n": 267,
+    "dkn": "ತಿಂಗಳ ಪತ್ರಿಕೆ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://panchama.sanchaya.net/",
+    "kn": "ಪಂಚಮ",
+    "en": "Panchama",
+    "n": 104,
+    "dkn": "ಕರ್ನಾಟಕ ಸಾಹಿತ್ಯ ಅಕಾಡೆಮಿಯ ಪತ್ರಿಕೆ",
+    "den": "Journal of the Karnataka Sahitya Academy"
+   },
+   {
+    "url": "https://samvaada.sanchaya.net/",
+    "kn": "ಸಂವಾದ",
+    "en": "Samvaada",
+    "n": 120,
+    "dkn": "ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Monthly"
+   },
+   {
+    "url": "https://sankula.sanchaya.net/",
+    "kn": "ಸಂಕುಲ",
+    "en": "Sankula",
+    "n": 28,
+    "dkn": "ಸೃಜನಶೀಲ ಕಲೆಗಳ ದ್ವೈಮಾಸಿಕ",
+    "den": "Arts bimonthly"
+   },
+   {
+    "url": "https://siddhaganga.sanchaya.net/",
+    "kn": "ಸಿದ್ಧಗಂಗಾ",
+    "en": "Siddhaganga",
+    "n": 213,
+    "dkn": "ತ್ರೈಮಾಸಿಕ",
+    "den": "Quarterly"
+   },
+   {
+    "url": "https://sutra.sanchaya.net/",
+    "kn": "ಸೂತ್ರ",
+    "en": "Sutra",
+    "n": 15,
+    "dkn": "ವಿಜ್ಞಾನ ಮತ್ತು ಗಣಿತದ ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Science and maths monthly"
+   }
+  ]
+ },
+ {
+  "id": "inst",
+  "kn": "ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಗ್ರಂಥಾಲಯಗಳು",
+  "en": "Institutions and libraries",
+  "unit": "books",
+  "items": [
+   {
+    "url": "https://archaeology.sanchaya.net/",
+    "kn": "ಪ್ರಾಚ್ಯವಸ್ತು ಮತ್ತು ಸಂಗ್ರಹಾಲಯಗಳ ನಿರ್ದೇಶನಾಲಯ",
+    "en": "Directorate of Archaeology and Museums",
+    "n": 23,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://ithihasadarshana.sanchaya.net/",
+    "kn": "ಇತಿಹಾಸ ದರ್ಶನ (ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಅಕಾದೆಮಿ)",
+    "en": "Itihasa Darshana (Karnataka Itihasa Academy)",
+    "n": 36,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kuh.sanchaya.net/",
+    "kn": "ಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಹಂಪಿ",
+    "en": "Kannada University, Hampi",
+    "n": 189,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://lalitakale.sanchaya.net/",
+    "kn": "ಕರ್ನಾಟಕ ಲಲಿತಕಲಾ ಅಕಾಡೆಮಿ",
+    "en": "Karnataka Lalitakala Academy",
+    "n": 155,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://shilpakale.sanchaya.net/",
+    "kn": "ಕರ್ನಾಟಕ ಶಿಲ್ಪಕಲಾ ಅಕಾಡೆಮಿ",
+    "en": "Karnataka Shilpakala Academy",
+    "n": 69,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://arebashe.sanchaya.net/",
+    "kn": "ಕರ್ನಾಟಕ ಅರೆಭಾಷೆ ಅಕಾಡೆಮಿ",
+    "en": "Karnataka Arebhashe Academy",
+    "n": 249,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://ondanemaale.sanchaya.net/",
+    "kn": "ಒಂದಾಣೆ ಮಾಲೆ",
+    "en": "Ondane Maale series",
+    "n": 222,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://kannadasahityaranga.sanchaya.net/",
+    "kn": "ಕನ್ನಡ ಸಾಹಿತ್ಯ ರಂಗ, ಅಮೆರಿಕ",
+    "en": "Kannada Sahitya Ranga, USA",
+    "n": 14,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://dharmathadka.sanchaya.net/",
+    "kn": "ಧರ್ಮತ್ತಡ್ಕ ಗ್ರಾಮ ಗ್ರಂಥಾಲಯ",
+    "en": "Dharmathadka village library",
+    "n": 22,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://ssacc.sanchaya.net/",
+    "kn": "ಶ್ರೀ ಶಂಕರ ಕಾಲೇಜು ಗ್ರಂಥಾಲಯ, ನವಲಗುಂದ",
+    "en": "Shri Shankar College library, Navalgund",
+    "n": 24,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://cftri.sanchaya.net/",
+    "kn": "ಸಿಎಸ್‌ಐಆರ್–ಸಿಎಫ್‌ಟಿಆರ್‌ಐ ಗ್ರಂಥಾಲಯ",
+    "en": "CSIR-CFTRI library",
+    "n": 3159,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://sochara.sanchaya.net/",
+    "kn": "ಸೋಚಾರ, ಸಮುದಾಯ ಆರೋಗ್ಯ",
+    "en": "SOCHARA, community health",
+    "n": 24,
+    "dkn": "",
+    "den": ""
+   }
+  ]
+ },
+ {
+  "id": "langs",
+  "kn": "ಇತರ ಭಾಷೆಗಳು",
+  "en": "Other languages",
+  "unit": "books",
+  "items": [
+   {
+    "url": "https://konkani.sanchaya.net/",
+    "kn": "ಕೊಂಕಣಿ ಪುಸ್ತಕಗಳು",
+    "en": "Konkani books",
+    "n": 1614,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://tulu.sanchaya.net/",
+    "kn": "ತುಳು ಪುಸ್ತಕಗಳು",
+    "en": "Tulu books",
+    "n": 119,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://odia.sanchaya.net/",
+    "kn": "ಒಡಿಯಾ ಪುಸ್ತಕಗಳು",
+    "en": "Odia books",
+    "n": 1242,
+    "dkn": "",
+    "den": ""
+   },
+   {
+    "url": "https://sindhi.sanchaya.net/",
+    "kn": "ಸಿಂಧಿ ಪುಸ್ತಕಗಳು",
+    "en": "Sindhi books",
+    "n": 2445,
+    "dkn": "",
+    "den": ""
+   }
+  ]
+ },
+ {
+  "id": "media",
+  "kn": "ರೇಡಿಯೋ, ಟಿವಿ, ಸಿನಿಮಾ ಮತ್ತು ಸುದ್ದಿ",
+  "en": "Radio, TV, films and news",
+  "unit": "",
+  "items": [
+   {
+    "url": "https://radio.sanchaya.net/",
+    "kn": "ರೇಡಿಯೋ ಸಂಚಯ",
+    "en": "Radio Sanchaya",
+    "dkn": "ಕನ್ನಡ ಮತ್ತು ಕರ್ನಾಟಕದ ರೇಡಿಯೋ ಕೇಂದ್ರಗಳನ್ನು ಆಲಿಸಿ",
+    "den": "Listen to Kannada and Karnataka radio"
+   },
+   {
+    "url": "https://podcast.sanchaya.net/",
+    "kn": "ಪಾಡ್‌ಕಾಸ್ಟ್ ಸಂಚಯ",
+    "en": "Podcast Sanchaya",
+    "dkn": "ಕನ್ನಡ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಆಲಿಸಿ",
+    "den": "Listen to Kannada podcasts"
+   },
+   {
+    "url": "https://tv.sanchaya.net/",
+    "kn": "ಟಿವಿ ಸಂಚಯ",
+    "en": "TV Sanchaya",
+    "dkn": "ಕನ್ನಡ ಟಿವಿ ವಾಹಿನಿಗಳನ್ನು ನೇರವಾಗಿ ನೋಡಿ",
+    "den": "Watch Kannada TV channels live"
+   },
+   {
+    "url": "https://cinema.sanchaya.net/",
+    "kn": "ಚಿತ್ರ ಸಂಚಯ",
+    "en": "Chitra Sanchaya",
+    "dkn": "ಕನ್ನಡ ಚಲನಚಿತ್ರಗಳನ್ನು ಉಚಿತವಾಗಿ ನೋಡಿ",
+    "den": "Watch Kannada films free"
+   },
+   {
+    "url": "https://news.sanchaya.net/",
+    "kn": "ಸುದ್ದಿ ಸಂಚಯ",
+    "en": "Suddi Sanchaya",
+    "dkn": "ಕನ್ನಡ ಸುದ್ದಿ ಶೀರ್ಷಿಕೆಗಳು ಒಂದೇ ಕಡೆ",
+    "den": "Kannada news headlines in one place"
+   }
+  ]
+ }
+]

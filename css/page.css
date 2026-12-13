@@ -24,3 +24,13 @@
 .wl li { padding: 3px 0; break-inside: avoid; }
 .wl .meta { color: var(--mute); font-size: .8rem; }
 .wtext :target { background: rgba(255,200,0,.18); border-radius: 4px; scroll-margin-top: 120px; }
+
+/* All Sanchaya projects page */
+.sjump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.sjump a { font-size: .82rem; padding: 4px 10px; border: 1px solid var(--line, #e2e2e2); border-radius: 999px; text-decoration: none; color: var(--ink, #1a1a1a); background: #fff; }
+.sjump a:hover, .sjump a:focus-visible { border-color: var(--ink, #1a1a1a); }
+.sl { --era: #1a1a1a; scroll-margin-top: 90px; }
+.sl li { position: relative; padding: 5px 0; overflow-wrap: anywhere; }
+.sl li > a { font-weight: 600; }
+.sl .meta { display: block; }
+.sl .sh { display: block; color: var(--mute, #666); font-size: .74rem; }
