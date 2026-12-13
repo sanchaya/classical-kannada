@@ -1,0 +1,25 @@
+/* Work pages and the works list */
+.wpage { max-width: 760px; margin: 0 auto; padding: 18px 18px 30px; text-align: left; }
+.wpage > h1 { text-align: center; margin: 10px 0 0; }
+.wpage > .tagline { text-align: center; color: var(--mute); margin-top: 4px; }
+.crumbs { font-size: .85rem; color: var(--mute); margin-bottom: 10px; }
+.crumbs a { color: inherit; }
+.work { border-top: 6px solid var(--era, #777); background: #fff; border-radius: 14px; padding: 16px 20px 8px; box-shadow: 0 1px 6px rgba(0,0,0,.06); }
+.work .kind { margin: 0; font-size: .8rem; color: var(--mute); }
+.work h1 { margin: 4px 0 0; font-size: 1.7rem; }
+.work .roman, .work .alt { margin: 0; color: var(--mute); }
+.work dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 14px 0; }
+.work dt { color: var(--mute); }
+.work dd { margin: 0; }
+.work .dnote { font-size: .9rem; color: #444; }
+.work .rid { font-size: .75rem; color: var(--mute); text-align: right; }
+.wtext { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; font-size: 1.05rem; line-height: 1.9; }
+.rel { margin-top: 22px; }
+.rel h2, .wl h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.rel ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.rel li a { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; font-size: .9rem; }
+.wl { border-left: 4px solid var(--era, #777); padding-left: 14px; margin: 22px 0; }
+.wl h2 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
+.wl ul { list-style: none; padding: 0; margin: 0; columns: 2 260px; }
+.wl li { padding: 3px 0; break-inside: avoid; }
+.wl .meta { color: var(--mute); font-size: .8rem; }

@@ -59,3 +59,19 @@ file keeps Pages from processing the site.
 ## License
 
 CC BY-SA 4.0, apart from the fonts (SIL Open Font License 1.1) and the map outlines (CC BY 4.0). See `LICENSE`.
+
+## Work pages, texts and the sitemap
+
+Every work has its own page at `/works/<id-lowercase>/` (for example `/works/kn-0046/`), and `/works/` lists them all by period.
+To add a work's text, save it as `texts/<ID>.txt` (see `texts/README.md`).
+After changing the catalogue or a text, run:
+
+```
+python3 tools/build_data.py /path/to/data js/data.js   # only when the catalogue changed
+python3 tools/build_pages.py
+```
+
+`build_pages.py` writes the work pages, `sitemap.xml` and the offline service worker `sw.js`.
+When CSS or JS changes, bump the `?v=` number in `index.html` first, then run it.
+
+The site is an installable app (`manifest.webmanifest`, `sw.js`, `js/pwa.js`).

@@ -108,6 +108,8 @@
     }
     d.appendChild(dl);
     if (w.notes) d.appendChild(el('p', { 'class': 'dnote', lang: 'en' }, w.notes));
+    var pg = el('a', { 'class': 'pagelink', href: '/works/' + w.id.toLowerCase() + '/' }, 'ಈ ಕೃತಿಯ ಪುಟ ತೆರೆಯಿರಿ');
+    d.appendChild(el('p', {}, '')).appendChild(pg);
     d.appendChild(el('p', { 'class': 'rid', lang: 'en' }, w.id));
     var dlg = $('#detail');
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
