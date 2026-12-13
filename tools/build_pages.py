@@ -53,10 +53,14 @@ def slug(wid):
     return wid.lower()
 
 
-def head(title, desc, path, v, ld=None, kind='website'):
+def head(title, desc, path, v, ld=None, kind='website', image=None, alt=None):
     """path is the page's path without the language prefix, like /works/kn-0015/."""
     url = SITE + pre() + path
-    loc, alt = ('kn_IN', 'en_IN') if LANG == 'kn' else ('en_IN', 'kn_IN')
+    loc, oloc = ('kn_IN', 'en_IN') if LANG == 'kn' else ('en_IN', 'kn_IN')
+    # Link preview image, 1200x630, drawn by tools/build_og.py
+    image = SITE + (image or L('/img/og.png', '/img/og-en.png'))
+    alt = alt or L('ಸಂಚಯ ಲೋಗೋ, ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ ಎಂಬ ಹೆಸರು ಮತ್ತು ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಕಾಲಗಳ ಬಣ್ಣದ ಡಬ್ಬಿಗಳು',
+                   'Sanchaya logo, the name Classical Kannada Sanchaya and coloured boxes for the periods of Kannada literature')
     out = ['<!doctype html>', '<html lang="%s" data-lang-fixed="%s">' % (LANG, LANG), '<head>', '<meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>%s</title>' % e(title), '<meta name="description" content="%s">' % e(desc),
@@ -66,9 +70,12 @@ def head(title, desc, path, v, ld=None, kind='website'):
            '<link rel="alternate" hreflang="x-default" href="%s/en%s">' % (SITE, path),
            '<meta property="og:type" content="%s">' % kind, '<meta property="og:site_name" content="%s">' % L(NAME, NAME_EN),
            '<meta property="og:title" content="%s">' % e(title), '<meta property="og:description" content="%s">' % e(desc),
-           '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="%s/img/logo.png">' % SITE,
-           '<meta property="og:locale" content="%s">' % loc, '<meta property="og:locale:alternate" content="%s">' % alt,
-           '<meta name="twitter:card" content="summary">', '<meta name="twitter:title" content="%s">' % e(title),
+           '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="%s">' % image,
+           '<meta property="og:image:type" content="image/png">', '<meta property="og:image:width" content="1200">',
+           '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="%s">' % e(alt),
+           '<meta property="og:locale" content="%s">' % loc, '<meta property="og:locale:alternate" content="%s">' % oloc,
+           '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:image" content="%s">' % image,
+           '<meta name="twitter:image:alt" content="%s">' % e(alt), '<meta name="twitter:title" content="%s">' % e(title),
            '<meta name="twitter:description" content="%s">' % e(desc),
            '<meta name="theme-color" content="#ffffff">', '<link rel="manifest" href="/manifest.webmanifest">',
            '<link rel="icon" type="image/png" sizes="32x32" href="/img/ico/favicon-32x32.png">',
@@ -223,7 +230,11 @@ def build(d, v):
             work,
             {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
                 {'@type': 'ListItem', 'position': i + 1, 'name': html.unescape(n), 'item': u} for i, (n, u) in enumerate(crumbs)]}]}
-        h = head(ttl, desc, path, v, ld, 'article') + topbar('works')
+        img = '/img/og/%s.png' % slug(w['id'])
+        work['image'] = SITE + img
+        poet_alt = L(w.get('author_kn') or w['author_or_attribution'], w['author_or_attribution'] or w.get('author_kn'))
+        img_alt = '%s%s, %s' % (t, (' · ' + poet_alt) if poet_alt else '', L(NAME, NAME_EN))
+        h = head(ttl, desc, path, v, ld, 'article', img, img_alt) + topbar('works')
         body = ['<main id="main" class="wpage" style="--era:%s">' % p['color']]
         body.append('<nav class="crumbs" aria-label="%s"><a href="/">%s</a> › <a href="%s/works/">%s</a> › <a href="%s/works/#%s">%s</a></nav>' % (
             B('ದಾರಿ', 'Breadcrumb'), crumbs[0][0], P, crumbs[1][0], P, e(anchor(w['period'])), crumbs[2][0]))
@@ -298,6 +309,13 @@ def build(d, v):
 def main():
     global LANG
     d = load(); v = version()
+    # Link preview images (img/og*.png). They need Pillow with raqm, fontTools and brotli;
+    # where those are missing the old images stay and the pages still build.
+    try:
+        import build_og
+        build_og.main()
+    except ImportError as err:
+        print('share images not redrawn (%s)' % err)
     rows = d['rows']
     hashes = {}
     for LANG in ('kn', 'en'):
