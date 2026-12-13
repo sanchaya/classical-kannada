@@ -237,6 +237,8 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
 
 /* Arrows on rows that scroll sideways (js/hscroll.js). An arrow shows only while there is more that way. */
 .hs { position: relative; }
+/* The scroller itself holds anything positioned inside it, so hidden labels in off-screen cards cannot widen the page. */
+.hs > .hs-s { position: relative; }
 .hs-btn { display: none; position: absolute; z-index: 3; width: 32px; height: 32px; padding: 0 0 3px; border-radius: 50%;
   border: 1px solid var(--line, #e2e2e2); background: #fff; color: var(--ink, #1a1a1a); font: 700 1.35rem/1 system-ui, sans-serif;
   box-shadow: 0 1px 6px rgba(0,0,0,.18); cursor: pointer; align-items: center; justify-content: center; }
