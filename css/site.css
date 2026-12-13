@@ -4,7 +4,21 @@ body { font-family: "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", "
 .view { max-width: 1180px; margin: 0 auto; padding: 0 20px 36px; }
 
 /* Tabs */
-.tabs { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; gap: 6px; padding: 8px 12px; background: rgba(251,249,245,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+/* Top bar: logo, project name and tabs stay on screen while scrolling, on phones too */
+.stick { position: sticky; top: 0; z-index: 10; background: rgba(251,249,245,.95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.stick-in { max-width: 1180px; margin: 0 auto; }
+.stick .top { max-width: none; margin: 0; padding: 8px 16px 0; }
+.stick .brand { position: static; justify-content: flex-start; gap: 12px; pointer-events: auto; }
+.stick .logo img { height: 32px; }
+.projname { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.05rem; border-left: 1px solid var(--line); padding-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tabs { display: flex; justify-content: center; gap: 6px; padding: 6px 12px 8px; }
+@media (min-width: 760px) {
+  .stick-in { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+  .stick .top { padding: 8px 0; }
+  .stick .logo img { height: 36px; }
+  .tabs { padding: 8px 0; }
+}
+@media (max-width: 380px) { .projname { font-size: .95rem; } .tabs a { padding: 6px 12px; } }
 .tabs a { text-decoration: none; padding: 6px 18px; border-radius: 999px; color: var(--mute); font-weight: 600; font-size: .95rem; }
 .tabs a:hover { color: var(--ink); background: #f0ece4; }
 .tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
@@ -141,3 +155,6 @@ dialog#detail form { padding: 6px 22px 16px; text-align: right; }
 }
 @media (max-width: 420px) { .cards { grid-template-columns: 1fr; } .tl-chip { max-width: 100%; } }
 #more { height: auto; }
+.orglinks a { margin: 0 4px; }
+html { scroll-padding-top: 120px; }
+footer .about { max-width: 640px; margin: 0 auto 10px; }
