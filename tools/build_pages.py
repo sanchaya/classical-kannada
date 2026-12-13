@@ -355,7 +355,7 @@ def main():
     shell = ['/', '/works/', '/en/works/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
-    shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'pwa')]
+    shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'hscroll', 'pwa')]
     if os.path.exists(os.path.join(ROOT, 'js', 'fulltext.js')):
         shell.append('/js/fulltext.js?v=%s' % v)
     for f in ('js/reader.js', 'css/reader.css'):
