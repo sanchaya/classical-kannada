@@ -83,7 +83,7 @@
       head.textContent = label() + ': ' + nWorks(ws.length) + ', ' + nParts(both.length);
       var list = document.createElement('ul');
       var jobs = ws.slice(0, 8).map(function (wi) {
-        var w = meta.works[wi], ps = byWork[wi].sort(function (a, b) { return a - b; }), url = './works/' + w[0].toLowerCase() + '/';
+        var w = meta.works[wi], ps = byWork[wi].sort(function (a, b) { return a - b; }), url = (window.CK && window.CK.lang === 'en' ? './en/works/' : './works/') + w[0].toLowerCase() + '/';
         var li = document.createElement('li');
         li.innerHTML = '<a class="tw" href="' + url + '">' + esc(w[1]) + '</a> <span class="tn">' + nParts(ps.length) + '</span>';
         list.appendChild(li);

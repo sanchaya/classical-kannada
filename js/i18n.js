@@ -44,7 +44,10 @@
     for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
     return 'en';
   }
-  var lang = pick();
+  // A work page is written in one language (data-lang-fixed); its other language is at the hreflang link.
+  var fixed = document.documentElement.getAttribute('data-lang-fixed');
+  var lang = LANGS[fixed] ? fixed : pick();
+  if (fixed) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
   document.documentElement.lang = lang;
 
   var KD = '೦೧೨೩೪೫೬೭೮೯';
@@ -55,6 +58,8 @@
     set: function (l) {
       if (!LANGS[l] || l === lang) return;
       try { localStorage.setItem(KEY, l); } catch (e) {}
+      var alt = fixed && document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+      if (alt) { location.href = alt.getAttribute('href') + location.hash; return; }
       try { var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch (e) {}
       location.reload();
     }
@@ -97,6 +102,7 @@
         var kv = p.split(':'); if (kv[1]) e.setAttribute(kv[0].trim(), CK.t(kv[1].trim()));
       });
     });
+    if (lang === 'en') Array.prototype.forEach.call(document.querySelectorAll('[data-href-en]'), function (e) { e.setAttribute('href', e.getAttribute('data-href-en')); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-langs]'), switcher);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();

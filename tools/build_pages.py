@@ -6,8 +6,12 @@ Usage: python3 tools/build_pages.py        (run from the repo root, after build_
 Reads js/data.js. If texts/<ID>.txt exists (for example texts/KN-0046.txt),
 its text goes on that work's page: UTF-8 plain text, stanzas or paragraphs
 separated by a blank line, lines kept as written.
-Writes works/<id-lowercase>/index.html, works/index.html, sitemap.xml, sw.js.
+Writes each page twice, one language each, so search engines see plain HTML:
+Kannada at works/<id-lowercase>/ and works/, English at en/works/<id-lowercase>/ and en/works/.
+The two are tied together with hreflang links. Also writes sitemap.xml (with hreflang
+alternates), sw.js and tools/lastmod.json (the day each page's content last changed).
 """
+import hashlib
 import datetime, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,19 +20,23 @@ SUPPORT = 'https://sanchaya.org/support-us/'
 NAME = 'ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ'
 NAME_EN = 'Classical Kannada Sanchaya'
 TODAY = datetime.date.today().isoformat()
+LICENSE = 'https://creativecommons.org/licenses/by-sa/4.0/'
 e = lambda s: html.escape(s or '', quote=True)
+LANG = 'kn'   # the language of the page being written
 
 
 def B(kn, en):
-    """Both languages, escaped; the page shows the reader's one (see js/i18n.js and css/site.css)."""
-    kn, en = kn or en or '', en or kn or ''
-    if kn == en:
-        return e(kn)
-    return '<span data-l="kn">%s</span><span data-l="en" lang="en">%s</span>' % (e(kn), e(en))
+    """The page's language only, escaped."""
+    return e((kn or en) if LANG == 'kn' else (en or kn))
 
 
-def Braw(kn, en):
-    return '<span data-l="kn">%s</span><span data-l="en" lang="en">%s</span>' % (kn, en)
+def L(kn, en):
+    """The same, not escaped."""
+    return (kn or en) if LANG == 'kn' else (en or kn)
+
+
+def pre():
+    return '' if LANG == 'kn' else '/en'
 
 
 def load():
@@ -46,15 +54,22 @@ def slug(wid):
 
 
 def head(title, desc, path, v, ld=None, kind='website'):
-    url = SITE + path
-    out = ['<!doctype html>', '<html lang="kn">', '<head>', '<meta charset="utf-8">',
+    """path is the page's path without the language prefix, like /works/kn-0015/."""
+    url = SITE + pre() + path
+    loc, alt = ('kn_IN', 'en_IN') if LANG == 'kn' else ('en_IN', 'kn_IN')
+    out = ['<!doctype html>', '<html lang="%s" data-lang-fixed="%s">' % (LANG, LANG), '<head>', '<meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            '<title>%s</title>' % e(title), '<meta name="description" content="%s">' % e(desc),
            '<link rel="canonical" href="%s">' % url,
-           '<meta property="og:type" content="%s">' % kind, '<meta property="og:site_name" content="%s">' % NAME,
+           '<link rel="alternate" hreflang="kn" href="%s%s">' % (SITE, path),
+           '<link rel="alternate" hreflang="en" href="%s/en%s">' % (SITE, path),
+           '<link rel="alternate" hreflang="x-default" href="%s/en%s">' % (SITE, path),
+           '<meta property="og:type" content="%s">' % kind, '<meta property="og:site_name" content="%s">' % L(NAME, NAME_EN),
            '<meta property="og:title" content="%s">' % e(title), '<meta property="og:description" content="%s">' % e(desc),
            '<meta property="og:url" content="%s">' % url, '<meta property="og:image" content="%s/img/logo.png">' % SITE,
-           '<meta name="twitter:card" content="summary">',
+           '<meta property="og:locale" content="%s">' % loc, '<meta property="og:locale:alternate" content="%s">' % alt,
+           '<meta name="twitter:card" content="summary">', '<meta name="twitter:title" content="%s">' % e(title),
+           '<meta name="twitter:description" content="%s">' % e(desc),
            '<meta name="theme-color" content="#ffffff">', '<link rel="manifest" href="/manifest.webmanifest">',
            '<link rel="icon" type="image/png" sizes="32x32" href="/img/ico/favicon-32x32.png">',
            '<link rel="apple-touch-icon" href="/img/ico/android-chrome-192x192.png">']
@@ -62,20 +77,20 @@ def head(title, desc, path, v, ld=None, kind='website'):
     for c in ('fonts', 'portal', 'site', 'page'):
         out.append('<link rel="stylesheet" href="/css/%s.css?v=%s">' % (c, v))
     if ld:
-        out.append('<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False))
+        out.append('<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'))
     out += ['</head>', '<body class="page">', '<a class="skip" href="#main">%s</a>' % B('ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ', 'Skip to the main content')]
     return out
 
 
 def topbar(cur):
     tabs = [('/#home', 'home', 'ಮುಖಪುಟ', 'Home'), ('/#timeline', 'timeline', 'ಕಾಲರೇಖೆ', 'Timeline'),
-            ('/#map', 'map', 'ನಕ್ಷೆ', 'Map'), ('/works/', 'works', 'ಕೃತಿಗಳು', 'Works')]
+            ('/#map', 'map', 'ನಕ್ಷೆ', 'Map'), (pre() + '/works/', 'works', 'ಕೃತಿಗಳು', 'Works')]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', B(t, te)) for h, k, t, te in tabs)
     return ['<div class="stick"><div class="stick-in"><header class="top"><div class="brand">'
-            '<a class="logo" href="/" aria-label="ಮುಖಪುಟ"><img src="/img/logo.png" alt="ಸಂಚಯ" height="40"></a>'
-            '<a class="projname" href="/">%s</a></div></header>' % B(NAME, NAME_EN),
-            '<nav class="tabs" aria-label="ವಿಭಾಗಗಳು">%s</nav>' % nav,
-            '<nav class="langs" data-langs aria-label="ಭಾಷೆ"></nav></div></div>']
+            '<a class="logo" href="/" aria-label="%s"><img src="/img/logo.png" alt="%s" height="40"></a>'
+            '<a class="projname" href="/">%s</a></div></header>' % (B('ಮುಖಪುಟ', 'Home'), B('ಸಂಚಯ', 'Sanchaya'), B(NAME, NAME_EN)),
+            '<nav class="tabs" aria-label="%s">%s</nav>' % (B('ವಿಭಾಗಗಳು', 'Sections'), nav),
+            '<nav class="langs" data-langs aria-label="%s"></nav></div></div>' % B('ಭಾಷೆ', 'Language')]
 
 
 def foot(v):
@@ -90,10 +105,10 @@ def foot(v):
 
 
 def supportbar():
-    return ('<div class="supportbar" role="complementary" aria-label="ಬೆಂಬಲ">'
+    return ('<div class="supportbar" role="complementary" aria-label="%s">'
             '<span class="sb-msg">%s</span>'
             '<a class="sb-go" href="%s" target="_blank" rel="noopener">%s</a>'
-            '<button type="button" class="sb-install" hidden>%s</button></div>') % (
+            '<button type="button" class="sb-install" hidden>%s</button></div>') % (B('ಬೆಂಬಲ', 'Support'),
         B('ಇದು ಸಮುದಾಯದ ಪ್ರಯತ್ನ. ನಿಮಗೆ ಸರಿ ಎನಿಸುವ ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ ಬೆಂಬಲಿಸಿ.', 'This is a community effort. Support it in any way that suits you.'),
         SUPPORT, B('ಬೆಂಬಲಿಸಿ', 'Support'), B('ಆ್ಯಪ್ ಆಗಿ ಸೇರಿಸಿ', 'Install the app'))
 
@@ -115,8 +130,12 @@ def text_block(wid):
     return ['<section class="wtext" id="text" lang="kn"><h2>%s</h2>%s</section>' % (B('ಪಠ್ಯ', 'Text'), ''.join(body))]
 
 
-def main():
-    d = load(); v = version()
+KD = str.maketrans('0123456789', '೦೧೨೩೪೫೬೭೮೯')
+
+
+def build(d, v):
+    """Write the work pages and the works list in LANG. Returns {path: content hash}."""
+    global LANG
     cfg, rows, pl = d['cfg'], d['rows'], d['places']
     per = {p['value']: p for p in cfg['periods']}
     types = cfg.get('types', {})
@@ -125,101 +144,176 @@ def main():
     types_en = tr.get('types', {})
     kinds_en = tr.get('kinds_en', {})
     pen = lambda pv, f, kn: (per_en.get(pv, {}).get(f) or kn)
-    out_dir = os.path.join(ROOT, 'works')
+    P = pre()
+    out_dir = os.path.join(ROOT, P.strip('/'), 'works') if P else os.path.join(ROOT, 'works')
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
+    hashes = {}
     by_author, by_period = {}, {}
     for w in rows:
         if w['author_or_attribution']:
             by_author.setdefault(w['author_or_attribution'], []).append(w)
         by_period.setdefault(w['period'], []).append(w)
-    title = lambda w: w['title_kannada'] or w['title_roman']
+    title_kn = lambda w: w['title_kannada'] or w['title_roman']
     title_en = lambda w: w['title_roman'] or w['title_kannada']
-    link = lambda w: '<a href="/works/%s/">%s</a>' % (slug(w['id']), B(title(w), title_en(w)))
+    title = lambda w: L(title_kn(w), title_en(w))
+    link = lambda w: '<a href="%s/works/%s/">%s</a>' % (P, slug(w['id']), e(title(w)))
     kv = lambda w, en, kn: (w.get(kn) or w.get(en), w.get(en))
+    anchor = lambda pv: re.sub(r'\W+', '-', pv).strip('-').lower()
 
     for w in rows:
         p = per.get(w['period'], {'kn': w['period'], 'color': '#777'})
-        kind = types.get(w['record_type'], w['record_type'])
+        kind = L(types.get(w['record_type'], w['record_type']), types_en.get(w['record_type'], w['record_type']))
         t = title(w)
-        full = t + (' (%s)' % w['title_roman'] if w['title_roman'] and w['title_roman'] != t else '')
-        bits = [x for x in (w['author_or_attribution'], w['composition_date'], w['genre']) if x]
-        desc = '%s: %s · %s%s. ಅಭಿಜಾತ ಕನ್ನಡ ಕೃತಿ, a classical Kannada work.' % (full, kind, p['kn'], (' · ' + ' · '.join(bits)) if bits else '')
+        other = w['title_roman'] if LANG == 'kn' else w['title_kannada']
+        other = other if other and other != t else ''
+        poet = L(w.get('author_kn') or w['author_or_attribution'], w['author_or_attribution'])
+        date = L(w.get('date_kn') or w['composition_date'], w['composition_date'])
+        genre = L(w.get('genre_kn') or w['genre'], w['genre'])
+        plab = L(p['kn'], pen(w['period'], 'label', w['period']))
+        pyears = L(p.get('years', ''), pen(w['period'], 'years', ''))
+        period = plab + (' (%s)' % pyears if pyears and pyears not in plab else '')
+        has_text = os.path.exists(os.path.join(ROOT, 'texts', w['id'] + '.txt'))
         path = '/works/%s/' % slug(w['id'])
-        ld = {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': t, 'url': SITE + path,
-              'inLanguage': 'kn', 'genre': w['genre'] or kind, 'isPartOf': {'@type': 'WebSite', 'name': NAME, 'url': SITE + '/'}}
-        alt = [x for x in [w['title_roman'], w['alternate_titles']] if x and x != t]
-        if alt: ld['alternateName'] = alt
-        if w['author_or_attribution']: ld['author'] = {'@type': 'Person', 'name': w['author_or_attribution']}
-        if w['composition_date']: ld['temporalCoverage'] = w['composition_date']
-        h = head('%s | %s' % (full, NAME), desc, path, v, ld, 'article') + topbar('works')
-        h.append('<main id="main" class="wpage" style="--era:%s">' % p['color'])
-        plab = B(p['kn'], pen(w['period'], 'label', w['period']))
-        h.append('<nav class="crumbs" aria-label="ದಾರಿ"><a href="/">%s</a> › <a href="/works/">%s</a> › <a href="/works/#%s">%s</a></nav>' % (
-            B('ಮುಖಪುಟ', 'Home'), B('ಕೃತಿಗಳು', 'Works'), e(re.sub(r'\W+', '-', w['period']).strip('-').lower()), plab))
-        h.append('<article class="work" data-id="%s">' % e(w['id']))
-        h.append('<p class="kind">%s · %s</p>' % (B(kind, types_en.get(w['record_type'], w['record_type'])), plab))
-        h.append('<h1>%s</h1>' % B(t, title_en(w)))
-        if w['title_roman'] and w['title_kannada'] and w['title_roman'] != w['title_kannada']:
-            h.append('<p class="roman">%s</p>' % Braw('<span lang="en">%s</span>' % e(w['title_roman']), '<span lang="kn">%s</span>' % e(w['title_kannada'])))
-        if w['alternate_titles']: h.append('<p class="alt">%s</p>' % e(w['alternate_titles']))
+        url = SITE + P + path
+        if LANG == 'kn':
+            ttl = t + (' (%s)' % other if other else '') + (' – %s' % poet if poet else '') + ' | ' + NAME
+            bits = ['ಕವಿ: ' + poet if poet else '', 'ಕಾಲ: ' + date if date else '', 'ಕಾಲಘಟ್ಟ: ' + period, 'ಪ್ರಕಾರ: ' + genre if genre else '']
+            desc = '%s%s, ಅಭಿಜಾತ ಕನ್ನಡ (ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ) %s. %s.%s' % (
+                t, ' (%s)' % other if other else '', kind, ' · '.join(x for x in bits if x),
+                ' ಪಠ್ಯ ಈ ಪುಟದಲ್ಲಿದೆ.' if has_text else '')
+        else:
+            ttl = t + (' (%s)' % other if other else '') + (' by %s' % poet if poet else '') + ' | ' + NAME_EN
+            bits = ['Poet: ' + poet if poet else '', 'Date: ' + date if date else '', 'Period: ' + period, 'Genre: ' + genre if genre else '']
+            desc = '%s%s, a classical Kannada (Abhijata Kannada) %s. %s.%s' % (
+                t, ' (%s)' % other if other else '', kind.lower(), ' · '.join(x for x in bits if x),
+                ' The text is on this page.' if has_text else '')
+        work = {'@type': 'Book' if w['record_type'] == 'Work' else 'CreativeWork', '@id': SITE + path + '#work',
+                'name': title_kn(w), 'inLanguage': 'kn', 'url': url}
+        alt = [x for x in [w['title_roman'], w['alternate_titles']] if x and x != title_kn(w)]
+        if alt: work['alternateName'] = alt
+        if w['author_or_attribution']:
+            work['author'] = {'@type': 'Person', 'name': w.get('author_kn') or w['author_or_attribution']}
+            if w.get('author_kn') and w['author_kn'] != w['author_or_attribution']:
+                work['author']['alternateName'] = w['author_or_attribution']
+        if w['genre']: work['genre'] = genre
+        if w['composition_date']:
+            work['temporalCoverage'] = w['composition_date']
+            m = re.fullmatch(r'(\d{3,4})', w['composition_date'].strip())
+            if m: work['dateCreated'] = m.group(1).zfill(4)
+        crumbs = [(B('ಮುಖಪುಟ', 'Home'), SITE + '/'), (B('ಕೃತಿಗಳು', 'Works'), SITE + P + '/works/'),
+                  (e(plab), SITE + P + '/works/#' + anchor(w['period'])), (e(t), url)]
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'WebPage', '@id': url, 'url': url, 'name': ttl, 'description': desc, 'inLanguage': LANG,
+             'license': LICENSE, 'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'},
+             'about': {'@id': SITE + path + '#work'}, 'breadcrumb': {'@id': url + '#crumbs'}},
+            work,
+            {'@type': 'BreadcrumbList', '@id': url + '#crumbs', 'itemListElement': [
+                {'@type': 'ListItem', 'position': i + 1, 'name': html.unescape(n), 'item': u} for i, (n, u) in enumerate(crumbs)]}]}
+        h = head(ttl, desc, path, v, ld, 'article') + topbar('works')
+        body = ['<main id="main" class="wpage" style="--era:%s">' % p['color']]
+        body.append('<nav class="crumbs" aria-label="%s"><a href="/">%s</a> › <a href="%s/works/">%s</a> › <a href="%s/works/#%s">%s</a></nav>' % (
+            B('ದಾರಿ', 'Breadcrumb'), crumbs[0][0], P, crumbs[1][0], P, e(anchor(w['period'])), crumbs[2][0]))
+        body.append('<article class="work" data-id="%s">' % e(w['id']))
+        body.append('<p class="kind">%s · %s</p>' % (e(kind), e(plab)))
+        body.append('<h1>%s</h1>' % e(t))
+        if other:
+            body.append('<p class="roman" lang="%s">%s</p>' % ('en' if LANG == 'kn' else 'kn', e(other)))
+        if w['alternate_titles']: body.append('<p class="alt">%s</p>' % e(w['alternate_titles']))
         dl = []
         for lab, val in ((('ಕವಿ', 'Poet'), kv(w, 'author_or_attribution', 'author_kn')), (('ಕಾಲ', 'Date'), kv(w, 'composition_date', 'date_kn')),
                          (('ಪ್ರಕಾರ', 'Genre'), kv(w, 'genre', 'genre_kn')),
                          (('ಭಾಷೆ', 'Language'), kv(w, 'language', 'language_kn') if w['language'] and w['language'] != 'Kannada' else ('', '')),
                          (('ಸ್ಥಿತಿ', 'Status'), kv(w, 'survival_status', 'status_kn'))):
             if val[1]: dl.append('<dt>%s</dt><dd>%s</dd>' % (B(*lab), B(*val)))
+        dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಕಾಲಘಟ್ಟ', 'Period'), e(period)))
         places = [(pl['places'][k], kk, k) for k, kk in pl.get('works', {}).get(w['id'], []) if k in pl['places']]
         if places:
             dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಸ್ಥಳ', 'Places'), ', '.join(
                 '%s (%s)' % (B(x[0]['kn'], x[0]['en']), B(pl['kinds'][x[1]], kinds_en.get(x[1]))) for x in places)))
-        h.append('<dl>%s</dl>' % ''.join(dl))
-        if w['notes']: h.append('<p class="dnote" lang="en">%s</p>' % e(w['notes']))
-        h += text_block(w['id'])
-        h.append('<p class="rid" lang="en">%s</p>' % e(w['id']))
-        h.append('</article>')
+        body.append('<dl>%s</dl>' % ''.join(dl))
+        if w['notes']: body.append('<p class="dnote" lang="en">%s</p>' % e(w['notes']))
+        body += text_block(w['id'])
+        body.append('<p class="rid" lang="en">%s</p>' % e(w['id']))
+        body.append('</article>')
         same = [x for x in by_author.get(w['author_or_attribution'], []) if x is not w]
         if same:
-            h.append('<section class="rel"><h2>' + B('ಇದೇ ಕವಿಯ ಇತರ ಕೃತಿಗಳು', 'More by this poet') + '</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % link(x) for x in same))
+            body.append('<section class="rel"><h2>' + B('ಇದೇ ಕವಿಯ ಇತರ ಕೃತಿಗಳು', 'More by this poet') + '</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % link(x) for x in same))
         near = [x for x in by_period[w['period']] if x is not w and x not in same][:12]
         if near:
-            h.append('<section class="rel"><h2>' + B('ಇದೇ ಕಾಲದ ಕೃತಿಗಳು', 'More from this period') + '</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % link(x) for x in near))
-        h.append('</main>')
-        h += foot(v)
+            body.append('<section class="rel"><h2>' + B('ಇದೇ ಕಾಲದ ಕೃತಿಗಳು', 'More from this period') + '</h2><ul>%s</ul></section>' % ''.join('<li>%s</li>' % link(x) for x in near))
+        body.append('</main>')
+        hashes[P + path] = hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()
         os.makedirs(os.path.join(out_dir, slug(w['id'])))
-        open(os.path.join(out_dir, slug(w['id']), 'index.html'), 'w', encoding='utf-8').write('\n'.join(h))
+        open(os.path.join(out_dir, slug(w['id']), 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
 
     # works list, grouped by period
-    h = head('ಎಲ್ಲ ಕೃತಿಗಳು | %s, Abhijata Kannada works list' % NAME,
-             'ಅಭಿಜಾತ ಕನ್ನಡ, ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಎಲ್ಲ ಕೃತಿಗಳ ಪಟ್ಟಿ, ಕಾಲದ ಪ್ರಕಾರ. All classical Kannada works on the portal, by period.',
-             '/works/', v) + topbar('works')
-    kd = str.maketrans('0123456789', '೦೧೨೩೪೫೬೭೮೯')
-    h.append('<main id="main" class="wpage"><h1>%s</h1><p class="tagline">%s</p>' % (
-        B('ಎಲ್ಲ ಕೃತಿಗಳು', 'All works'), B('%s ದಾಖಲೆಗಳು, ಕಾಲದ ಪ್ರಕಾರ' % str(len(rows)).translate(kd), '%d records, by period' % len(rows))))
+    n = len(rows)
+    if LANG == 'kn':
+        ttl = 'ಎಲ್ಲ ಕೃತಿಗಳು, ಕಾಲದ ಪ್ರಕಾರ | ' + NAME
+        desc = 'ಅಭಿಜಾತ ಕನ್ನಡ, ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಸಾಹಿತ್ಯದ %s ಕೃತಿಗಳು ಮತ್ತು ದಾಖಲೆಗಳ ಪಟ್ಟಿ, ಕಾಲದ ಪ್ರಕಾರ: ಕವಿ, ಕಾಲ ಮತ್ತು ಪ್ರಕಾರದ ವಿವರಗಳೊಂದಿಗೆ.' % str(n).translate(KD)
+    else:
+        ttl = 'All classical Kannada works, by period | ' + NAME_EN
+        desc = 'A list of %d classical Kannada (Abhijata Kannada, Shastriya Kannada) works and records, by period, with each poet, date and genre.' % n
+    lurl = SITE + P + '/works/'
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'url': lurl, 'name': ttl, 'description': desc,
+          'inLanguage': LANG, 'license': LICENSE, 'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}}
+    h = head(ttl, desc, '/works/', v, ld) + topbar('works')
+    body = ['<main id="main" class="wpage"><h1>%s</h1><p class="tagline">%s</p>' % (
+        B('ಎಲ್ಲ ಕೃತಿಗಳು', 'All works'), B('%s ದಾಖಲೆಗಳು, ಕಾಲದ ಪ್ರಕಾರ' % str(n).translate(KD), '%d records, by period' % n))]
     for pv in cfg['periods']:
         ws = by_period.get(pv['value'], [])
         if not ws: continue
-        aid = re.sub(r'\W+', '-', pv['value']).strip('-').lower()
-        h.append('<section class="wl" id="%s" style="--era:%s"><h2>%s <small>%s</small></h2><ul>' % (e(aid), pv['color'], B(pv.get('name') or pv['kn'], pen(pv['value'], 'name', pv['value'])), B(pv.get('years', ''), pen(pv['value'], 'years', ''))))
+        body.append('<section class="wl" id="%s" style="--era:%s"><h2>%s <small>%s</small></h2><ul>' % (
+            e(anchor(pv['value'])), pv['color'], B(pv.get('name') or pv['kn'], pen(pv['value'], 'name', pv['value'])), B(pv.get('years', ''), pen(pv['value'], 'years', ''))))
         for w in ws:
-            sub_kn = ' · '.join(x for x in (w.get('author_kn') or w['author_or_attribution'], w.get('date_kn') or w['composition_date']) if x)
-            sub = ' · '.join(x for x in (w['author_or_attribution'], w['composition_date']) if x)
-            h.append('<li>%s%s</li>' % (link(w), ' <span class="meta">%s</span>' % B(sub_kn, sub) if sub else ''))
-        h.append('</ul></section>')
-    h.append('</main>')
-    h += foot(v)
-    open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h))
+            sub = ' · '.join(x for x in (L(w.get('author_kn') or w['author_or_attribution'], w['author_or_attribution']),
+                                         L(w.get('date_kn') or w['composition_date'], w['composition_date'])) if x)
+            body.append('<li>%s%s</li>' % (link(w), ' <span class="meta">%s</span>' % e(sub) if sub else ''))
+        body.append('</ul></section>')
+    body.append('</main>')
+    hashes[P + '/works/'] = hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()
+    open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
+    return hashes
 
-    # sitemap
-    urls = ['/', '/works/'] + ['/works/%s/' % slug(w['id']) for w in rows]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += ['  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (SITE, u, TODAY) for u in urls]
+
+def main():
+    global LANG
+    d = load(); v = version()
+    rows = d['rows']
+    hashes = {}
+    for LANG in ('kn', 'en'):
+        hashes.update(build(d, v))
+    LANG = 'kn'
+
+    # The day each page's content last changed, so the sitemap's lastmod means something.
+    lm_path = os.path.join(ROOT, 'tools', 'lastmod.json')
+    old = json.load(open(lm_path, encoding='utf-8')) if os.path.exists(lm_path) else {}
+    home = hashlib.sha1(open(os.path.join(ROOT, 'index.html'), 'rb').read().replace(v.encode(), b'') +
+                        open(os.path.join(ROOT, 'js', 'data.js'), 'rb').read()).hexdigest()
+    hashes['/'] = home
+    lm = {}
+    for k, hsh in hashes.items():
+        o = old.get(k)
+        lm[k] = o if o and o[0] == hsh else [hsh, TODAY]
+    open(lm_path, 'w', encoding='utf-8').write('{\n' + ',\n'.join('%s: %s' % (json.dumps(k), json.dumps(lm[k])) for k in sorted(lm)) + '\n}\n')
+
+    # sitemap: both languages of each page, each listing the other as an alternate
+    paths = ['/works/'] + ['/works/%s/' % slug(w['id']) for w in rows]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+          '  <url><loc>%s/</loc><lastmod>%s</lastmod></url>' % (SITE, lm['/'][1])]
+    for u in paths:
+        alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s%s"/>' % (hl, SITE, pf, u)
+                       for hl, pf in (('kn', ''), ('en', '/en'), ('x-default', '/en')))
+        for pf in ('', '/en'):
+            sm.append('  <url><loc>%s%s%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE, pf, u, lm[pf + u][1], alts))
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 
     # service worker
-    shell = ['/', '/works/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
+    shell = ['/', '/works/', '/en/works/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'app', 'pwa')]
@@ -228,7 +322,7 @@ def main():
     sw = open(os.path.join(ROOT, 'tools', 'sw.template.js'), encoding='utf-8').read()
     sw = sw.replace('__VERSION__', v).replace('__SHELL__', json.dumps(shell))
     open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw)
-    print('pages', len(rows), 'sitemap urls', len(urls), 'version', v)
+    print('pages', len(rows), 'x 2 languages; sitemap urls', 1 + 2 * len(paths), 'version', v)
 
 
 if __name__ == '__main__':

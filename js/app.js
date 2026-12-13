@@ -123,7 +123,7 @@
     }
     d.appendChild(dl);
     if (w.notes) d.appendChild(el('p', { 'class': 'dnote', lang: 'en' }, w.notes));
-    var pg = el('a', { 'class': 'pagelink', href: '/works/' + w.id.toLowerCase() + '/' }, T('open_page'));
+    var pg = el('a', { 'class': 'pagelink', href: (EN ? '/en/works/' : '/works/') + w.id.toLowerCase() + '/' }, T('open_page'));
     d.appendChild(el('p', {}, '')).appendChild(pg);
     d.appendChild(el('p', { 'class': 'rid', lang: 'en' }, w.id));
     var dlg = $('#detail');
