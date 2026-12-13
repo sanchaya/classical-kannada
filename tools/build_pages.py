@@ -115,6 +115,16 @@ def supportbar():
         SUPPORT, B('ಬೆಂಬಲಿಸಿ', 'Support'), B('ಆ್ಯಪ್ ಆಗಿ ಸೇರಿಸಿ', 'Install the app'))
 
 
+def extant(w):
+    # Same grouping as statusGroup() in js/app.js: the catalogue says the text survives.
+    return bool(re.match(r'^survives|fragmentary|partly preserved|unfinished', (w.get('survival_status') or '').lower()))
+
+
+def text_ids():
+    d = os.path.join(ROOT, 'texts')
+    return sorted(f[:-4] for f in os.listdir(d) if f.endswith('.txt')) if os.path.isdir(d) else []
+
+
 def text_block(wid):
     p = os.path.join(ROOT, 'texts', wid + '.txt')
     if not os.path.exists(p):
@@ -227,8 +237,13 @@ def build(d, v):
         for lab, val in ((('ಕವಿ', 'Poet'), kv(w, 'author_or_attribution', 'author_kn')), (('ಕಾಲ', 'Date'), kv(w, 'composition_date', 'date_kn')),
                          (('ಪ್ರಕಾರ', 'Genre'), kv(w, 'genre', 'genre_kn')),
                          (('ಭಾಷೆ', 'Language'), kv(w, 'language', 'language_kn') if w['language'] and w['language'] != 'Kannada' else ('', '')),
-                         (('ಸ್ಥಿತಿ', 'Status'), kv(w, 'survival_status', 'status_kn'))):
+                         (('ಸ್ಥಿತಿ', 'Status'), ('', '') if has_text or extant(w) else kv(w, 'survival_status', 'status_kn'))):
             if val[1]: dl.append('<dt>%s</dt><dd>%s</dd>' % (B(*lab), B(*val)))
+        # Status follows what a reader can do here: read the text on this page, or wait for it.
+        if has_text:
+            dl.append('<dt>%s</dt><dd><a href="#text">%s</a></dd>' % (B('ಸ್ಥಿತಿ', 'Status'), B('ಇಲ್ಲೇ ಓದಿ', 'Read here')))
+        elif extant(w):
+            dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಸ್ಥಿತಿ', 'Status'), B('ಪಠ್ಯ ಶೀಘ್ರದಲ್ಲಿ', 'Text coming soon')))
         dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಕಾಲಘಟ್ಟ', 'Period'), e(period)))
         places = [(pl['places'][k], kk, k) for k, kk in pl.get('works', {}).get(w['id'], []) if k in pl['places']]
         if places:
@@ -314,11 +329,15 @@ def main():
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
 
+    # js/texts.js: which works have their text on the site, for the cards, filters and counts
+    open(os.path.join(ROOT, 'js', 'texts.js'), 'w', encoding='utf-8').write(
+        'window.CK_TEXTS=' + json.dumps({i: 1 for i in text_ids()}, separators=(',', ':')) + ';\n')
+
     # service worker
     shell = ['/', '/works/', '/en/works/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
-    shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'app', 'pwa')]
+    shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'pwa')]
     if os.path.exists(os.path.join(ROOT, 'js', 'fulltext.js')):
         shell.append('/js/fulltext.js?v=%s' % v)
     for f in ('js/reader.js', 'css/reader.css'):

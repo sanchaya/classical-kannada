@@ -79,7 +79,8 @@ body { font-family: "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", "
 .cardbtn .ttl { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-top: 2px; }
 .cardbtn .roman, .cardbtn .meta { font-size: .78rem; color: var(--mute); }
 .status { margin-top: 6px; font-size: .72rem; padding: 1px 8px; border-radius: 999px; align-self: flex-start; }
-.status.extant { background: #eef6ee; color: #24572a; }
+.status.extant, .status.read { background: #eef6ee; color: #24572a; }
+.status.soon { background: #eef2f8; color: #2c4466; }
 .status.attested { background: #fff4e0; color: #6b4a00; }
 .morewrap { display: flex; gap: 10px; justify-content: center; margin: 18px 0 0; }
 .btn.ghost { color: var(--mute); }
@@ -115,6 +116,7 @@ dialog#detail form { padding: 6px 22px 16px; text-align: right; }
 .tl-chip { font: inherit; text-align: left; cursor: pointer; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--era); border-radius: 10px; padding: 6px 10px;
   display: flex; flex-direction: column; max-width: 230px; transition: transform .15s, box-shadow .15s; }
 .tl-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.tl-chip.read { border-left-width: 6px; }
 .tl-chip.attested { border-left-style: dashed; background: var(--soft); }
 .tl-chip .y { font-size: .7rem; font-weight: 700; color: var(--era); }
 .tl-chip .t { font-weight: 600; font-size: .92rem; line-height: 1.3; }

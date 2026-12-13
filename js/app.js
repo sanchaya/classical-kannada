@@ -16,7 +16,14 @@
     if (s === 'reference') return 'reference';
     return 'attested';
   }
-  var STATUS = { extant: T('st_extant'), attested: T('st_attested'), reference: T('st_reference') };
+  // What a reader can do here: read the text on the site, wait for it, or know the work by name only.
+  var TX = window.CK_TEXTS || {};
+  function grpOf(w) {
+    if (TX[w.id]) return 'read';
+    var g = statusGroup(w.survival_status);
+    return g === 'extant' ? 'soon' : g;
+  }
+  var STATUS = { read: T('st_read'), soon: T('st_soon'), extant: T('st_extant'), attested: T('st_attested'), reference: T('st_reference') };
 
   // RFC 4180 CSV: quoted fields, doubled quotes, newlines inside quotes.
   function parseCSV(text) {
@@ -92,7 +99,7 @@
     if (subtitle(w)) b.appendChild(el('span', { 'class': 'roman', lang: SUBLANG }, subtitle(w)));
     var meta = [author(w), wdate(w)].filter(Boolean).join(' · ');
     if (meta) b.appendChild(el('span', { 'class': 'meta' }, meta));
-    var grp = statusGroup(w.survival_status);
+    var grp = grpOf(w);
     if (grp !== 'reference') b.appendChild(el('span', { 'class': 'status ' + grp }, STATUS[grp]));
     li.appendChild(b);
     return li;
@@ -108,7 +115,7 @@
     if (w.alternate_titles) d.appendChild(el('p', { 'class': 'alt' }, w.alternate_titles));
     var dl = el('dl');
     [[T('poet'), author(w)], [T('date'), wdate(w)], [T('genre'), fld(w, 'genre', 'genre_kn')],
-     [T('lang'), w.language && w.language !== 'Kannada' ? fld(w, 'language', 'language_kn') : ''], [T('survival'), fld(w, 'survival_status', 'status_kn')]].forEach(function (r) {
+     [T('lang'), w.language && w.language !== 'Kannada' ? fld(w, 'language', 'language_kn') : ''], [T('survival'), grpOf(w) === 'read' || grpOf(w) === 'soon' ? STATUS[grpOf(w)] : fld(w, 'survival_status', 'status_kn')]].forEach(function (r) {
       if (!r[1]) return; dl.appendChild(el('dt', {}, r[0])); dl.appendChild(el('dd', {}, r[1]));
     });
     var pl = placesOf(w.id);
@@ -125,6 +132,7 @@
     if (w.notes) d.appendChild(el('p', { 'class': 'dnote', lang: 'en' }, w.notes));
     var pg = el('a', { 'class': 'pagelink', href: (EN ? '/en/works/' : '/works/') + w.id.toLowerCase() + '/' }, T('open_page'));
     d.appendChild(el('p', {}, '')).appendChild(pg);
+    if (TX[w.id]) d.appendChild(el('p', {}, '')).appendChild(el('a', { 'class': 'pagelink', href: (EN ? '/en/works/' : '/works/') + w.id.toLowerCase() + '/#text' }, T('st_read')));
     d.appendChild(el('p', { 'class': 'rid', lang: 'en' }, w.id));
     var dlg = $('#detail');
     if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
@@ -155,7 +163,7 @@
         var w = it.w;
         if (state.period !== 'any' && w.period !== state.period) return;
         if (state.type !== 'any' && w.record_type !== state.type) return;
-        if (state.status !== 'any' && statusGroup(w.survival_status) !== state.status) return;
+        if (state.status !== 'any' && grpOf(w) !== state.status) return;
         var s = KS.score(state.q, it.prep);
         if (s) shown.push({ it: it, s: s, n: n });
       });
@@ -199,12 +207,12 @@
     });
     var authors = {}, extant = 0, placesUsed = {};
     rows.forEach(function (w) {
-      if (statusGroup(w.survival_status) === 'extant') extant++;
+      if (grpOf(w) === 'read') extant++;
       if (w.author_or_attribution && w.record_type !== 'Reference') authors[w.author_or_attribution.replace(/\s*\(.*$/, '')] = 1;
       placesOf(w.id).forEach(function (p) { placesUsed[p.key] = 1; });
     });
     var stats = $('#stats');
-    [[knNum(rows.length), T('s_records'), null], [knNum(extant), T('s_extant'), 'extant'],
+    [[knNum(rows.length), T('s_records'), null], [knNum(extant), T('s_read'), 'read'],
      [knNum(Object.keys(authors).length) + '+', T('s_poets'), null], [knNum(Object.keys(placesUsed).length), T('s_places'), 'map']].forEach(function (s) {
       var li = el('li'), b = el('button', { type: 'button', 'class': 'stat' });
       b.appendChild(el('strong', {}, s[0])); b.appendChild(el('span', {}, s[1]));
@@ -234,7 +242,7 @@
       .map(function (p) { return { k: p.value, label: perLabel(p), title: p.value, color: p.color }; })), state, 'period', again);
     pillRow($('#types'), [{ k: 'any', label: T('all_types') }].concat(Object.keys(CFG.types).filter(function (t) { return typ[t]; })
       .map(function (t) { return { k: t, label: typeL(t), title: t }; })), state, 'type', again);
-    pillRow($('#status'), [{ k: 'any', label: T('all_status') }, { k: 'extant', label: STATUS.extant, title: 'Text survives' },
+    pillRow($('#status'), [{ k: 'any', label: T('all_status') }, { k: 'read', label: STATUS.read, title: 'Text on this site' }, { k: 'soon', label: STATUS.soon, title: 'Text survives; not on this site yet' },
       { k: 'attested', label: STATUS.attested, title: 'Attested or reported; text to locate or verify' }], state, 'status', again);
     surprise();
   }
@@ -267,7 +275,7 @@
       body.appendChild(el('p', { 'class': 'tl-desc' }, perF(p, 'desc') + ' (' + knNum(ws.length) + ' ' + T('records') + ')'));
       var row = el('div', { 'class': 'tl-works' });
       ws.forEach(function (x, j) {
-        var w = x.w, grp = statusGroup(w.survival_status);
+        var w = x.w, grp = grpOf(w);
         var b = el('button', { type: 'button', 'class': 'tl-chip ' + grp, 'data-id': w.id, title: subtitle(w) || title(w) });
         if (j >= 10) b.classList.add('extra');
         var yl = yearLabel(w.composition_date);
