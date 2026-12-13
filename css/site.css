@@ -230,7 +230,7 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
   .stat strong { font-size: 1.15rem; }
   .stat span { font-size: .68rem; line-height: 1.25; text-align: center; }
   .supportbar { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); font-size: .8rem; }
-  .supportbar .sb-msg { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .supportbar .sb-msg { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; flex: 1 1 auto; min-width: 0; }
   .supportbar a.sb-go { padding: 5px 12px; }
   .supportbar .sb-install { padding: 4px 10px; }
 }
