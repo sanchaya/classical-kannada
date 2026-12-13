@@ -13,3 +13,11 @@
   });
   window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; });
 })();
+
+/* Keep the page clear of the support bar: pad the bottom by its real height. */
+(function () {
+  var bar = document.querySelector('.supportbar'); if (!bar) return;
+  function fit() { document.body.style.paddingBottom = (bar.offsetHeight + 8) + 'px'; }
+  fit(); window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+})();
