@@ -6,7 +6,7 @@
 .crumbs a { color: inherit; }
 .work { border-top: 6px solid var(--era, #777); background: #fff; border-radius: 14px; padding: 16px 20px 8px; box-shadow: 0 1px 6px rgba(0,0,0,.06); }
 .work .kind { margin: 0; font-size: .8rem; color: var(--mute); }
-.work h1 { margin: 4px 0 0; font-size: 1.7rem; }
+.work h1 { margin: 4px 0 0; font-size: 1.7rem; display: block; max-width: none; min-height: 0; text-align: left; }
 .work .roman, .work .alt { margin: 0; color: var(--mute); }
 .work dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 14px 0; }
 .work dt { color: var(--mute); }

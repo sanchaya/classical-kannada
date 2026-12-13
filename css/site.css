@@ -79,8 +79,8 @@ body { font-family: "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", "
 .cardbtn .ttl { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-top: 2px; }
 .cardbtn .roman, .cardbtn .meta { font-size: .78rem; color: var(--mute); }
 .status { margin-top: 6px; font-size: .72rem; padding: 1px 8px; border-radius: 999px; align-self: flex-start; }
-.status.extant { background: var(--ink); color: #fff; }
-.status.attested { background: var(--soft); color: var(--mute); }
+.status.extant { background: #eef6ee; color: #24572a; }
+.status.attested { background: #fff4e0; color: #6b4a00; }
 .morewrap { display: flex; gap: 10px; justify-content: center; margin: 18px 0 0; }
 .btn.ghost { color: var(--mute); }
 .empty { text-align: center; color: var(--mute); margin: 30px 0; }
@@ -141,7 +141,7 @@ dialog#detail form { padding: 6px 22px 16px; text-align: right; }
 .plist li, .wlist li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--soft); font-size: .92rem; }
 .plist .n { color: var(--mute); }
 .wlist .k { font-size: .72rem; padding: 1px 8px; border-radius: 999px; white-space: nowrap; color: #fff; align-self: center; }
-.k-seen { background: #1a1a1a; } .k-created { background: #6b6b6b; } .k-home { background: #fff; color: #1a1a1a !important; border: 1px solid #1a1a1a; }
+.k-seen { background: #8B4513; } .k-created { background: #2E4057; } .k-home { background: #CD5C5C; }
 .back { font-size: .85rem; color: var(--mute); }
 .view .fine { color: var(--mute); }
 
@@ -197,5 +197,3 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
   .langbtn .lname { display: none; }
   .langbtn .lshort { display: block; position: absolute; bottom: -4px; right: -6px; font-size: 9px; font-weight: 700; line-height: 1; border: 1.5px solid #fff; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 4px; }
 }
-.dot circle[fill="#ffffff"] { stroke: #1a1a1a; stroke-width: 1.6; }
-.pill.swatch::before { box-shadow: 0 0 0 1px var(--ink); }

@@ -290,7 +290,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   function sv(tag, attrs) { var e = document.createElementNS(SVGNS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
   function proj(lat, lon) { return [(lon - MAP.lon0) * MAP.k * MAP.cos, (MAP.lat1 - lat) * MAP.k]; }
-  var KINDCOL = { seen: '#1a1a1a', created: '#6b6b6b', home: '#ffffff' };
+  var KINDCOL = { seen: '#8B4513', created: '#2E4057', home: '#CD5C5C' };
 
   function buildMap(rows) {
     var svg = $('#mapsvg');
