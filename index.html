@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ | Classical Kannada Sanchaya</title>
+<meta name="description" content="ಅಭಿಜಾತ ಕನ್ನಡ ಕೃತಿಗಳು ಒಂದೇ ಕಡೆ: ಹುಡುಕಾಟ, ಕಾಲರೇಖೆ, ನಕ್ಷೆ. Classical Kannada works in one place, with search, a timeline and a map.">
+<link rel="icon" type="image/png" sizes="32x32" href="./img/ico/favicon-32x32.png">
+<link rel="apple-touch-icon" href="./img/ico/android-chrome-192x192.png">
+<link rel="stylesheet" href="./css/fonts.css">
+<link rel="stylesheet" href="./css/portal.css">
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a>
+
+<header class="top">
+  <div class="brand"><a class="logo" href="#home" aria-label="ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ"><img src="./img/logo.png" alt="" height="40"></a>
+  <div class="orgs"><a class="orgname" href="https://sanchaya.org" target="_blank" rel="noopener">ಕನ್ನಡ ಸಂಚಯ</a></div></div>
+</header>
+
+<nav class="tabs" aria-label="ವಿಭಾಗಗಳು">
+  <a href="#home" data-tab="home">ಮುಖಪುಟ</a>
+  <a href="#timeline" data-tab="timeline">ಕಾಲರೇಖೆ</a>
+  <a href="#map" data-tab="map">ನಕ್ಷೆ</a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="view-home" class="view">
+  <div class="hero">
+    <h1>ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ</h1>
+    <p class="tagline">ಹಲ್ಮಿಡಿಯ ಕಲ್ಲಿನಿಂದ ಹರಿದಾಸರ ಹಾಡಿನವರೆಗೆ, ಒಂದೇ ಹುಡುಕಾಟದಲ್ಲಿ</p>
+    <div class="controls" role="search">
+      <label class="sr" for="q">ಹುಡುಕಿ</label>
+      <input id="q" type="search" placeholder="ಕೃತಿ, ಕವಿ, ಪ್ರಕಾರ… ಕನ್ನಡ ಅಥವಾ English" autocomplete="off" enterkeyhint="search" lang="kn">
+    </div>
+    <div class="quick" id="quick" aria-label="ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು"></div>
+  </div>
+
+  <div id="intro">
+    <ul class="stats" id="stats"></ul>
+
+    <div class="surprise">
+      <div class="shead"><h2>ಇಂದು ಯಾವ ಕೃತಿ?</h2><button id="shuffle" type="button" class="btn">🎲 ಇನ್ನೊಂದು</button></div>
+      <div id="pick"></div>
+    </div>
+
+    <h2 class="sec">ಕಾಲದ ಮೂಲಕ ನೋಡಿ</h2>
+    <ul class="eras" id="eratiles"></ul>
+  </div>
+
+  <div id="results" hidden>
+    <div class="filters">
+      <div class="pills" id="periods" aria-label="ಕಾಲ"></div>
+      <div class="pills" id="types" aria-label="ಬಗೆ"></div>
+      <div class="pills" id="status" aria-label="ಸ್ಥಿತಿ"></div>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <ul class="cards" id="cards"></ul>
+    <p id="empty" class="empty" hidden>ಯಾವ ಕೃತಿಯೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದಗಳಿಂದ ಹುಡುಕಿ ನೋಡಿ.</p>
+    <p class="morewrap"><button id="more" type="button" class="btn" hidden>ಇನ್ನಷ್ಟು ತೋರಿಸಿ</button>
+    <button id="clear" type="button" class="btn ghost">⟲ ಮುಖಪುಟಕ್ಕೆ</button></p>
+  </div>
+  <noscript><p class="empty">ಈ ಪುಟಕ್ಕೆ JavaScript ಬೇಕು. ಕೃತಿಗಳ ಪಟ್ಟಿ <a href="./data/catalogue.csv">catalogue.csv</a> ನಲ್ಲಿದೆ.</p></noscript>
+</section>
+
+<section id="view-timeline" class="view" hidden>
+  <div class="hero small">
+    <h1>ಕಾಲರೇಖೆ</h1>
+    <p class="tagline">ಸಾವಿರ ವರ್ಷಗಳ ಕನ್ನಡ ಸಾಹಿತ್ಯ, ಕಾಲದಿಂದ ಕಾಲಕ್ಕೆ. ಯಾವುದೇ ಕೃತಿಯನ್ನು ಒತ್ತಿ ವಿವರ ನೋಡಿ.</p>
+  </div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="view-map" class="view" hidden>
+  <div class="hero small">
+    <h1>ನಕ್ಷೆ</h1>
+    <p class="tagline">ಕೃತಿಗಳನ್ನು ಇಂದಿಗೂ ನೋಡಬಹುದಾದ ಮತ್ತು ಅವು ರಚನೆಯಾದ ಸ್ಥಳಗಳು. ಚುಕ್ಕೆಯನ್ನು ಒತ್ತಿ.</p>
+  </div>
+  <div class="pills" id="mapkinds" aria-label="ಸ್ಥಳದ ಬಗೆ"></div>
+  <div class="pills" id="mapperiods" aria-label="ಕಾಲ"></div>
+  <div class="mapwrap">
+    <div class="mapbox"><svg id="mapsvg" role="img" aria-label="ಕರ್ನಾಟಕ ಮತ್ತು ನೆರೆಯ ರಾಜ್ಯಗಳ ನಕ್ಷೆ"></svg></div>
+    <aside class="mapside" id="mapside" aria-live="polite"></aside>
+  </div>
+  <p class="fine">ಸ್ಥಳಗಳು ಅಂದಾಜು, ಸಾಹಿತ್ಯ ಚರಿತ್ರೆಯ ಸಾಮಾನ್ಯ ಅಭಿಪ್ರಾಯವನ್ನು ಆಧರಿಸಿವೆ. ಎಲ್ಲ ಕೃತಿಗಳಿಗೂ ಸ್ಥಳ ಗೊತ್ತಿಲ್ಲ.</p>
+</section>
+
+</main>
+
+<dialog id="detail" aria-labelledby="dtitle">
+  <div class="dbody" id="dbody"></div>
+  <form method="dialog"><button class="btn" value="close">ಮುಚ್ಚಿ</button></form>
+</dialog>
+
+<footer>
+  <p class="credit">ಪೂರ್ಣ ಪಟ್ಟಿ: <a href="./data/catalogue.csv">catalogue.csv</a></p>
+  <p class="fine">Map outlines: India state boundaries by DataMeet India community (CC BY 4.0), simplified.</p>
+  <p class="credit">Published by <a href="https://sanchaya.org" target="_blank" rel="noopener">Sanchaya</a>.</p>
+</footer>
+
+<script src="./js/search.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
