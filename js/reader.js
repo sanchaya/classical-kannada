@@ -408,7 +408,7 @@
     }
 
     // ---------- the reader ----------
-    var rd = null, view, cols, posEl, bar2, prog, titleEl, partNow = -1, page = 0, pages = 1, step = 1, picked = null, actBar, opener = null, layoutTimer, closedAt = 0;
+    var rd = null, siteIn = null, siteParts = [], view, cols, posEl, bar2, prog, titleEl, partNow = -1, page = 0, pages = 1, step = 1, picked = null, actBar, opener = null, layoutTimer, closedAt = 0;
 
     function build() {
       titleEl = el('h2', { id: 'rd-title', text: TITLE });
@@ -424,7 +424,9 @@
       prog = el('div', { 'class': 'rd-prog', 'aria-hidden': 'true' }, [el('i')]);
       actBar = el('div', { 'class': 'rd-act', role: 'toolbar', 'aria-label': L('tools'), hidden: true });
       bar2 = el('div', { 'class': 'rd-bot' }, [pv, posEl, nx]);
+      siteIn = el('div', { 'class': 'stick-in' });
       rd = el('div', { 'class': 'rd', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rd-title' }, [
+        el('div', { 'class': 'stick rd-site' }, [siteIn]),
         el('div', { 'class': 'rd-top' }, [x, titleEl, el('div', { 'class': 'rd-tbtn' }, [bc, bm, bs])]),
         prog, view, actBar, bar2,
         el('p', { 'class': 'rd-sr', text: L('keys') })
@@ -710,8 +712,23 @@
       sh.box.classList.add('rd-side');
     }
 
+    // The site's own top bar (logo, name, language) stays at the top while reading.
+    function siteBar(show) {
+      if (show) {
+        siteParts = [];
+        ['.stick .top', '.stick .langs'].forEach(function (q) {
+          var n = document.querySelector(q);
+          if (n && !siteIn.contains(n)) { siteParts.push([n, n.parentNode, n.nextSibling]); siteIn.appendChild(n); }
+        });
+      } else {
+        siteParts.slice().reverse().forEach(function (p) { p[1].insertBefore(p[0], p[2] && p[2].parentNode === p[1] ? p[2] : null); });
+        siteParts = [];
+      }
+    }
+
     function open(id, toc) {
       if (!rd) build();
+      siteBar(true);
       opener = document.activeElement;
       var b = (id && byId[id]) || blocks[0];
       rd.hidden = false;
@@ -731,6 +748,7 @@
       if (!rd || rd.hidden) return;
       unpick();
       rd.hidden = true; closedAt = Date.now();
+      siteBar(false);
       document.documentElement.classList.remove('rd-lock');
       startBtn.textContent = L('cont');
       if (fromPop !== true && history.state && history.state.rd) { try { history.back(); } catch (e) {} }

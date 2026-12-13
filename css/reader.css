@@ -32,6 +32,10 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 @media (forced-colors: active) { .rd { --bg: Canvas; --fg: CanvasText; --mu: CanvasText; --ln: CanvasText; } }
 .rd button { font: inherit; color: inherit; }
 .rd :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* The site's top bar inside the reader keeps the site's own look. */
+.rd .rd-site { position: relative; top: auto; flex: none; color: #1a1a1a; }
+.rd-site .stick-in { justify-content: space-between; }
+.rd-site .projname { color: #1a1a1a; }
 .rd-top { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--ln); }
 .rd-top h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .rd-tbtn { display: flex; gap: 2px; }
