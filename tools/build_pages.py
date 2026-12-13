@@ -74,6 +74,8 @@ def head(title, desc, path, v, ld=None, kind='website'):
            '<link rel="icon" type="image/png" sizes="32x32" href="/img/ico/favicon-32x32.png">',
            '<link rel="apple-touch-icon" href="/img/ico/android-chrome-192x192.png">']
     out.append('<script src="/js/i18n.js?v=%s"></script>' % v)
+    if os.path.exists(os.path.join(ROOT, 'js', 'reader.js')):
+        out.append('<script src="/js/reader.js?v=%s" defer></script>' % v)
     for c in ('fonts', 'portal', 'site', 'page'):
         out.append('<link rel="stylesheet" href="/css/%s.css?v=%s">' % (c, v))
     if ld:
@@ -319,6 +321,9 @@ def main():
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'app', 'pwa')]
     if os.path.exists(os.path.join(ROOT, 'js', 'fulltext.js')):
         shell.append('/js/fulltext.js?v=%s' % v)
+    for f in ('js/reader.js', 'css/reader.css'):
+        if os.path.exists(os.path.join(ROOT, f)):
+            shell.append('/%s?v=%s' % (f, v))
     sw = open(os.path.join(ROOT, 'tools', 'sw.template.js'), encoding='utf-8').read()
     sw = sw.replace('__VERSION__', v).replace('__SHELL__', json.dumps(shell))
     open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8').write(sw)
