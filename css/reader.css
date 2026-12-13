@@ -140,3 +140,22 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rd-foot { flex: none; }
 .rd-foot:empty { display: none; }
 .rd .rd-foot .supportbar { position: relative; z-index: auto; }
+
+/* metre marks: U (laghu) or — (guru) over each syllable, and the metre's name */
+.rd ruby.rd-sy { ruby-position: over; }
+.rd ruby.rd-sy rt { font-size: .5em; line-height: 1; color: var(--mu, var(--mute)); font-family: system-ui, sans-serif; letter-spacing: 0; user-select: none; }
+.rd ruby.rd-G rt { color: var(--fg); font-weight: 700; }
+.rd[data-metre="on"] .rd-cols { line-height: 2.4; }
+.rd[data-metre="on"][data-lh="compact"] .rd-cols { line-height: 2.05; }
+.rd[data-metre="on"][data-lh="relaxed"] .rd-cols { line-height: 2.8; }
+.rd-mt { display: block; width: max-content; max-width: 100%; margin: 0 0 4px; padding: 1px 10px; border: 1px solid var(--ln, var(--line)); border-radius: 999px; font-size: .72em; line-height: 1.6; color: var(--mu, var(--mute)); }
+/* word meanings */
+.rd-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.rd-w { border: 1px solid var(--ln, var(--line)); background: none; color: inherit; border-radius: 999px; padding: 4px 12px; min-height: 36px; font-size: 1rem; cursor: pointer; }
+.rd-w[aria-pressed="true"] { background: var(--fg, #222); color: var(--bg, #fff); border-color: transparent; }
+.rd-w-no { opacity: .55; border-style: dashed; }
+.rd-mean h3 { margin: 6px 0; font-size: 1.15rem; }
+.rd-entry { margin: 0 0 10px; padding: 8px 0 0; border-top: 1px solid var(--ln, var(--line)); line-height: 1.55; overflow-wrap: anywhere; }
+.rd-entry strong { font-size: 1.05rem; }
+.rd-entry .rd-small { margin-top: 6px; }
+.rd-padalink { display: inline-block; padding: 6px 0; }

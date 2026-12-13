@@ -50,6 +50,16 @@
     novoice: ['ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಹಾಗಾಗಿ ಓದಿ ಹೇಳಲಾಗುತ್ತಿಲ್ಲ. ಬೇರೆ ಭಾಷೆಯ ಧ್ವನಿಯಲ್ಲಿ ಕನ್ನಡವನ್ನು ಓದಿಸುವುದಿಲ್ಲ.', 'This device has no Kannada voice, so the text cannot be read aloud. It will not be read in another language\u2019s voice.'],
     nv_android: ['ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್: ಸೆಟ್ಟಿಂಗ್ಸ್ › ಸಿಸ್ಟಮ್ › ಭಾಷೆಗಳು › ಪಠ್ಯದಿಂದ ಧ್ವನಿ (Text-to-speech) › Speech Services by Google › ಧ್ವನಿ ಮಾಹಿತಿ ಸೇರಿಸಿ › ಕನ್ನಡ. ಆಮೇಲೆ ಈ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ. ಫೋನಿಗೆ ತಕ್ಕಂತೆ ಹೆಸರುಗಳು ಸ್ವಲ್ಪ ಬೇರೆ ಇರಬಹುದು.', 'Android phone: Settings › System › Languages › Text-to-speech output › Speech Services by Google › Install voice data › Kannada, then open this page again. The names can differ a little from phone to phone.'],
     nv_desk: ['ಕಂಪ್ಯೂಟರ್: Microsoft Edge ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿಗಳು ಮೊದಲೇ ಇವೆ.', 'Computer: the Microsoft Edge browser comes with Kannada voices.'],
+    metre: ['ಛಂದಸ್ಸು (ಲಘು U, ಗುರು —)', 'Metre (laghu U, guru —)'], m_on: ['ತೋರಿಸಿ', 'Show'],
+    m_note: ['ಪ್ರತಿ ಅಕ್ಷರದ ಮೇಲೆ ಲಘು (U) ಅಥವಾ ಗುರು (—) ಗುರುತು. ಎಲ್ಲ ಸಾಲುಗಳೂ ಹೊಂದಿಕೆಯಾದಾಗ ಮಾತ್ರ ಛಂದಸ್ಸಿನ ಹೆಸರು: ಕಂದ, ಷಟ್ಪದಿಗಳು, ರಗಳೆಗಳು, ವೃತ್ತಗಳು. ಸಾಂಗತ್ಯ, ತ್ರಿಪದಿ, ಹಾಡುಗಳಿಗೆ ಗುರುತು ಮಾತ್ರ. ಗದ್ಯ, ವಚನಗಳಿಗೆ ಗುರುತಿಲ್ಲ. ಗುರುತುಗಳನ್ನು ನಿಯಮದಿಂದ ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ, ಪಠ್ಯದ ತಪ್ಪುಗಳು ಅವನ್ನೂ ತಪ್ಪಿಸಬಹುದು.', 'Each syllable is marked laghu (U) or guru (—). A metre is named only where every line fits it: kanda, the shatpadis, the ragales and the vrittas. Sangatya, tripadi and songs get marks only, and prose gets none. The marks are worked out by rule, so a misprint in the text can throw them off.'],
+    meanings: ['ಪದಾರ್ಥ', 'Word meanings'],
+    w_pick: ['ಪದವನ್ನು ಒತ್ತಿ ಅರ್ಥ ನೋಡಿ. ಅರ್ಥಗಳು ಕಿಟ್ಟೆಲ್‌ರ ಕನ್ನಡ–ಇಂಗ್ಲಿಷ್ ನಿಘಂಟಿನಿಂದ (೧೮೯೪). ಮಸುಕಾದ ಪದಗಳು ನಿಘಂಟಿನಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.', 'Tap a word for its meaning, from Kittel\u2019s Kannada\u2013English Dictionary (1894). Faded words were not found in it.'],
+    w_as: ['ನಿಘಂಟಿನಲ್ಲಿ ಹೀಗೆ ಹುಡುಕಿದೆ:', 'Looked up as'],
+    w_as_note: ['ಪದದ ಕೊನೆಯನ್ನು ಬಿಟ್ಟು ಹುಡುಕಿದ ರೂಪ. ಅರ್ಥ ಹೊಂದದಿರಬಹುದು.', 'This is the word with its ending taken off, so the meaning may not fit.'],
+    w_none: ['ಕಿಟ್ಟೆಲ್ ನಿಘಂಟಿನಲ್ಲಿ ಈ ಪದ ಸಿಗಲಿಲ್ಲ.', 'No entry for this word in Kittel\u2019s dictionary.'],
+    w_more: ['ಪದ ಸಂಚಯದಲ್ಲಿ ನೋಡಿ', 'More in Pada Sanchaya'],
+    w_lost: ['/?/ ಇರುವಲ್ಲಿ ನಿಘಂಟಿನ ಡಿಜಿಟಲ್ ಪ್ರತಿಯಲ್ಲಿ ಱ ಅಥವಾ ೞ ಕಳೆದುಹೋಗಿದೆ.', 'Where /?/ appears, the digital copy of the dictionary lost a ಱ or ೞ.'],
+    w_all: ['ಪೂರ್ತಿ ನೋಡಿ', 'Show all'], w_load: ['ತೆರೆಯುತ್ತಿದೆ…', 'Loading\u2026'], w_fail: ['ನಿಘಂಟು ತೆರೆಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', 'The dictionary did not load. Please try again.'],
     nv_ios: ['ಐಫೋನ್, ಐಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿರಬಹುದು.', 'iPhone and iPad may not offer a Kannada voice yet.']
   };
   function L(k) { var s = S[k]; return s ? s[EN ? 1 : 0] : k; }
@@ -58,7 +68,7 @@
   // ---------- storage ----------
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var DEF = { size: 110, lh: 'normal', theme: 'auto', font: 'sans', script: 'kn', both: 'off', layout: 'pages', cols: 'auto' };
+  var DEF = { size: 110, lh: 'normal', theme: 'auto', font: 'sans', script: 'kn', both: 'off', layout: 'pages', cols: 'auto', metre: 'off' };
   var cfg = Object.assign({}, DEF, get('ck-reader', {}));
   // Older settings kept a plain true or false here.
   if (cfg.both === true) cfg.both = 'lines'; else if (cfg.both !== 'lines' && cfg.both !== 'side') cfg.both = 'off';
@@ -222,6 +232,20 @@
   function btn(label, attrs, kids) { var a = Object.assign({ type: 'button' }, attrs || {}); if (!kids) a.text = label; var b = el('button', a, kids); if (kids) b.setAttribute('aria-label', label); return b; }
   var live = null;
   function say(msg) { if (!live) { live = el('div', { 'class': 'rd-sr', 'aria-live': 'polite' }); document.body.appendChild(live); } live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+  // load one of the site's own scripts once, when it is first needed
+  var loading = {};
+  function need(name, global) {
+    if (window[global]) return Promise.resolve(window[global]);
+    if (!loading[name]) loading[name] = new Promise(function (ok, no) {
+      var sc = document.createElement('script');
+      sc.src = '/js/' + name + '.js?v=' + V;
+      sc.onload = function () { window[global] ? ok(window[global]) : no(); };
+      sc.onerror = function () { delete loading[name]; no(); };
+      document.head.appendChild(sc);
+    });
+    return loading[name];
+  }
+  function getJSON(u) { return fetch(u + '?v=' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   function copyText(t, b) {
     function ok() { if (b) { var o = b.textContent; b.textContent = L('copied'); setTimeout(function () { b.textContent = o; }, 1400); } say(L('copied')); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
@@ -478,18 +502,39 @@
       rd.setAttribute('data-layout', cfg.layout);
       rd.setAttribute('data-script', cfg.script);
       rd.setAttribute('data-both', cfg.script === 'kn' ? 'off' : cfg.both);
+      rd.setAttribute('data-metre', cfg.metre);
     }
 
     function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-    function lineHTML(t) {
-      if (cfg.script === 'kn') return '<span class="rd-l">' + esc(t) + '</span>';
+    // Metre marks: each syllable as ruby with U (laghu) or — (guru) above it.
+    function metreOf(b) {
+      if (cfg.metre !== 'on' || b.h || !window.Chandas) return null;
+      if (b.ch === undefined) { var a = Chandas.analyse(b.lines); b.ch = a && a.show ? a : null; }
+      return b.ch;
+    }
+    function knLine(t, row) {
+      if (!row) return esc(t);
+      return row.map(function (y) {
+        if (y.skip || !y.w) return esc(y.t);
+        var m = /^([\s\S]*?[\u0C80-\u0CE5])([^\u0C80-\u0CE5]*)$/.exec(y.t) || [0, y.t, ''];
+        return '<ruby class="rd-sy rd-' + y.w + '">' + esc(m[1]) + '<rt aria-hidden="true">' + (y.w === 'G' ? '—' : 'U') + '</rt></ruby>' + esc(m[2]);
+      }).join('');
+    }
+    function metreTag(b) {
+      var a = metreOf(b);
+      if (!a || !a.metre) return '';
+      return '<span class="rd-mt" lang="' + (EN ? 'en' : 'kn') + '">' + esc(EN ? a.metre.en + ' · ' + a.metre.kn : a.metre.kn) + '</span>';
+    }
+    function lineHTML(t, li, b) {
+      var a = b && metreOf(b), row = a ? a.rows[li] : null;
+      if (cfg.script === 'kn') return '<span class="rd-l">' + knLine(t, row) + '</span>';
       var lat = '<span class="rd-l" lang="' + scriptTag(cfg.script) + '">' + esc(convert(t, cfg.script)) + '</span>';
-      return cfg.both === 'lines' ? '<span class="rd-l rd-kn">' + esc(t) + '</span>' + lat : lat;
+      return cfg.both === 'lines' ? '<span class="rd-l rd-kn">' + knLine(t, row) + '</span>' + lat : lat;
     }
     // Side by side: the Kannada in one column and the chosen script in the other.
     function sideHTML(b) {
-      var sep = b.h ? ' ' : '<br>';
-      return '<span class="rd-sc" lang="kn">' + b.lines.map(function (t) { return '<span class="rd-l">' + esc(t) + '</span>'; }).join(sep) + '</span>' +
+      var sep = b.h ? ' ' : '<br>', a = metreOf(b);
+      return '<span class="rd-sc" lang="kn">' + b.lines.map(function (t, li) { return '<span class="rd-l">' + knLine(t, a ? a.rows[li] : null) + '</span>'; }).join(sep) + '</span>' +
         '<span class="rd-sc" lang="' + scriptTag(cfg.script) + '">' + b.lines.map(function (t) { return '<span class="rd-l">' + esc(convert(t, cfg.script)) + '</span>'; }).join(sep) + '</span>';
     }
 
@@ -500,7 +545,7 @@
         var b = blocks[i], s = savedFind(PATH + '#' + b.id);
         var cls = 'rd-b' + (b.h ? ' rd-h' : '') + (b.lines.length <= 8 ? ' rd-keep' : '') + (s ? ' rd-fav' + (s.note ? ' rd-hasnote' : '') : '');
         var side = cfg.script !== 'kn' && cfg.both === 'side';
-        h.push((b.h ? '<h3' : '<p') + ' class="' + cls + (side ? ' rd-sbs' : '') + '" data-id="' + b.id + '" tabindex="0">' + (side ? sideHTML(b) : b.lines.map(lineHTML).join(b.h ? ' ' : (cfg.script !== 'kn' && cfg.both === 'lines' ? '' : '<br>'))) + (b.h ? '</h3>' : '</p>'));
+        h.push((b.h ? '<h3' : '<p') + ' class="' + cls + (side ? ' rd-sbs' : '') + '" data-id="' + b.id + '" tabindex="0">' + metreTag(b) + (side ? sideHTML(b) : b.lines.map(function (t, li) { return lineHTML(t, li, b); }).join(b.h ? ' ' : (cfg.script !== 'kn' && cfg.both === 'lines' ? '' : '<br>'))) + (b.h ? '</h3>' : '</p>'));
       }
       cols.innerHTML = h.join('');
       cols.setAttribute('aria-label', p.title);
@@ -617,6 +662,7 @@
       actBar.appendChild(el('span', { 'class': 'rd-actl', text: label }));
       actBar.appendChild(star);
       actBar.appendChild(btn(L('from_here'), { 'class': 'rd-small', onclick: function () { unpick(); ttsOpen(b.i); } }, [el('span', { 'aria-hidden': 'true', text: '▶' }), document.createTextNode(' ' + L('from_here'))]));
+      if (!b.h) actBar.appendChild(btn(L('meanings'), { 'class': 'rd-small', onclick: function () { meanings(b, label); } }, [el('span', { 'aria-hidden': 'true', lang: 'kn', text: 'ಅ' }), document.createTextNode(' ' + L('meanings'))]));
       actBar.appendChild(btn(L('note'), { 'class': 'rd-small', onclick: function () { noteFor(b, node, label); } }, [el('span', { 'aria-hidden': 'true', text: '✎' }), document.createTextNode(' ' + L('note'))]));
       actBar.appendChild(btn(L('cite'), { 'class': 'rd-small', onclick: function () { cite(b); } }));
       var lk = btn(L('link'), { 'class': 'rd-small', onclick: function () { copyText(BASE + PATH + '#' + b.id, lk); } });
@@ -625,6 +671,74 @@
       actBar.hidden = false;
       say(label);
     }
+    // ---------- word meanings, from Kittel's dictionary ----------
+    var lex = null;
+    function lexReady() {
+      if (lex) return Promise.resolve(lex);
+      return Promise.all([need('lex', 'Lex'), getJSON('/texts/lex/keys.json')]).then(function (r) {
+        var set = {}; r[1].keys.forEach(function (k) { set[k] = 1; });
+        lex = { L: r[0], n: r[1].n, has: function (k) { return set[k] === 1; }, shards: {} };
+        return lex;
+      });
+    }
+    function lexEntries(key) {
+      var i = lex.L.shard(key, lex.n);
+      if (!lex.shards[i]) lex.shards[i] = getJSON('/texts/lex/' + i + '.json').catch(function (e) { delete lex.shards[i]; throw e; });
+      return lex.shards[i].then(function (s) { return s[key] || []; });
+    }
+    function meanings(b, label) {
+      var seen = {}, words = [];
+      b.lines.join(' ').split(/\s+/).forEach(function (t) {
+        var w = t.replace(/[^\u0C80-\u0CE5\u200C\u200D]/g, '');
+        if (/[\u0C85-\u0CB9\u0CDE\u0CE0\u0CE1]/.test(w) && !seen[w]) { seen[w] = 1; words.push(w); }
+      });
+      var chips = el('div', { 'class': 'rd-words', role: 'group', 'aria-label': L('meanings') });
+      var out = el('div', { 'class': 'rd-mean', 'aria-live': 'polite' });
+      var body = el('div', null, [el('p', { 'class': 'rd-note', text: L('w_pick') }), chips, out]);
+      var sh = sheet(L('meanings') + ': ' + label, body, rd);
+      sh.box.classList.add('rd-side');
+      var cur = null;
+      words.forEach(function (w, i) {
+        var c = btn(w, { 'class': 'rd-w', lang: 'kn', autofocus: i === 0 ? true : null, onclick: function () { show(w, c); } });
+        chips.appendChild(c);
+      });
+      out.appendChild(el('p', { 'class': 'rd-note', text: L('w_load') }));
+      lexReady().then(function () {
+        out.textContent = '';
+        Array.prototype.forEach.call(chips.children, function (c, i) { if (!lex.L.find(words[i], lex.has)) c.classList.add('rd-w-no'); });
+      }, function () { out.textContent = L('w_fail'); });
+      function more(w) {
+        return el('p', null, [el('a', { href: 'https://pada.sanchaya.net/?search=' + encodeURIComponent(w), target: '_blank', rel: 'noopener', 'class': 'rd-padalink' }, [L('w_more') + ' ', el('span', { 'aria-hidden': 'true', text: '↗' })])]);
+      }
+      function show(w, c) {
+        if (cur) cur.setAttribute('aria-pressed', 'false');
+        cur = c; c.setAttribute('aria-pressed', 'true');
+        out.textContent = '';
+        out.appendChild(el('p', { 'class': 'rd-note', text: L('w_load') }));
+        lexReady().then(function () {
+          var r = lex.L.find(w, lex.has);
+          if (!r) { out.textContent = ''; out.appendChild(el('h3', { lang: 'kn', text: w })); out.appendChild(el('p', { text: L('w_none') })); out.appendChild(more(w)); return; }
+          return lexEntries(r.key).then(function (es) {
+            if (cur !== c) return;
+            out.textContent = '';
+            out.appendChild(el('h3', { lang: 'kn', text: w }));
+            if (!r.exact) out.appendChild(el('p', { 'class': 'rd-note' }, [L('w_as') + ' ', el('strong', { lang: 'kn', text: es[0] ? es[0][0] : r.key }), '. ' + L('w_as_note')]));
+            var lost = false;
+            es.forEach(function (e) {
+              if (e[1].indexOf('/?/') >= 0) lost = true;
+              var d = el('div', { 'class': 'rd-entry' }, [el('strong', { lang: 'kn', text: e[0] }), ' ']);
+              var long = e[1].length > 700, sp = el('span', { text: long ? e[1].slice(0, 600).replace(/\s+\S*$/, '') + ' …' : e[1] });
+              d.appendChild(sp);
+              if (long) { var all = btn(L('w_all'), { 'class': 'rd-small', onclick: function () { sp.textContent = e[1]; all.remove(); } }); d.appendChild(el('div', null, [all])); }
+              out.appendChild(d);
+            });
+            if (lost) out.appendChild(el('p', { 'class': 'rd-note', text: L('w_lost') }));
+            out.appendChild(more(es[0] ? lex.L.anus(es[0][0]) : w));
+          });
+        }).catch(function () { out.textContent = L('w_fail'); });
+      }
+    }
+
     function noteFor(b, node, label) {
       var key = PATH + '#' + b.id, s = savedFind(key) || { id: key, title: TITLE, where: label, text: b.lines.join(' / ').slice(0, 300) };
       var ta = el('textarea', { rows: '6', 'class': 'rd-cite', placeholder: L('note_ph'), 'aria-label': L('note_ph'), autofocus: true });
@@ -723,6 +837,8 @@
         aboutScripts(),
         radios('layout', 'layout', [['pages', 'l_pages'], ['scroll', 'l_scroll']], lay),
         radios('cols', 'cols', [['auto', 'c_auto'], ['1', 'c_1'], ['2', 'c_2']], lay),
+        radios('metre', 'metre', [['off', 'b_off'], ['on', 'm_on']], function () { blocks.forEach(function (x) { delete x.ch; }); if (cfg.metre === 'on') need('chandas', 'Chandas').then(rerender, function () {}); else rerender(); }),
+        el('p', { 'class': 'rd-note', text: L('m_note') }),
         el('div', { 'class': 'rd-row' }, [btn(L('reset'), { 'class': 'btn', onclick: function () { cfg = Object.assign({}, DEF); saveCfg(); sh.close(); rerender(); showSettings(); } })])
       ]);
       var sh = sheet(L('settings'), body, rd);
@@ -879,6 +995,11 @@
         if (toc) showContents();
       });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!rd.hidden) relayout(); });
+      if (cfg.metre === 'on' && !window.Chandas) need('chandas', 'Chandas').then(function () {
+        if (rd.hidden) return;
+        var f = firstOnPage(), a = f && f.getAttribute('data-id');
+        render(partNow); relayout(a);
+      }, function () {});
     }
     function close(fromPop) {
       if (!rd || rd.hidden) return;
