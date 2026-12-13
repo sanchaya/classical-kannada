@@ -306,9 +306,38 @@ def build(d, v):
     return hashes
 
 
+def showcase():
+    """Other Sanchaya projects on the home page, from tools/projects.json. Each opens in a new tab.
+    A project's own preview image is used where it has one; if that fails to load, or there is none,
+    the card falls back to the image tools/build_og.py draws in img/projects/."""
+    src = os.path.join(ROOT, 'tools', 'projects.json')
+    if not os.path.exists(src):
+        return
+    rows = []
+    for pr in json.load(open(src, encoding='utf-8')):
+        fb = '/img/projects/%s.png' % pr['id']
+        host = re.sub(r'^https?://|/$', '', pr['url'])
+        rows.append(
+            '<li><a class="pcard" href="%s" target="_blank" rel="noopener">'
+            '<img src="%s" data-fb="%s" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" width="1200" height="630" loading="lazy" decoding="async">'
+            '<strong><span data-l="kn">%s</span><span data-l="en" lang="en">%s</span></strong>'
+            '<span class="pd"><span data-l="kn">%s</span><span data-l="en" lang="en">%s</span></span>'
+            '<span class="ph">%s ↗<span class="sr"><span data-l="kn"> (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)</span><span data-l="en" lang="en"> (opens in a new tab)</span></span></span>'
+            '</a></li>' % (e(pr['url']), e(pr.get('og') or fb), fb, e(pr['kn']), e(pr['en']), e(pr['dkn']), e(pr['den']), e(host)))
+    block = ('<!--projects--><section class="projsec" aria-labelledby="projh">'
+             '<h2 class="psec" id="projh"><span data-l="kn">ಸಂಚಯದ ಇತರ ಯೋಜನೆಗಳು</span><span data-l="en" lang="en">More from Sanchaya</span></h2>'
+             '<ul class="projects" data-hscroll>' + ''.join(rows) + '</ul></section><!--/projects-->')
+    p = os.path.join(ROOT, 'index.html')
+    s = open(p, encoding='utf-8').read()
+    s2 = re.sub(r'<!--projects-->.*?<!--/projects-->', lambda m: block, s, flags=re.S)
+    if s2 != s:
+        open(p, 'w', encoding='utf-8').write(s2)
+
+
 def main():
     global LANG
     d = load(); v = version()
+    showcase()
     # Link preview images (img/og*.png). They need Pillow with raqm, fontTools and brotli;
     # where those are missing the old images stay and the pages still build.
     try:

@@ -211,12 +211,48 @@ def work(w, period, has_text):
     save(im, 'img/og/%s.png' % w['id'].lower())
 
 
+def project(pr, color):
+    """Preview card for another Sanchaya project that has no preview image of its own."""
+    im = Image.new('RGB', (W, H), 'white')
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 28, H), fill=color)
+    lg = logo(64)
+    im.paste(lg, (80, 56), lg)
+    maxw = W - 80 - 72
+    ks, kl = fit(pr['kn'], [104, 92, 84, 76, 70], 700, maxw, 1)
+    if kl[0].endswith('…'):
+        ks, kl = fit(pr['kn'], [72, 64, 58], 700, maxw, 2)
+    y = 170
+    for i, l in enumerate(kl):
+        y += ks * (1.05 if i == 0 else 1.45)
+        draw_text(d, 80, y, l, ks, 700)
+    y += ks * 0.42 + 46
+    draw_text(d, 80, y, pr['en'], 46, 400, MUTED)
+    ds, dl = fit(pr['dkn'], [32, 30, 28], 400, maxw, 1 if len(kl) > 1 else 2)
+    y += 24
+    for l in dl:
+        y += ds * 1.5
+        draw_text(d, 80, y, l, ds, 400, INK)
+    host = re.sub(r'^https?://|/$', '', pr['url'])
+    draw_text(d, W - 72 - width(host, 26, 700), 582, host, 26, 700, INK)
+    save(im, 'img/projects/%s.png' % pr['id'])
+
+
+def projects(periods):
+    path = os.path.join(ROOT, 'tools', 'projects.json')
+    if not os.path.exists(path):
+        return
+    for i, pr in enumerate(json.load(open(path, encoding='utf-8'))):
+        project(pr, hexrgb(periods[i % (len(periods) - 1)]['color']))
+
+
 def main():
     s = open(os.path.join(ROOT, 'js', 'data.js'), encoding='utf-8').read()
     data = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';'))
     periods = data['cfg']['periods']
     site(periods, False)
     site(periods, True)
+    projects(periods)
     if '--site' in sys.argv:
         return
     by = {}
