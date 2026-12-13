@@ -166,3 +166,6 @@ body { padding-bottom: 56px; }
 .supportbar .sb-install { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .pagelink { font-weight: 700; }
 @media (display-mode: standalone) { .sb-install { display: none; } }
+.supportbar .sb-msg { line-height: 1.35; text-align: left; }
+.supportbar a.sb-go, .supportbar .sb-install { flex: none; }
+@media (max-width: 420px) { .supportbar { font-size: .82rem; gap: 8px; } }

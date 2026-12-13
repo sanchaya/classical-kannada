@@ -75,7 +75,8 @@ def foot(v):
 
 def supportbar():
     return ('<div class="supportbar" role="complementary" aria-label="ಬೆಂಬಲ">'
-            '<a class="sb-go" href="%s" target="_blank" rel="noopener">ಕನ್ನಡ ಸಂಚಯವನ್ನು ಬೆಂಬಲಿಸಿ</a>'
+            '<span class="sb-msg">ಇದು ಸಮುದಾಯದ ಪ್ರಯತ್ನ. ನಿಮಗೆ ಸರಿ ಎನಿಸುವ ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ ಬೆಂಬಲಿಸಿ.</span>'
+            '<a class="sb-go" href="%s" target="_blank" rel="noopener">ಬೆಂಬಲಿಸಿ</a>'
             '<button type="button" class="sb-install" hidden>ಆ್ಯಪ್ ಆಗಿ ಸೇರಿಸಿ</button></div>' % SUPPORT)
 
 
