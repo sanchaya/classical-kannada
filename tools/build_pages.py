@@ -334,16 +334,21 @@ def all_projects(v):
           '%d Kannada Sanchaya projects. Each one opens in a new tab.' % total))]
     body.append('<nav class="sjump" aria-label="%s">%s</nav>' % (B('ವಿಭಾಗಗಳು', 'Sections'), ''.join(
         '<a href="#%s">%s</a>' % (g['id'], B(g['kn'], g['en'])) for g in groups)))
-    for g in groups:
-        body.append('<section class="wl sl" id="%s"><h2>%s <small>%s</small></h2><ul>' % (g['id'], B(g['kn'], g['en']), num(len(g['items']))))
+    cols = [p['color'] for p in load()['cfg']['periods']]
+    for gi, g in enumerate(groups):
+        body.append('<section class="wl sl" id="%s" style="--era:%s"><h2>%s <small>%s</small></h2><ul>' % (g['id'], cols[gi % len(cols)], B(g['kn'], g['en']), num(len(g['items']))))
         for it in g['items']:
             meta = [x for x in (B(it.get('dkn'), it.get('den')),) if x]
             if it.get('n') and g.get('unit'):
                 u = units[g['unit']]
                 meta.append('%s %s' % (num(it['n']), B(u[0], u[1])))
             host = re.sub(r'^https?://|/$', '', it['url'])
-            body.append('<li><a href="%s" target="_blank" rel="noopener">%s<span class="sr">%s</span></a>%s<span class="sh">%s ↗</span></li>' % (
-                e(it['url']), B(it['kn'], it['en']), nt, ' <span class="meta">%s</span>' % ' · '.join(meta) if meta else '', e(host)))
+            fb = '/img/sp/%s.webp' % re.sub(r'[^a-z0-9]+', '-', host.lower()).strip('-')
+            body.append('<li><a class="scard" href="%s" target="_blank" rel="noopener"><span class="st">'
+                        '<img src="%s" data-fb="%s" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" width="480" height="252" loading="lazy" decoding="async"></span>'
+                        '<strong>%s<span class="sr">%s</span></strong>%s<span class="sh">%s ↗</span></a></li>' % (
+                e(it['url']), e(it.get('img') or fb), fb, B(it['kn'], it['en']), nt,
+                '<span class="meta">%s</span>' % ' · '.join(meta) if meta else '', e(host)))
         body.append('</ul></section>')
     body.append('</main>')
     d = os.path.join(ROOT, P.strip('/'), 'sanchaya') if P else os.path.join(ROOT, 'sanchaya')

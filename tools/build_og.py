@@ -246,6 +246,45 @@ def projects(periods):
         project(pr, hexrgb(periods[i % (len(periods) - 1)]['color']))
 
 
+def slug(url):
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r'^https?://|/$', '', url).lower()).strip('-')
+
+
+def sthumb(it, color):
+    """Small card for the all-projects page (/sanchaya/), for projects without a picture of their own,
+    and as the fallback when that picture fails to load. 480x252 WebP in img/sp/."""
+    im = Image.new('RGB', (W, H), 'white')
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 40, H), fill=color)
+    lg = logo(84)
+    im.paste(lg, (96, 64), lg)
+    maxw = W - 96 - 72
+    ks, kl = fit(it['kn'], [132, 116, 104, 92], 700, maxw, 1)
+    if kl[0].endswith('…'):
+        ks, kl = fit(it['kn'], [96, 84, 76], 700, maxw, 2)
+    y = 220
+    for i, l in enumerate(kl):
+        y += ks * (1.0 if i == 0 else 1.4)
+        draw_text(d, 96, y, l, ks, 700)
+    if len(kl) == 1:
+        y += ks * 0.4 + 70
+        es, el = fit(it['en'], [64, 56, 50], 400, maxw, 1)
+        draw_text(d, 96, y, el[0], es, 400, MUTED)
+    out = os.path.join(ROOT, 'img', 'sp', slug(it['url']) + '.webp')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.resize((480, 252), Image.LANCZOS).save(out, 'WEBP', quality=80, method=6)
+
+
+def sthumbs(periods):
+    path = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
+    if not os.path.exists(path):
+        return
+    for gi, g in enumerate(json.load(open(path, encoding='utf-8'))):
+        c = hexrgb(periods[gi % len(periods)]['color'])
+        for it in g['items']:
+            sthumb(it, c)
+
+
 def main():
     s = open(os.path.join(ROOT, 'js', 'data.js'), encoding='utf-8').read()
     data = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';'))
@@ -253,6 +292,7 @@ def main():
     site(periods, False)
     site(periods, True)
     projects(periods)
+    sthumbs(periods)
     if '--site' in sys.argv:
         return
     by = {}

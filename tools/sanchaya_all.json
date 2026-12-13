@@ -31,21 +31,24 @@
     "kn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಭೂಪಟ",
     "en": "Karnataka Historical Atlas",
     "dkn": "ರಾಜವಂಶಗಳು, ಅರಸರು, ಯುದ್ಧಗಳು ಮತ್ತು ಸಂಸ್ಕೃತಿ, ನಕ್ಷೆಯ ಮೇಲೆ",
-    "den": "Kingdoms, rulers, wars and culture of Karnataka, on a map"
+    "den": "Kingdoms, rulers, wars and culture of Karnataka, on a map",
+    "img": "https://karnata.sanchaya.net/og-image.png"
    },
    {
     "url": "https://bhasha.sanchaya.net/",
     "kn": "ಭಾಷಾ ಸಂಚಯ",
     "en": "Bhasha Sanchaya",
     "dkn": "ಜಗತ್ತಿನ ಭಾಷೆಗಳು ಮತ್ತು ಉಪಭಾಷೆಗಳು, ಬಳಕೆಯಲ್ಲಿರುವವು ಮತ್ತು ಮರೆಯಾದವು, ಒಂದೇ ನಕ್ಷೆಯಲ್ಲಿ",
-    "den": "The world's languages and dialects, living and lost, on one map"
+    "den": "The world's languages and dialects, living and lost, on one map",
+    "img": "https://bhasha.sanchaya.net/img/og.png"
    },
    {
     "url": "https://fonts.sanchaya.net/",
     "kn": "ಅಕ್ಷರರೂಪ ಸಂಚಯ",
     "en": "Kannada Fonts",
     "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಪಟ್ಟಿ, ಮುನ್ನೋಟ ಮತ್ತು ಉಚಿತ ಡೌನ್‌ಲೋಡ್",
-    "den": "An index of Kannada fonts, with previews and free downloads"
+    "den": "An index of Kannada fonts, with previews and free downloads",
+    "img": "https://fonts.sanchaya.net/assets/social/default.png"
    },
    {
     "url": "https://converter.sanchaya.net/",
@@ -101,7 +104,8 @@
     "kn": "ಕನ್ನಡ ಟೈಪಿಂಗ್ ಕಲಿಯಿರಿ",
     "en": "Learn Kannada Typing",
     "dkn": "ಉಚಿತ ಕನ್ನಡ ಟೈಪಿಂಗ್ ಪಾಠಗಳು",
-    "den": "Free Kannada typing lessons"
+    "den": "Free Kannada typing lessons",
+    "img": "https://typekannada.sanchaya.net/img/android-chrome-512x512.png"
    },
    {
     "url": "https://typetest.sanchaya.net/",
@@ -164,7 +168,8 @@
     "kn": "ಪ್ರಶಸ್ತಿ ಸಂಚಯ",
     "en": "Prashasti Sanchaya",
     "dkn": "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪ್ರಶಸ್ತಿ ಪುರಸ್ಕೃತರು, ಹುಡುಕಬಹುದಾದಂತೆ",
-    "den": "Karnataka state award recipients, searchable"
+    "den": "Karnataka state award recipients, searchable",
+    "img": "https://prashasti.sanchaya.net/img/logo.png"
    },
    {
     "url": "https://samooha.sanchaya.net/",
@@ -193,7 +198,8 @@
     "kn": "ಗಾಂಧಿ ಸಂಚಯ",
     "en": "Gandhi Sanchaya",
     "dkn": "ಗಾಂಧಿ ಕುರಿತ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು",
-    "den": "Digital Kannada books on Gandhi"
+    "den": "Digital Kannada books on Gandhi",
+    "img": "https://archive.org/services/img/andhiguendigupra0000unse"
    },
    {
     "url": "https://yakshagana.sanchaya.net/",
@@ -215,7 +221,8 @@
     "kn": "ಗಾಂಧಿ ಸಂಚಯ (ಸಂಪನ್ಮೂಲ ತಾಣ)",
     "en": "Gandhi Sanchaya (resource hub)",
     "dkn": "ಗಾಂಧಿ ಕುರಿತ ಪುಸ್ತಕಗಳು, ಪತ್ರಗಳು, ಧ್ವನಿ, ಚಲನಚಿತ್ರ, ಚಿತ್ರಗಳು ಮತ್ತು ಅಂಚೆಚೀಟಿಗಳು, ಒಂದೇ ಕಡೆ",
-    "den": "Gandhian books, letters, audio, film, photographs and stamps in one place"
+    "den": "Gandhian books, letters, audio, film, photographs and stamps in one place",
+    "img": "https://sanchaya.github.io/gandhisanchaya/img/og.png"
    },
    {
     "url": "https://janna.sanchaya.net/",
@@ -273,7 +280,8 @@
     "en": "A. P. Malathi",
     "n": 36,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_s1z7"
    },
    {
     "url": "https://basavarajaswamy.sanchaya.net/",
@@ -281,7 +289,8 @@
     "en": "Basavaraja Swamy",
     "n": 30,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/brs.belakinaballi0000basa"
    },
    {
     "url": "https://bhshridhar.sanchaya.net/",
@@ -289,7 +298,8 @@
     "en": "B. H. Shridhar",
     "n": 50,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/meghanada0000bhsr"
    },
    {
     "url": "https://cpnagaraj.sanchaya.net/",
@@ -297,7 +307,8 @@
     "en": "C. P. Nagaraj",
     "n": 32,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/cpn.halligadinaruvar0000cpna"
    },
    {
     "url": "https://dsn.sanchaya.net/",
@@ -305,7 +316,8 @@
     "en": "D. S. Nagabhushana",
     "n": 170,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/dsn.seremaneyadinach0000dsna"
    },
    {
     "url": "https://galaganatha.sanchaya.net/",
@@ -313,7 +325,8 @@
     "en": "Galaganatha",
     "n": 61,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/dli.osmania.3802"
    },
    {
     "url": "https://gamakashankara.sanchaya.net/",
@@ -321,7 +334,8 @@
     "en": "Gamaki R. Shankaranarayana",
     "n": 18,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_o5q3"
    },
    {
     "url": "https://gkrishnappa.sanchaya.net/",
@@ -329,7 +343,8 @@
     "en": "G. Krishnappa",
     "n": 27,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/dgk.haaduhakkiambika0000drgk"
    },
    {
     "url": "https://gtn.sanchaya.net/",
@@ -337,7 +352,8 @@
     "en": "G. T. Narayana Rao",
     "n": 33,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_z1w4"
    },
    {
     "url": "https://havanur.sanchaya.net/",
@@ -345,7 +361,8 @@
     "en": "Srinivasa Havanur",
     "n": 51,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/prathamakannadan0000drsh_r2k0"
    },
    {
     "url": "https://hdc.sanchaya.net/",
@@ -353,7 +370,8 @@
     "en": "H. D. Chandrappa Gowda",
     "n": 20,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/hdc.madyapanadasamas0000drhd"
    },
    {
     "url": "https://kadanakuppe.sanchaya.net/",
@@ -385,7 +403,8 @@
     "en": "Chennaveera Kanavi and Shantadevi Kanavi",
     "n": 81,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/Kanavi.kavyakshyi0000chen"
    },
    {
     "url": "https://ksk.sanchaya.net/",
@@ -393,7 +412,8 @@
     "en": "Keshava Sharma K.",
     "n": 77,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/ksk.shabdarekhe0000drke"
    },
    {
     "url": "https://kvn.sanchaya.net/",
@@ -401,7 +421,8 @@
     "en": "K. V. Narayana Sanchaya",
     "dkn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಅವರ ಕನ್ನಡ ಪುಸ್ತಕಗಳು, ಓದಲು ಮುಕ್ತ",
     "den": "Dr. K. V. Narayana's Kannada books, free to read",
-    "n": 11
+    "n": 11,
+    "img": "https://archive.org/services/img/kvn.tondumevukanteaa0000drkv6"
    },
    {
     "url": "https://kvsubbanna.sanchaya.net/",
@@ -409,7 +430,8 @@
     "en": "K. V. Subbanna",
     "n": 15,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/hoochalidhahadiy0000kvsu"
    },
    {
     "url": "https://marakini.sanchaya.net/",
@@ -417,7 +439,8 @@
     "en": "Sabitha Marakini and M. B. Marakini",
     "n": 11,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/marakini.adugemaneyaausha0000drmb"
    },
    {
     "url": "https://mvenkataswamy.sanchaya.net/",
@@ -433,7 +456,8 @@
     "en": "Niranjana",
     "n": 44,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/in.ernet.dli.2015.364564"
    },
    {
     "url": "https://oln.sanchaya.net/",
@@ -441,7 +465,8 @@
     "en": "O. L. Nagabhushana Swamy",
     "n": 14,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_l6x8"
    },
    {
     "url": "https://padmashreedhar.sanchaya.net/",
@@ -449,7 +474,8 @@
     "en": "Padma Shreedhar",
     "n": 34,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/pavani.sathyavananillad0000padm"
    },
    {
     "url": "https://pavem.sanchaya.net/",
@@ -457,7 +483,8 @@
     "en": "Pa. Vem. Acharya",
     "n": 68,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_c3g3"
    },
    {
     "url": "https://pvn.sanchaya.net/",
@@ -465,7 +492,8 @@
     "en": "P. V. Narayana",
     "n": 48,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/pvn.basavapuranasang0000pvna"
    },
    {
     "url": "https://ramjandarga.sanchaya.net/",
@@ -473,7 +501,8 @@
     "en": "Ramjan Darga",
     "n": 34,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/ramjandarga.kavyabantubidige0000ramj"
    },
    {
     "url": "https://rlakshminarayana.sanchaya.net/",
@@ -481,7 +510,8 @@
     "en": "R. Lakshminarayana",
     "n": 23,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/drln.chinnadakalasha0000drrl"
    },
    {
     "url": "https://rvbhandari.sanchaya.net/",
@@ -489,7 +519,8 @@
     "en": "R. V. Bhandari",
     "n": 17,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_y7u6"
    },
    {
     "url": "https://savitha.sanchaya.net/",
@@ -497,7 +528,8 @@
     "en": "Savitha Nagabhushana",
     "n": 22,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/snb.naabarettenekelu0000savi"
    },
    {
     "url": "https://shantanaik.sanchaya.net/",
@@ -505,7 +537,8 @@
     "en": "Shiraganahalli Shantanaik",
     "n": 38,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/nsn.guddajja0000drsh_g8g8"
    },
    {
     "url": "https://shirahatti.sanchaya.net/",
@@ -513,7 +546,8 @@
     "en": "Lakkappa A. Shirahatti",
     "n": 17,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/lkh.chitturinapunaru0000lakk"
    },
    {
     "url": "https://tranantharamu.sanchaya.net/",
@@ -521,7 +555,8 @@
     "en": "T. R. Anantharamu",
     "n": 32,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/unset0000unse_c2h1"
    },
    {
     "url": "https://vijayasubbaraj.sanchaya.net/",
@@ -529,7 +564,8 @@
     "en": "Vijaya Subbaraj",
     "n": 63,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/vs.trishanku0000drvi"
    },
    {
     "url": "https://woodeypkrishna.sanchaya.net/",
@@ -537,7 +573,8 @@
     "en": "Woodey P. Krishna",
     "n": 55,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/Wooday.P.Krishna-in-English.Paper.1981-2025"
    },
    {
     "url": "https://jayashrisukale.sanchaya.net/",
@@ -560,7 +597,8 @@
     "en": "Achala",
     "n": 143,
     "dkn": "ತಿಂಗಳ ಪತ್ರಿಕೆ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/achala-tingala-patrike-1985-July"
    },
    {
     "url": "https://antaranga.sanchaya.net/",
@@ -568,7 +606,8 @@
     "en": "Antaranga",
     "n": 36,
     "dkn": "ವಾರಪತ್ರಿಕೆ",
-    "den": "Weekly"
+    "den": "Weekly",
+    "img": "https://archive.org/services/img/antaranga040a"
    },
    {
     "url": "https://arthamag.sanchaya.net/",
@@ -576,7 +615,8 @@
     "en": "Artha",
     "n": 18,
     "dkn": "ಅರ್ಥಶಾಸ್ತ್ರದ ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Economics monthly"
+    "den": "Economics monthly",
+    "img": "https://archive.org/services/img/lokayatha.artha.april.2020"
    },
    {
     "url": "https://bhavana.sanchaya.net/",
@@ -584,7 +624,8 @@
     "en": "Bhavana",
     "n": 16,
     "dkn": "ಮಾಸಿಕ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/bhaavanaapril2000000unse"
    },
    {
     "url": "https://bisilabadhuku.sanchaya.net/",
@@ -592,7 +633,8 @@
     "en": "Bisila Baduku",
     "n": 40,
     "dkn": "ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/cv.bisilabadhukusamp1sanc1"
    },
    {
     "url": "https://deevatige.sanchaya.net/",
@@ -600,7 +642,8 @@
     "en": "Deevatige",
     "n": 23,
     "dkn": "ವಾರ್ತಾಪತ್ರಿಕೆ",
-    "den": "Newspaper"
+    "den": "Newspaper",
+    "img": "https://archive.org/services/img/cnm.deevatikevarapat0000.1.12siri_c6a4"
    },
    {
     "url": "https://gaurilankesh.sanchaya.net/",
@@ -608,7 +651,8 @@
     "en": "Gauri Lankesh Patrike",
     "n": 597,
     "dkn": "ವಾರಪತ್ರಿಕೆ",
-    "den": "Weekly"
+    "den": "Weekly",
+    "img": "https://archive.org/services/img/glp.gaurilankeshpatr0000gaur.aug.2.2006"
    },
    {
     "url": "https://honganasu.sanchaya.net/",
@@ -616,7 +660,8 @@
     "en": "Honganasu",
     "n": 83,
     "dkn": "ಬಿ. ಎಂ. ಶ್ರೀ ಪ್ರತಿಷ್ಠಾನದ ವಾರ್ತಾಪತ್ರ",
-    "den": "Newsletter of the B. M. Shri Foundation"
+    "den": "Newsletter of the B. M. Shri Foundation",
+    "img": "https://archive.org/services/img/bmshri-Honganasu_February_2015"
    },
    {
     "url": "https://hosamanushya.sanchaya.net/",
@@ -624,7 +669,8 @@
     "en": "Hosa Manushya",
     "n": 171,
     "dkn": "ಮಾಸಿಕ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/dsn.seremaneyadinach0000dsna"
    },
    {
     "url": "https://hosatu.sanchaya.net/",
@@ -632,7 +678,8 @@
     "en": "Hosatu",
     "n": 244,
     "dkn": "ಮಾಸಿಕ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/hosathusamputa1s0000unse"
    },
    {
     "url": "https://janapadavichara.sanchaya.net/",
@@ -640,7 +687,8 @@
     "en": "Janapada Vichara",
     "dkn": "ಮಾಸಪತ್ರಿಕೆ",
     "den": "Monthly",
-    "n": 208
+    "n": 208,
+    "img": "https://archive.org/services/img/jst.janapadavicharas0000sure_1990_07_v11_i1"
    },
    {
     "url": "https://kaanana.sanchaya.net/",
@@ -648,7 +696,8 @@
     "en": "Kaanana",
     "n": 192,
     "dkn": "ವನ್ಯವಿಜ್ಞಾನದ ಇ-ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Wildlife science e-magazine"
+    "den": "Wildlife science e-magazine",
+    "img": "https://archive.org/services/img/kaanana_Apr2011"
    },
    {
     "url": "https://kanaka.sanchaya.net/",
@@ -664,7 +713,8 @@
     "en": "Karmaveera",
     "n": 145,
     "dkn": "ವಾರಪತ್ರಿಕೆ",
-    "den": "Weekly"
+    "den": "Weekly",
+    "img": "https://archive.org/services/img/karmaveera1apr190000unse"
    },
    {
     "url": "https://kasturi.sanchaya.net/",
@@ -672,7 +722,8 @@
     "en": "Kasturi",
     "n": 482,
     "dkn": "ಮಾಸಿಕ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/kasthurioctober10000unse_x5j6"
    },
    {
     "url": "https://kutuhali.sanchaya.net/",
@@ -680,7 +731,8 @@
     "en": "Kutuhali",
     "n": 36,
     "dkn": "ವಿಜ್ಞಾನ ಪತ್ರಿಕೆ",
-    "den": "Science magazine"
+    "den": "Science magazine",
+    "img": "https://archive.org/services/img/vp-kutuhali-apr-2021"
    },
    {
     "url": "https://lochana.sanchaya.net/",
@@ -688,7 +740,8 @@
     "en": "Karnataka Lochana",
     "n": 70,
     "dkn": "ಷಾಣ್ಮಾಸಿಕ ವಿದ್ವತ್ ಪತ್ರಿಕೆ",
-    "den": "Half-yearly research journal"
+    "den": "Half-yearly research journal",
+    "img": "https://archive.org/services/img/bmshri-karnataka_lochana_january_june_2014"
    },
    {
     "url": "https://maathukathe.sanchaya.net/",
@@ -696,7 +749,8 @@
     "en": "Maathukathe",
     "n": 125,
     "dkn": "ನೀನಾಸಂ ರಂಗಶಿಕ್ಷಣ ಕೇಂದ್ರದ ಪತ್ರಿಕೆ",
-    "den": "Magazine of the Ninasam theatre school"
+    "den": "Magazine of the Ninasam theatre school",
+    "img": "https://archive.org/services/img/unset0000unse_a4q0"
    },
    {
     "url": "https://mungaru.sanchaya.net/",
@@ -704,7 +758,8 @@
     "en": "Mungaru",
     "n": 67,
     "dkn": "ದಿನಪತ್ರಿಕೆ",
-    "den": "Newspaper"
+    "den": "Newspaper",
+    "img": "https://archive.org/services/img/vrs.mangaru219840000vadd.2-1984"
    },
    {
     "url": "https://munjavu.sanchaya.net/",
@@ -712,7 +767,8 @@
     "en": "Munjavu",
     "n": 268,
     "dkn": "ವಾರ್ತಾಪತ್ರಿಕೆ",
-    "den": "Newspaper"
+    "den": "Newspaper",
+    "img": "https://archive.org/services/img/cnm.munjavuvarapatri000.03-33siri"
    },
    {
     "url": "https://naguvananda.sanchaya.net/",
@@ -720,7 +776,8 @@
     "en": "Naguva Nanda",
     "n": 35,
     "dkn": "ವಾರಪತ್ರಿಕೆ",
-    "den": "Weekly"
+    "den": "Weekly",
+    "img": "https://archive.org/services/img/unset0000unse_f7l1"
    },
    {
     "url": "https://nammamanasa.sanchaya.net/",
@@ -744,7 +801,8 @@
     "en": "Samvaada",
     "n": 120,
     "dkn": "ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Monthly"
+    "den": "Monthly",
+    "img": "https://archive.org/services/img/smp.samvaadasamputa10000.sam.1.san.1.nov.2002"
    },
    {
     "url": "https://sankula.sanchaya.net/",
@@ -752,7 +810,8 @@
     "en": "Sankula",
     "n": 28,
     "dkn": "ಸೃಜನಶೀಲ ಕಲೆಗಳ ದ್ವೈಮಾಸಿಕ",
-    "den": "Arts bimonthly"
+    "den": "Arts bimonthly",
+    "img": "https://archive.org/services/img/bsgs.sankula2januaryf0000drvi"
    },
    {
     "url": "https://siddhaganga.sanchaya.net/",
@@ -760,7 +819,8 @@
     "en": "Siddhaganga",
     "n": 213,
     "dkn": "ತ್ರೈಮಾಸಿಕ",
-    "den": "Quarterly"
+    "den": "Quarterly",
+    "img": "https://archive.org/services/img/siddagangatrimasika1965sanchike4"
    },
    {
     "url": "https://sutra.sanchaya.net/",
@@ -768,7 +828,8 @@
     "en": "Sutra",
     "n": 15,
     "dkn": "ವಿಜ್ಞಾನ ಮತ್ತು ಗಣಿತದ ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Science and maths monthly"
+    "den": "Science and maths monthly",
+    "img": "https://archive.org/services/img/sutra-august-2021-first-edition"
    },
    {
     "url": "https://digital.kaananamag.in/",
@@ -776,7 +837,8 @@
     "en": "Kaanana (the magazine's own site)",
     "n": 192,
     "dkn": "ವನ್ಯವಿಜ್ಞಾನದ ಇ-ಮಾಸಪತ್ರಿಕೆ",
-    "den": "Wildlife science e-magazine"
+    "den": "Wildlife science e-magazine",
+    "img": "https://archive.org/services/img/kaanana_Apr2011"
    }
   ]
  },
@@ -792,7 +854,8 @@
     "en": "Directorate of Archaeology and Museums",
     "n": 23,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/asi.ka.vijayanagaraadha0000.1.dvde"
    },
    {
     "url": "https://ithihasadarshana.sanchaya.net/",
@@ -824,7 +887,8 @@
     "en": "Karnataka Shilpakala Academy",
     "n": 69,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/kashilpa.jakanacharya0000ckna"
    },
    {
     "url": "https://arebashe.sanchaya.net/",
@@ -848,7 +912,8 @@
     "en": "Kannada Sahitya Ranga, USA",
     "n": 14,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/ksrusa.kuvempusahityasa0000naga"
    },
    {
     "url": "https://dharmathadka.sanchaya.net/",
@@ -856,7 +921,8 @@
     "en": "Dharmathadka village library",
     "n": 22,
     "dkn": "",
-    "den": ""
+    "den": "",
+    "img": "https://archive.org/services/img/dycrr.nammadeshadachar0000shen"
    },
    {
     "url": "https://ssacc.sanchaya.net/",
@@ -935,35 +1001,40 @@
     "kn": "ರೇಡಿಯೋ ಸಂಚಯ",
     "en": "Radio Sanchaya",
     "dkn": "ಕನ್ನಡ ಮತ್ತು ಕರ್ನಾಟಕದ ರೇಡಿಯೋ ಕೇಂದ್ರಗಳನ್ನು ಆಲಿಸಿ",
-    "den": "Listen to Kannada and Karnataka radio"
+    "den": "Listen to Kannada and Karnataka radio",
+    "img": "https://radio.sanchaya.net/img/og.png"
    },
    {
     "url": "https://podcast.sanchaya.net/",
     "kn": "ಪಾಡ್‌ಕಾಸ್ಟ್ ಸಂಚಯ",
     "en": "Podcast Sanchaya",
     "dkn": "ಕನ್ನಡ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಆಲಿಸಿ",
-    "den": "Listen to Kannada podcasts"
+    "den": "Listen to Kannada podcasts",
+    "img": "https://podcast.sanchaya.net/img/og.png"
    },
    {
     "url": "https://tv.sanchaya.net/",
     "kn": "ಟಿವಿ ಸಂಚಯ",
     "en": "TV Sanchaya",
     "dkn": "ಕನ್ನಡ ಟಿವಿ ವಾಹಿನಿಗಳನ್ನು ನೇರವಾಗಿ ನೋಡಿ",
-    "den": "Watch Kannada TV channels live"
+    "den": "Watch Kannada TV channels live",
+    "img": "https://tv.sanchaya.net/img/og.png"
    },
    {
     "url": "https://cinema.sanchaya.net/",
     "kn": "ಚಿತ್ರ ಸಂಚಯ",
     "en": "Chitra Sanchaya",
     "dkn": "ಕನ್ನಡ ಚಲನಚಿತ್ರಗಳನ್ನು ಉಚಿತವಾಗಿ ನೋಡಿ",
-    "den": "Watch Kannada films free"
+    "den": "Watch Kannada films free",
+    "img": "https://cinema.sanchaya.net/img/og.png"
    },
    {
     "url": "https://news.sanchaya.net/",
     "kn": "ಸುದ್ದಿ ಸಂಚಯ",
     "en": "Suddi Sanchaya",
     "dkn": "ಕನ್ನಡ ಸುದ್ದಿ ಶೀರ್ಷಿಕೆಗಳು ಒಂದೇ ಕಡೆ",
-    "den": "Kannada news headlines in one place"
+    "den": "Kannada news headlines in one place",
+    "img": "https://news.sanchaya.net/img/og.png"
    }
   ]
  }
