@@ -7,7 +7,7 @@
   var me = document.currentScript;
   var V = (me && /[?&]v=([^&]+)/.exec(me.src) || [])[1] || '';
   var BASE = 'https://classicalkannada.org';
-  var EN = !!(window.CK && CK.lang === 'en');
+  var EN = window.CK ? CK.lang === 'en' : document.documentElement.lang === 'en';
 
   var S = {
     read: ['ಓದಲು ತೆರೆಯಿರಿ', 'Start reading'],
@@ -35,7 +35,7 @@
     local: ['ಇವು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ. ಬೇರೆಡೆ ಬಳಸಲು ರಫ್ತು ಮಾಡಿ.', 'These stay in this browser only. Export them to keep a copy or move them.'],
     exp: ['ರಫ್ತು', 'Export'], imp: ['ಆಮದು', 'Import'], imported: ['ಆಮದಾಯಿತು', 'Imported'], bad: ['ಈ ಕಡತವನ್ನು ಓದಲಾಗಲಿಲ್ಲ', 'That file could not be read'],
     stanza: ['ಪದ್ಯ', 'stanza'], keys: ['← → ಪುಟ ತಿರುಗಿಸಿ · Esc ಮುಚ್ಚಿ', '← → turn pages · Esc closes'],
-    fmt: ['ರೂಪ', 'Style'], acc: ['ನೋಡಿದ ದಿನ', 'accessed'], site: ['ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ', 'Abhijata Kannada Sanchaya'],
+    fmt: ['ರೂಪ', 'Style'], acc: ['ನೋಡಿದ ದಿನ', 'accessed'], site: ['ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ', 'Classical Kannada Sanchaya'],
     work: ['ಕೃತಿ', 'Work'], tools: ['ಓದುವ ಸಾಧನಗಳು', 'Reading tools']
   };
   function L(k) { var s = S[k]; return s ? s[EN ? 1 : 0] : k; }
@@ -233,8 +233,16 @@
     function pick(node) { if (!node) return ''; var s = node.querySelector('[data-l="' + (EN ? 'en' : 'kn') + '"]'); return (s || node).textContent.trim(); }
     function both(node) { if (!node) return ['', '']; var k = node.querySelector('[data-l="kn"]'), e = node.querySelector('[data-l="en"]'); return [(k || node).textContent.trim(), (e || k || node).textContent.trim()]; }
     var T = both(art.querySelector('h1'));
-    var dd = art.querySelector('dl dd');
-    var P = both(dd);
+    var P = both(art.querySelector('dl dd'));
+    // Work pages are now one language each, so take both names from the structured data.
+    try {
+      var KN = /[\u0C80-\u0CFF]/;
+      var pair = function (o) { var a = [].concat(o.name || [], o.alternateName || []), k = '', e = ''; a.forEach(function (x) { if (KN.test(x)) { if (!k) k = x; } else if (!e) e = x; }); return [k || e, e || k]; };
+      Array.prototype.forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function (sc) {
+        var g = JSON.parse(sc.textContent); g = g['@graph'] || [g];
+        g.forEach(function (o) { if (o && o['@type'] === 'Book') { T = pair(o); if (o.author) P = pair(o.author); } });
+      });
+    } catch (e) {}
     var TITLE = pick(art.querySelector('h1'));
 
     // Read the blocks: <h3 id=tN> headings and <p id=tN> stanzas.
@@ -298,9 +306,9 @@
       var id = PATH.split('/').filter(Boolean).pop() || 'work';
       var F = {
         simple: (EN ? P[1] + ', ' + T[1] + ' (' + T[0] + ')' : P[0] + ', ' + T[0]) + (b ? ', ' + (EN ? where : whereKn) : '') + '. ' + L('site') + '. ' + url,
-        mla: P[1] + '. ' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '. Abhijata Kannada Sanchaya, ' + url + '. Accessed ' + acc + '.',
-        chicago: P[1] + '. ' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '. Abhijata Kannada Sanchaya. Accessed ' + acc + '. ' + url + '.',
-        bibtex: '@misc{' + id.replace(/-/g, '') + (b ? '_' + b.id : '') + ',\n  author = {' + P[1] + '},\n  title = {' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '},\n  howpublished = {Abhijata Kannada Sanchaya},\n  url = {' + url + '},\n  note = {Accessed ' + acc + '}\n}'
+        mla: P[1] + '. ' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '. Classical Kannada Sanchaya, ' + url + '. Accessed ' + acc + '.',
+        chicago: P[1] + '. ' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '. Classical Kannada Sanchaya. Accessed ' + acc + '. ' + url + '.',
+        bibtex: '@misc{' + id.replace(/-/g, '') + (b ? '_' + b.id : '') + ',\n  author = {' + P[1] + '},\n  title = {' + T[1] + ' (' + T[0] + ')' + (b ? ', ' + where : '') + '},\n  howpublished = {Classical Kannada Sanchaya},\n  url = {' + url + '},\n  note = {Accessed ' + acc + '}\n}'
       };
       var fmt = get('ck-cite', 'simple'); if (!F[fmt]) fmt = 'simple';
       var ta = el('textarea', { 'class': 'rd-cite', rows: '5', readonly: true, 'aria-label': L('cite') });
