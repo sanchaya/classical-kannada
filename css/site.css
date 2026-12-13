@@ -197,3 +197,5 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
   .langbtn .lname { display: none; }
   .langbtn .lshort { display: block; position: absolute; bottom: -4px; right: -6px; font-size: 9px; font-weight: 700; line-height: 1; border: 1.5px solid #fff; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 4px; }
 }
+/* A thin line between the logo row and the tabs on phones, where the tabs sit under the logo */
+@media (max-width: 759px) { .stick .tabs { border-top: 1px solid rgba(26,26,26,.12); margin: 8px 16px 0; padding: 6px 0 8px; } }
