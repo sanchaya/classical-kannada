@@ -12,8 +12,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  // Navigation and the full-text search index (texts/idx/*.json): network first, saved copy when offline.
-  if (r.mode === 'navigate' || new URL(r.url).pathname.indexOf('/texts/idx/') === 0) {
+  // Navigation and the full-text search files (texts/idx/*.json, texts/c/*.json): network first, saved copy when offline.
+  if (r.mode === 'navigate' || /^\/texts\/(idx|c)\//.test(new URL(r.url).pathname)) {
     e.respondWith(fetch(r).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); }
       return res;

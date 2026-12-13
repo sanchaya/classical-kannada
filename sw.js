@@ -1,6 +1,6 @@
 // Built by tools/build_pages.py. Pages and the text index: network first, then the saved copy. Other files: saved copy first.
-var CACHE = 'cks-202612131715';
-var SHELL = ["/", "/works/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612131715", "/css/portal.css?v=202612131715", "/css/site.css?v=202612131715", "/css/page.css?v=202612131715", "/js/i18n.js?v=202612131715", "/js/search.js?v=202612131715", "/js/data.js?v=202612131715", "/js/app.js?v=202612131715", "/js/pwa.js?v=202612131715", "/js/fulltext.js?v=202612131715"];
+var CACHE = 'cks-202612131735';
+var SHELL = ["/", "/works/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612131735", "/css/portal.css?v=202612131735", "/css/site.css?v=202612131735", "/css/page.css?v=202612131735", "/js/i18n.js?v=202612131735", "/js/search.js?v=202612131735", "/js/data.js?v=202612131735", "/js/app.js?v=202612131735", "/js/pwa.js?v=202612131735", "/js/fulltext.js?v=202612131735"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
@@ -12,8 +12,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  // Navigation and the full-text search index (texts/idx/*.json): network first, saved copy when offline.
-  if (r.mode === 'navigate' || new URL(r.url).pathname.indexOf('/texts/idx/') === 0) {
+  // Navigation and the full-text search files (texts/idx/*.json, texts/c/*.json): network first, saved copy when offline.
+  if (r.mode === 'navigate' || /^\/texts\/(idx|c)\//.test(new URL(r.url).pathname)) {
     e.respondWith(fetch(r).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); }
       return res;
