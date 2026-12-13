@@ -60,5 +60,8 @@ Object.keys(shards).forEach(function (s) {
   var j = JSON.stringify(shards[s]); total += j.length;
   fs.writeFileSync(path.join(idir, s + '.json'), j);
 });
+// Every word once, for finding a word inside a compound (loaded only when a search needs it).
+var all = Object.keys(post).sort().join(' ');
+fs.writeFileSync(path.join(idir, 'words.json'), JSON.stringify(all));
 fs.writeFileSync(path.join(idir, 'meta.json'), JSON.stringify({ chunk: CHUNK, works: works, shards: Object.keys(shards).sort() }));
 console.log(works.length + ' texts, ' + Object.keys(post).length + ' words, ' + Object.keys(shards).length + ' shards, ' + (total / 1e6).toFixed(1) + ' MB index');
