@@ -55,3 +55,7 @@ Then open http://localhost:8000/.
 
 Push this folder to a repository and turn on Pages for the default branch, root folder. The `.nojekyll`
 file keeps Pages from processing the site.
+
+## License
+
+CC BY-SA 4.0, apart from the fonts (SIL Open Font License 1.1) and the map outlines (CC BY 4.0). See `LICENSE`.
