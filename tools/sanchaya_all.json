@@ -123,6 +123,55 @@
     "en": "Font Quality Inspector",
     "dkn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಯೂನಿಕೋಡ್ ವ್ಯಾಪ್ತಿ ಮತ್ತು ನಿಯಮಗಳ ಪರಿಶೀಲನೆ",
     "den": "Checks the Unicode coverage and shaping of Kannada fonts"
+   },
+   {
+    "url": "https://ocr.sanchaya.net/",
+    "kn": "ಒಸಿಆರ್ ಸಂಚಯ",
+    "en": "OCR Sanchaya",
+    "dkn": "ಚಿತ್ರದಿಂದ ಪಠ್ಯ, ತಿದ್ದಲು ಸಂಪಾದಕದೊಂದಿಗೆ; ಕನ್ನಡ, ಇತರ ಭಾರತೀಯ ಭಾಷೆಗಳು ಮತ್ತು ಇಂಗ್ಲಿಷ್",
+    "den": "Text from images, with an editor to proofread it; Kannada, other Indian languages and English"
+   },
+   {
+    "url": "https://trainocr.sanchaya.net/",
+    "kn": "ಟ್ರೈನ್ ಒಸಿಆರ್",
+    "en": "TrainOCR",
+    "dkn": "ಹಳೆಯ ಕನ್ನಡ ಮುದ್ರಣವನ್ನು ಓದಲು ಟೆಸೆರಾಕ್ಟ್ ಒಸಿಆರ್ ಮಾದರಿಗೆ ತರಬೇತಿ",
+    "den": "Trains a Tesseract OCR model to read old printed Kannada"
+   },
+   {
+    "url": "https://shaili.sanchaya.net/",
+    "kn": "ಶೈಲಿ ಸಂಚಯ",
+    "en": "Shaili Sanchaya",
+    "dkn": "ಹಳೆಯ ಪುಸ್ತಕಗಳಿಂದ ಸಂಗ್ರಹಿಸಿದ ಕನ್ನಡ ಮುದ್ರಣ ಅಕ್ಷರಶೈಲಿಗಳು ಮತ್ತು ಅವುಗಳಿಂದ ಮಾಡಿದ ಹೊಸ ಅಕ್ಷರರೂಪಗಳು",
+    "den": "Historical Kannada print letter styles from old books, and revival fonts made from them"
+   },
+   {
+    "url": "https://grantha.sanchaya.net/",
+    "kn": "ಗ್ರಂಥ",
+    "en": "Grantha (BookScan)",
+    "dkn": "ನಿಮ್ಮ ಪುಸ್ತಕ ಸಂಗ್ರಹವನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಟ್ಟಿ ಮಾಡುವ ಉಪಕರಣ",
+    "den": "Scan and catalogue your own book collection"
+   },
+   {
+    "url": "https://isbn.sanchaya.net/",
+    "kn": "ಐಎಸ್‌ಬಿಎನ್ ಹುಡುಕಾಟ",
+    "en": "ISBN Search",
+    "dkn": "ಕನ್ನಡ ಪುಸ್ತಕಗಳ ಐಎಸ್‌ಬಿಎನ್ ಹುಡುಕಾಟ",
+    "den": "ISBN search for Kannada books"
+   },
+   {
+    "url": "https://prashasti.sanchaya.net/",
+    "kn": "ಪ್ರಶಸ್ತಿ ಸಂಚಯ",
+    "en": "Prashasti Sanchaya",
+    "dkn": "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪ್ರಶಸ್ತಿ ಪುರಸ್ಕೃತರು, ಹುಡುಕಬಹುದಾದಂತೆ",
+    "den": "Karnataka state award recipients, searchable"
+   },
+   {
+    "url": "https://samooha.sanchaya.net/",
+    "kn": "ಸಮೂಹ ಸಂಚಯ",
+    "en": "Samooha Sanchaya",
+    "dkn": "ಕನ್ನಡದ ತಾಂತ್ರಿಕ ಬೆಳವಣಿಗೆಗೆ ಸಮುದಾಯದ ಸಹಯೋಗದ ವೇದಿಕೆ",
+    "den": "A crowdsourcing platform for Kannada language technology"
    }
   ]
  },
@@ -153,6 +202,20 @@
     "n": 129,
     "dkn": "",
     "den": ""
+   },
+   {
+    "url": "https://digital.sanchaya.net/",
+    "kn": "ಡಿಜಿಟಲ್ ಸಂಚಯ",
+    "en": "Digital Sanchaya",
+    "dkn": "ಅಂತರಜಾಲದಲ್ಲಿರುವ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು, ಒಂದೇ ಕಡೆ",
+    "den": "Digital Kannada books on the internet, in one place"
+   },
+   {
+    "url": "https://sanchaya.github.io/gandhisanchaya/",
+    "kn": "ಗಾಂಧಿ ಸಂಚಯ (ಸಂಪನ್ಮೂಲ ತಾಣ)",
+    "en": "Gandhi Sanchaya (resource hub)",
+    "dkn": "ಗಾಂಧಿ ಕುರಿತ ಪುಸ್ತಕಗಳು, ಪತ್ರಗಳು, ಧ್ವನಿ, ಚಲನಚಿತ್ರ, ಚಿತ್ರಗಳು ಮತ್ತು ಅಂಚೆಚೀಟಿಗಳು, ಒಂದೇ ಕಡೆ",
+    "den": "Gandhian books, letters, audio, film, photographs and stamps in one place"
    }
   ]
  },
@@ -433,6 +496,13 @@
     "n": 55,
     "dkn": "",
     "den": ""
+   },
+   {
+    "url": "https://jayashrisukale.sanchaya.net/",
+    "kn": "ಜಯಶ್ರೀ ಸುಕಾಲೆ",
+    "en": "Jayashree Sukale",
+    "dkn": "ಜಯಶ್ರೀ ಸುಕಾಲೆ ಅವರ ಕನ್ನಡ ಸಾಹಿತ್ಯ",
+    "den": "Jayashree Sukale's Kannada books"
    }
   ]
  },
@@ -657,6 +727,14 @@
     "n": 15,
     "dkn": "ವಿಜ್ಞಾನ ಮತ್ತು ಗಣಿತದ ಮಾಸಪತ್ರಿಕೆ",
     "den": "Science and maths monthly"
+   },
+   {
+    "url": "https://digital.kaananamag.in/",
+    "kn": "ಕಾನನ (ಪತ್ರಿಕೆಯ ತಾಣ)",
+    "en": "Kaanana (the magazine's own site)",
+    "n": 192,
+    "dkn": "ವನ್ಯವಿಜ್ಞಾನದ ಇ-ಮಾಸಪತ್ರಿಕೆ",
+    "den": "Wildlife science e-magazine"
    }
   ]
  },
