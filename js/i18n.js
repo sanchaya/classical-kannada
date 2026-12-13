@@ -1,5 +1,5 @@
 /* Language switch for the portal: Kannada and English.
-   The choice comes from ?lang=, then the saved choice, then the browser's languages, else English.
+   The choice comes from ?lang=, then the visitor's saved choice, else Kannada for everyone.
    The switch follows Gandhi Sanchaya's: an icon button that opens a short list. */
 (function () {
   'use strict';
@@ -40,14 +40,11 @@
     try { q = new URL(location.href).searchParams.get('lang'); } catch (e) { /* old browsers */ }
     if (q && LANGS[q]) { try { localStorage.setItem(KEY, q); } catch (e) {} return q; }
     try { var s = localStorage.getItem(KEY); if (s && LANGS[s]) return s; } catch (e) {}
-    var nav = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
-    return 'en';
+    return 'kn';
   }
   // A work page is written in one language (data-lang-fixed); its other language is at the hreflang link.
   var fixed = document.documentElement.getAttribute('data-lang-fixed');
   var lang = LANGS[fixed] ? fixed : pick();
-  if (fixed) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
   document.documentElement.lang = lang;
 
   var KD = '೦೧೨೩೪೫೬೭೮೯';
