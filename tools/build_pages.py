@@ -327,11 +327,10 @@ def all_projects(v):
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'url': url, 'name': ttl, 'description': desc,
           'inLanguage': LANG, 'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}}
     h = head(ttl, desc, '/sanchaya/', v, ld) + topbar('sanchaya')
-    nt = B(' (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)', ' (opens in a new tab)')
     body = ['<main id="main" class="wpage spage"><h1>%s</h1><p class="tagline">%s</p>' % (
         B('ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು', 'All Sanchaya projects'),
-        B('ಕನ್ನಡ ಸಂಚಯದ %s ಯೋಜನೆಗಳು. ಪ್ರತಿಯೊಂದೂ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.' % num(total),
-          '%d Kannada Sanchaya projects. Each one opens in a new tab.' % total))]
+        B('ಕನ್ನಡ ಸಂಚಯದ %s ಯೋಜನೆಗಳು. ಪ್ರತಿಯೊಂದರ ಪರಿಚಯ ಓದಲು ಅದನ್ನು ತೆರೆಯಿರಿ.' % num(total),
+          '%d Kannada Sanchaya projects. Open one to read what it is.' % total))]
     body.append('<nav class="sjump" aria-label="%s">%s</nav>' % (B('ವಿಭಾಗಗಳು', 'Sections'), ''.join(
         '<a href="#%s">%s</a>' % (g['id'], B(g['kn'], g['en'])) for g in groups)))
     cols = [p['color'] for p in load()['cfg']['periods']]
@@ -343,51 +342,122 @@ def all_projects(v):
                 u = units[g['unit']]
                 meta.append('%s %s' % (num(it['n']), B(u[0], u[1])))
             host = re.sub(r'^https?://|/$', '', it['url'])
-            fb = '/img/sp/%s.webp' % re.sub(r'[^a-z0-9]+', '-', host.lower()).strip('-')
-            body.append('<li><a class="scard" href="%s" target="_blank" rel="noopener"><span class="st">'
+            fb = '/img/sp/%s.webp' % sp_slug(it['url'])
+            body.append('<li><a class="scard" href="%s/sanchaya/%s/"><span class="st">'
                         '<img src="%s" data-fb="%s" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" width="480" height="252" loading="lazy" decoding="async"></span>'
-                        '<strong>%s<span class="sr">%s</span></strong>%s<span class="sh">%s ↗</span></a></li>' % (
-                e(it['url']), e(it.get('img') or fb), fb, B(it['kn'], it['en']), nt,
+                        '<strong>%s</strong>%s<span class="sh">%s</span></a></li>' % (
+                P, sp_slug(it['url']), e(it.get('img') or fb), fb, B(it['kn'], it['en']),
                 '<span class="meta">%s</span>' % ' · '.join(meta) if meta else '', e(host)))
         body.append('</ul></section>')
     body.append('</main>')
     d = os.path.join(ROOT, P.strip('/'), 'sanchaya') if P else os.path.join(ROOT, 'sanchaya')
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
-    return {P + '/sanchaya/': hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()}
+    hashes = {P + '/sanchaya/': hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()}
+    hashes.update(project_pages(v, groups, cols, d))
+    return hashes
+
+
+def sp_slug(url):
+    """A project's page name, from its address: https://pada.sanchaya.net/ -> pada-sanchaya-net.
+    Same as slug() in tools/build_og.py, which names its pictures the same way."""
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r'^https?://|/$', '', url).lower()).strip('-')
+
+
+def project_pages(v, groups, cols, d):
+    """/sanchaya/<slug>/ and /en/sanchaya/<slug>/: one page per Sanchaya project, with its intro
+    from tools/sanchaya_intros.json (written only from what each project's own site or repo says),
+    its picture, and a link out to the project. Returns {path: content hash}."""
+    ip = os.path.join(ROOT, 'tools', 'sanchaya_intros.json')
+    intros = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {}
+    P = pre()
+    num = lambda n: str(n).translate(KD) if LANG == 'kn' else '{:,}'.format(n)
+    units = {'books': ('ಪುಸ್ತಕಗಳು', 'books'), 'issues': ('ಸಂಚಿಕೆಗಳು', 'issues')}
+    listname = L('ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು', 'All Sanchaya projects')
+    hashes = {}
+    # remove pages of projects no longer listed
+    keep = {sp_slug(it['url']) for g in groups for it in g['items']}
+    for f in os.listdir(d):
+        if os.path.isdir(os.path.join(d, f)) and f not in keep:
+            shutil.rmtree(os.path.join(d, f))
+    for gi, g in enumerate(groups):
+        for it in g['items']:
+            s = sp_slug(it['url'])
+            path = '/sanchaya/%s/' % s
+            url = SITE + P + path
+            name = L(it['kn'], it['en'])
+            ir = intros.get(s, {})
+            intro = L(ir.get('kn'), ir.get('en')) or L(it.get('dkn'), it.get('den'))
+            line = L(it.get('dkn'), it.get('den'))
+            host = re.sub(r'^https?://|/$', '', it['url'])
+            count = ''
+            if it.get('n') and g.get('unit'):
+                u = units[g['unit']]
+                count = '%s %s' % (num(it['n']), L(u[0], u[1]))
+            if LANG == 'kn':
+                ttl = '%s | ಸಂಚಯ ಯೋಜನೆಗಳು | %s' % (name, NAME)
+            else:
+                ttl = '%s | Sanchaya projects | %s' % (name, NAME_EN)
+            desc = intro if len(intro) <= 300 else intro[:297].rsplit(' ', 1)[0] + '…'
+            img = '/img/og-sp/%s.png' % s
+            thing = {'@type': 'WebSite' if g['id'] in ('tools', 'media') else 'Collection', 'name': it['en'],
+                     'alternateName': it['kn'], 'url': it['url'], 'description': intro,
+                     'publisher': {'@type': 'Organization', 'name': 'Kannada Sanchaya', 'url': 'https://sanchaya.org'}}
+            if it.get('n'): thing['collectionSize'] = it['n']
+            if thing['@type'] == 'WebSite': thing.pop('collectionSize', None)
+            ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'url': url, 'name': ttl, 'description': desc,
+                   'inLanguage': LANG, 'about': thing, 'primaryImageOfPage': SITE + img,
+                   'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}},
+                  {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                      {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + P + '/'},
+                      {'@type': 'ListItem', 'position': 2, 'name': listname, 'item': SITE + P + '/sanchaya/'},
+                      {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}]
+            h = head(ttl, desc, path, v, ld, image=img,
+                     alt=L('%s: ಸಂಚಯ ಯೋಜನೆ' % it['kn'], '%s: a Sanchaya project' % it['en'])) + topbar('sanchaya')
+            fb = '/img/sp/%s.webp' % s
+            body = ['<main id="main" class="wpage ppage" style="--era:%s">' % cols[gi % len(cols)],
+                    '<nav class="crumbs" aria-label="%s"><a href="%s/">%s</a> › <a href="%s/sanchaya/">%s</a> › <span>%s</span></nav>' % (
+                        B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), P, B('ಮುಖಪುಟ', 'Home'), P, e(listname), e(name)),
+                    '<article class="work proj"><h1>%s</h1>' % e(name)]
+            if line and line != intro:
+                body.append('<p class="tagline">%s</p>' % e(line))
+            body.append('<figure class="pfig"><img src="%s" data-fb="%s" onerror="this.onerror=null;this.src=this.dataset.fb" alt="%s" width="480" height="252" decoding="async"></figure>' % (
+                e(it.get('img') or fb), fb, e(L('%s ಮುನ್ನೋಟ' % it['kn'], 'Preview of %s' % it['en']))))
+            body.append('<p class="pintro">%s</p>' % e(intro))
+            dl = ['<dt>%s</dt><dd><a href="%s/sanchaya/#%s">%s</a></dd>' % (B('ವಿಭಾಗ', 'Section'), P, g['id'], B(g['kn'], g['en']))]
+            if count:
+                dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಗಾತ್ರ', 'Size'), e(count)))
+            dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ತಾಣ', 'Site'), e(host)))
+            body.append('<dl>%s</dl>' % ''.join(dl))
+            body.append('<p class="pgo"><a class="btn" href="%s" target="_blank" rel="noopener">%s ↗<span class="sr">%s</span></a></p>' % (
+                e(it['url']), B('%s ತೆರೆಯಿರಿ' % it['kn'], 'Open %s' % it['en']), B(' (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)', ' (opens in a new tab)')))
+            body.append('</article>')
+            sib = [x for x in g['items'] if x is not it]
+            if sib:
+                body.append('<section class="rel"><h2>%s</h2><ul>%s</ul></section>' % (
+                    B('ಇದೇ ವಿಭಾಗದ ಇತರ ಯೋಜನೆಗಳು', 'More in this section'),
+                    ''.join('<li><a href="%s/sanchaya/%s/">%s</a></li>' % (P, sp_slug(x['url']), B(x['kn'], x['en'])) for x in sib)))
+            body.append('<p class="pall2"><a href="%s/sanchaya/">%s →</a></p>' % (P, B('ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು', 'All Sanchaya projects')))
+            body.append('</main>')
+            hashes[P + path] = hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()
+            os.makedirs(os.path.join(d, s), exist_ok=True)
+            open(os.path.join(d, s, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
+    return hashes
 
 
 def showcase():
-    """Other Sanchaya projects on the home page, from tools/projects.json. Each opens in a new tab.
-    A project's own preview image is used where it has one; if that fails to load, or there is none,
-    the card falls back to the image tools/build_og.py draws in img/projects/."""
-    src = os.path.join(ROOT, 'tools', 'projects.json')
-    if not os.path.exists(src):
-        return
-    rows = []
-    for pr in json.load(open(src, encoding='utf-8')):
-        fb = '/img/projects/%s.png' % pr['id']
-        host = re.sub(r'^https?://|/$', '', pr['url'])
-        rows.append(
-            '<li><a class="pcard" href="%s" target="_blank" rel="noopener">'
-            '<img src="%s" data-fb="%s" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" width="1200" height="630" loading="lazy" decoding="async">'
-            '<strong><span data-l="kn">%s</span><span data-l="en" lang="en">%s</span></strong>'
-            '<span class="pd"><span data-l="kn">%s</span><span data-l="en" lang="en">%s</span></span>'
-            '<span class="ph">%s ↗<span class="sr"><span data-l="kn"> (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)</span><span data-l="en" lang="en"> (opens in a new tab)</span></span></span>'
-            '</a></li>' % (e(pr['url']), e(pr.get('og') or fb), fb, e(pr['kn']), e(pr['en']), e(pr['dkn']), e(pr['den']), e(host)))
+    """The home page's link to the Sanchaya projects page, between <!--projects--> and <!--/projects--> in index.html."""
     allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
-    if os.path.exists(allp):
-        n = sum(len(g['items']) for g in json.load(open(allp, encoding='utf-8')))
-        rows.append(
-            '<li><a class="pcard pall" href="/sanchaya/" data-l="kn"><span class="pbig" aria-hidden="true">%s</span>'
-            '<strong>ಎಲ್ಲ ಸಂಚಯ ಯೋಜನೆಗಳು</strong><span class="pd">ಉಪಕರಣಗಳು, ಸಾಹಿತಿಗಳ ಸಂಚಯಗಳು, ಪತ್ರಿಕೆಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು, ಒಂದೇ ಪುಟದಲ್ಲಿ</span>'
-            '<span class="ph">%s ಯೋಜನೆಗಳು →</span></a>'
-            '<a class="pcard pall" href="/en/sanchaya/" data-l="en" lang="en"><span class="pbig" aria-hidden="true">%d</span>'
-            '<strong>All Sanchaya projects</strong><span class="pd">Tools, writers\' collections, magazines and more, on one page</span>'
-            '<span class="ph">%d projects →</span></a></li>' % (str(n).translate(KD), str(n).translate(KD), n, n))
-    block = ('<!--projects--><section class="projsec" aria-labelledby="projh">'
-             '<h2 class="psec" id="projh"><span data-l="kn">ಸಂಚಯದ ಇತರ ಯೋಜನೆಗಳು</span><span data-l="en" lang="en">More from Sanchaya</span></h2>'
-             '<ul class="projects" data-hscroll>' + ''.join(rows) + '</ul></section><!--/projects-->')
+    if not os.path.exists(allp):
+        return
+    n = sum(len(g['items']) for g in json.load(open(allp, encoding='utf-8')))
+    block = ('<!--projects--><section class="projsec">'
+             '<a class="projlink" href="/sanchaya/" data-l="kn"><span class="plt"><strong>ಸಂಚಯದ ಇತರ ಯೋಜನೆಗಳು</strong>'
+             '<span>%s ಯೋಜನೆಗಳು: ನಿಘಂಟು ಮತ್ತು ಭಾಷಾ ಉಪಕರಣಗಳು, ಸಾಹಿತಿಗಳ ಸಂಚಯಗಳು, ಪತ್ರಿಕೆಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು</span></span>'
+             '<span class="pla" aria-hidden="true">→</span></a>'
+             '<a class="projlink" href="/en/sanchaya/" data-l="en" lang="en"><span class="plt"><strong>More from Sanchaya</strong>'
+             '<span>%d projects: dictionaries and language tools, writers\' collections, magazines and more</span></span>'
+             '<span class="pla" aria-hidden="true">→</span></a></section><!--/projects-->') % (str(n).translate(KD), n)
     p = os.path.join(ROOT, 'index.html')
     s = open(p, encoding='utf-8').read()
     s2 = re.sub(r'<!--projects-->.*?<!--/projects-->', lambda m: block, s, flags=re.S)
@@ -427,6 +497,9 @@ def main():
 
     # sitemap: both languages of each page, each listing the other as an alternate
     paths = ['/works/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
+    allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
+    if os.path.exists(allp):
+        paths += ['/sanchaya/%s/' % sp_slug(it['url']) for g in json.load(open(allp, encoding='utf-8')) for it in g['items']]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
           '  <url><loc>%s/</loc><lastmod>%s</lastmod></url>' % (SITE, lm['/'][1])]

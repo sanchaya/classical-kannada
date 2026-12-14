@@ -1,0 +1,597 @@
+{
+ "pada-sanchaya-net": {
+  "en": "Search more than 100 Kannada dictionaries at once, along with Kannada Wiktionary and words added by the community.",
+  "kn": "ನೂರಕ್ಕೂ ಹೆಚ್ಚು ಕನ್ನಡ ನಿಘಂಟುಗಳನ್ನು, ಕನ್ನಡ ವಿಕ್ಷನರಿ ಮತ್ತು ಸಮುದಾಯ ಸೇರಿಸಿದ ಪದಗಳೊಂದಿಗೆ, ಒಂದೇ ಹುಡುಕಾಟದಲ್ಲಿ ನೋಡಿ.",
+  "checked": true
+ },
+ "kagga-sanchaya-net": {
+  "en": "D. V. Gundappa's Mankutimmana Kagga with a verse for each day, the poems in sections, keyword research and a glossary.",
+  "kn": "ಡಿ. ವಿ. ಗುಂಡಪ್ಪನವರ ಮಂಕುತಿಮ್ಮನ ಕಗ್ಗ: ದಿನಕ್ಕೊಂದು ಪದ್ಯ, ವಿಭಾಗವಾರು ಪದ್ಯಗಳು, ಕೀಲಿಪದ ಸಂಶೋಧನೆ ಮತ್ತು ಪದಕೋಶ.",
+  "checked": true
+ },
+ "kittel-sanchaya-net": {
+  "en": "The life and work of Ferdinand Kittel (1832–1903), the missionary who worked in Mangaluru, Madikeri and Dharwad and made the 1894 Kannada–English dictionary of about 70,000 entries. It also lists his publications.",
+  "kn": "ಮಂಗಳೂರು, ಮಡಿಕೇರಿ ಮತ್ತು ಧಾರವಾಡಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡಿ, ಸುಮಾರು ೭೦,೦೦೦ ಪದಗಳ ೧೮೯೪ರ ಕನ್ನಡ–ಇಂಗ್ಲಿಷ್ ನಿಘಂಟನ್ನು ರಚಿಸಿದ ಫರ್ಡಿನಾಂಡ್ ಕಿಟೆಲ್ (೧೮೩೨–೧೯೦೩) ಅವರ ಬದುಕು ಮತ್ತು ಕೆಲಸ. ಅವರ ಪ್ರಕಟಣೆಗಳ ಪಟ್ಟಿಯೂ ಇದೆ.",
+  "checked": true
+ },
+ "karnata-sanchaya-net": {
+  "en": "A Kannada-first, bilingual atlas of Karnataka's history: maps, timelines, kingdoms, people, inscriptions, literature, heritage and districts, with games for learning.",
+  "kn": "ಕರ್ನಾಟಕದ ಇತಿಹಾಸದ ಕನ್ನಡ–ಇಂಗ್ಲಿಷ್ ಭೂಪಟ: ನಕ್ಷೆಗಳು, ಕಾಲರೇಖೆಗಳು, ರಾಜವಂಶಗಳು, ವ್ಯಕ್ತಿಗಳು, ಶಾಸನಗಳು, ಸಾಹಿತ್ಯ, ಪರಂಪರೆ ಮತ್ತು ಜಿಲ್ಲೆಗಳು, ಜೊತೆಗೆ ಕಲಿಕೆಯ ಆಟಗಳು.",
+  "checked": true
+ },
+ "bhasha-sanchaya-net": {
+  "en": "A map of about 8,000 languages and 13,000 dialects and varieties, living and lost, with filters, recordings to listen to and sources cited.",
+  "kn": "ಬಳಕೆಯಲ್ಲಿರುವ ಮತ್ತು ಮರೆಯಾದ ಸುಮಾರು ೮,೦೦೦ ಭಾಷೆಗಳು ಮತ್ತು ೧೩,೦೦೦ ಉಪಭಾಷೆಗಳ ನಕ್ಷೆ. ಸೋಸುಗಳು, ಕೇಳಲು ಧ್ವನಿಮುದ್ರಣಗಳು ಮತ್ತು ಆಕರಗಳ ಉಲ್ಲೇಖವಿದೆ.",
+  "checked": true
+ },
+ "fonts-sanchaya-net": {
+  "en": "An index of Kannada fonts with previews and free downloads, and the home of the Sanchaya Type Foundry.",
+  "kn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪಗಳ ಪಟ್ಟಿ, ಮುನ್ನೋಟ ಮತ್ತು ಉಚಿತ ಡೌನ್‌ಲೋಡ್. ಸಂಚಯ ಟೈಪ್ ಫೌಂಡ್ರಿಯ ತಾಣವೂ ಇದೇ.",
+  "checked": true
+ },
+ "converter-sanchaya-net": {
+  "en": "Converts text in Nudi, Baraha, ShreeLipi, Prakashak, Akruti and other legacy fonts to Unicode and back. It runs in your browser.",
+  "kn": "ನುಡಿ, ಬರಹ, ಶ್ರೀಲಿಪಿ, ಪ್ರಕಾಶಕ್, ಆಕೃತಿ ಮೊದಲಾದ ಹಳೆಯ ಫಾಂಟ್‌ಗಳ ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್‌ಗೆ, ಹಾಗೆಯೇ ಯೂನಿಕೋಡ್‌ನಿಂದ ಅವುಗಳಿಗೆ ಬದಲಿಸುತ್ತದೆ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.",
+  "checked": true
+ },
+ "dani-sanchaya-net": {
+  "en": "Speak Kannada and get Unicode text. Made by Sanchaya and Sanchi Foundation, free and open source.",
+  "kn": "ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ. ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್ ರೂಪಿಸಿದ ಉಚಿತ, ಮುಕ್ತ ತಂತ್ರಾಂಶ.",
+  "checked": true
+ },
+ "chandassu-sanchaya-net": {
+  "en": "Marks a Kannada verse in laghu and guru and names its metre, with word meanings and examples from the Sanchaya corpus.",
+  "kn": "ಕನ್ನಡ ಪದ್ಯವನ್ನು ಲಘು–ಗುರುಗಳಾಗಿ ಗುರುತಿಸಿ ಅದರ ಛಂದಸ್ಸನ್ನು ಹೇಳುತ್ತದೆ. ಪದಗಳ ಅರ್ಥ ಮತ್ತು ಸಂಚಯದ ಪಠ್ಯಗಳಿಂದ ಉದಾಹರಣೆಗಳೂ ಇವೆ.",
+  "checked": true
+ },
+ "pustaka-sanchaya-net": {
+  "en": "An index of about 122,000 Kannada books, gathered from Internet Archive, Servants of Knowledge (SOK), Osmania University, the Digital Library of India, bookshops and ISBN records.",
+  "kn": "ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK), ಉಸ್ಮಾನಿಯಾ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಡಿಜಿಟಲ್ ಲೈಬ್ರರಿ ಆಫ್ ಇಂಡಿಯಾ, ಪುಸ್ತಕ ಮಳಿಗೆಗಳು ಮತ್ತು ಐಎಸ್‌ಬಿಎನ್ ದಾಖಲೆಗಳಿಂದ ಸೇರಿಸಿದ ಸುಮಾರು ೧,೨೨,೦೦೦ ಕನ್ನಡ ಪುಸ್ತಕಗಳ ಪರಿವಿಡಿ.",
+  "checked": true
+ },
+ "vyakarana-sanchaya-net": {
+  "en": "Eighteen Kannada grammar lessons, each with examples and exercises.",
+  "kn": "ಉದಾಹರಣೆ ಮತ್ತು ಅಭ್ಯಾಸಗಳೊಂದಿಗೆ ಹದಿನೆಂಟು ಕನ್ನಡ ವ್ಯಾಕರಣ ಪಾಠಗಳು.",
+  "checked": true
+ },
+ "kaibaraha-sanchaya-net": {
+  "en": "Write Kannada by hand and get Unicode text. The picture of your writing stays in your browser.",
+  "kn": "ಕೈಯಲ್ಲಿ ಕನ್ನಡ ಬರೆಯಿರಿ, ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ. ನಿಮ್ಮ ಬರಹದ ಚಿತ್ರ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಿಂದ ಹೊರಹೋಗುವುದಿಲ್ಲ.",
+  "checked": true
+ },
+ "transcribe-sanchaya-net": {
+  "en": "Volunteers read old handwritten documents and type them out together. It is built on FromThePage.",
+  "kn": "ಸ್ವಯಂಸೇವಕರು ಹಳೆಯ ಕೈಬರಹದ ದಾಖಲೆಗಳನ್ನು ಒಟ್ಟಾಗಿ ಓದಿ ಟೈಪ್ ಮಾಡುವ ತಾಣ. ಫ್ರಮ್‌ದಪೇಜ್ (FromThePage) ಆಧಾರದಲ್ಲಿ ರೂಪಿಸಲಾಗಿದೆ.",
+  "checked": true
+ },
+ "typekannada-sanchaya-net": {
+  "en": "A free typing tutor for four Kannada keyboard layouts.",
+  "kn": "ನಾಲ್ಕು ಕನ್ನಡ ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸಗಳಿಗೆ ಉಚಿತ ಟೈಪಿಂಗ್ ಪಾಠಗಳು.",
+  "checked": true
+ },
+ "typetest-sanchaya-net": {
+  "en": "Upload a TTF, OTF or WOFF font and try it on Kannada text across 25 test tabs.",
+  "kn": "TTF, OTF ಅಥವಾ WOFF ಅಕ್ಷರರೂಪವನ್ನು ಏರಿಸಿ, ೨೫ ಪರೀಕ್ಷಾ ಪುಟಗಳಲ್ಲಿ ಕನ್ನಡ ಪಠ್ಯದ ಮೇಲೆ ಪರೀಕ್ಷಿಸಿ.",
+  "checked": true
+ },
+ "sanchaya-github-io-karnata-keyboard": {
+  "en": "Type Kannada in the browser and get Unicode text, with word suggestions you can pick with the Tab or arrow keys.",
+  "kn": "ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಕನ್ನಡ ಟೈಪ್ ಮಾಡಿ ಯೂನಿಕೋಡ್ ಪಠ್ಯ ಪಡೆಯಿರಿ. ಟ್ಯಾಬ್ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳಿಂದ ಆರಿಸಬಹುದಾದ ಪದ ಸಲಹೆಗಳಿವೆ.",
+  "checked": true
+ },
+ "sanchaya-github-io-font-quality-inspector": {
+  "en": "Checks a Kannada font's Unicode coverage, OpenType shaping (GSUB and GPOS), metrics and metadata.",
+  "kn": "ಕನ್ನಡ ಅಕ್ಷರರೂಪದ ಯೂನಿಕೋಡ್ ವ್ಯಾಪ್ತಿ, ಓಪನ್‌ಟೈಪ್ ಜೋಡಣೆ ನಿಯಮಗಳು (GSUB, GPOS), ಅಳತೆಗಳು ಮತ್ತು ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+  "checked": true
+ },
+ "ocr-sanchaya-net": {
+  "en": "Turns pictures of pages into text in Kannada, other Indian languages and English, with an editor to proofread the result.",
+  "kn": "ಪುಟಗಳ ಚಿತ್ರದಿಂದ ಕನ್ನಡ, ಇತರ ಭಾರತೀಯ ಭಾಷೆಗಳು ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಪಠ್ಯ ಪಡೆಯಿರಿ. ತಿದ್ದಲು ಸಂಪಾದಕವೂ ಇದೆ.",
+  "checked": true
+ },
+ "trainocr-sanchaya-net": {
+  "en": "Trains a Tesseract OCR model, kan_hist, to read historical printed Kannada. Released under the Apache 2.0 licence.",
+  "kn": "ಹಳೆಯ ಕನ್ನಡ ಮುದ್ರಣವನ್ನು ಓದಲು ಟೆಸೆರಾಕ್ಟ್ ಒಸಿಆರ್ ಮಾದರಿ kan_hist ಗೆ ತರಬೇತಿ. ಅಪಾಚೆ ೨.೦ ಪರವಾನಗಿಯಲ್ಲಿ ಲಭ್ಯ.",
+  "checked": true
+ },
+ "shaili-sanchaya-net": {
+  "en": "Pulls letter specimens out of historical printed Kannada books, to study old type and make revival fonts. Released under the AGPL licence.",
+  "kn": "ಹಳೆಯ ಮುದ್ರಿತ ಕನ್ನಡ ಪುಸ್ತಕಗಳಿಂದ ಅಕ್ಷರ ಮಾದರಿಗಳನ್ನು ತೆಗೆದು, ಹಳೆಯ ಮುದ್ರಣ ಶೈಲಿಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಲು ಮತ್ತು ಹೊಸ ಅಕ್ಷರರೂಪಗಳನ್ನು ಮಾಡಲು ನೆರವಾಗುತ್ತದೆ. AGPL ಪರವಾನಗಿಯಲ್ಲಿ ಲಭ್ಯ.",
+  "checked": true
+ },
+ "grantha-sanchaya-net": {
+  "en": "BookScan: scan the books you own and keep a catalogue of your collection.",
+  "kn": "ಬುಕ್‌ಸ್ಕ್ಯಾನ್: ನಿಮ್ಮ ಬಳಿಯಿರುವ ಪುಸ್ತಕಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ನಿಮ್ಮ ಸಂಗ್ರಹದ ಪಟ್ಟಿ ಇಟ್ಟುಕೊಳ್ಳಿ.",
+  "checked": true
+ },
+ "isbn-sanchaya-net": {
+  "en": "Search for Kannada books by their ISBN.",
+  "kn": "ಕನ್ನಡ ಪುಸ್ತಕಗಳನ್ನು ಅವುಗಳ ಐಎಸ್‌ಬಿಎನ್ ಮೂಲಕ ಹುಡುಕಿ.",
+  "checked": true
+ },
+ "prashasti-sanchaya-net": {
+  "en": "More than 2,675 recipients of 23 Karnataka state awards, in Kannada and English, cross-checked and with sources cited.",
+  "kn": "ಕರ್ನಾಟಕದ ೨೩ ರಾಜ್ಯ ಪ್ರಶಸ್ತಿಗಳ ೨,೬೭೫ಕ್ಕೂ ಹೆಚ್ಚು ಪುರಸ್ಕೃತರು, ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ, ಪರಿಶೀಲಿಸಿ ಆಕರಗಳೊಂದಿಗೆ.",
+  "checked": true
+ },
+ "samooha-sanchaya-net": {
+  "en": "A crowdsourcing platform for Kannada language technology. It gathers the Kannada names of books, authors and publishers from the Osmania University and Digital Library of India collections, and links to Pustaka Sanchaya.",
+  "kn": "ಸಮುದಾಯದ ಒಗ್ಗಟ್ಟಿನ ಮೂಲಕ ಕನ್ನಡದ ತಾಂತ್ರಿಕ ಬೆಳವಣಿಗೆಗೆ ವೇದಿಕೆ. ಉಸ್ಮಾನಿಯಾ ವಿಶ್ವವಿದ್ಯಾಲಯ ಮತ್ತು ಡಿಜಿಟಲ್ ಲೈಬ್ರರಿ ಆಫ್ ಇಂಡಿಯಾ ಸಂಗ್ರಹಗಳ ಪುಸ್ತಕ, ಲೇಖಕ ಮತ್ತು ಪ್ರಕಾಶಕರ ಕನ್ನಡ ಹೆಸರುಗಳನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಪುಸ್ತಕ ಸಂಚಯಕ್ಕೂ ಕೊಂಡಿ ಇದೆ.",
+  "checked": true
+ },
+ "vachana-sanchaya-net": {
+  "en": "The vachanas of 249 vachanakaras, 218 men and 31 women: more than 20,929 vachanas. Every word links to the vachanas and poets that use it, for research.",
+  "kn": "೨೪೯ ವಚನಕಾರರ (೨೧೮ ಪುರುಷರು, ೩೧ ಮಹಿಳೆಯರು) ೨೦,೯೨೯ಕ್ಕೂ ಹೆಚ್ಚು ವಚನಗಳು. ಸಂಶೋಧನೆಗಾಗಿ ಪ್ರತಿ ಪದವೂ ಅದು ಬರುವ ವಚನಗಳು ಮತ್ತು ವಚನಕಾರರಿಗೆ ಕೊಂಡಿ ಹೊಂದಿದೆ.",
+  "checked": true
+ },
+ "gandhi-sanchaya-net": {
+  "en": "Digital Kannada books on Gandhi, each with its Internet Archive record to read or download.",
+  "kn": "ಗಾಂಧಿ ಕುರಿತ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಪುಸ್ತಕಗಳು. ಪ್ರತಿ ಪುಸ್ತಕವನ್ನೂ ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್‌ನಲ್ಲಿ ಓದಬಹುದು ಅಥವಾ ಇಳಿಸಿಕೊಳ್ಳಬಹುದು.",
+  "checked": true
+ },
+ "yakshagana-sanchaya-net": {
+  "en": "129 Yakshagana prasangas, the texts of Yakshagana plays, to read online.",
+  "kn": "ಯಕ್ಷಗಾನದ ೧೨೯ ಪ್ರಸಂಗಗಳು, ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಲು.",
+  "checked": true
+ },
+ "digital-sanchaya-net": {
+  "en": "A showcase of the Kannada books digitised under the Servants of Knowledge (SOK) project.",
+  "kn": "ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಯೋಜನೆಯಡಿ ಡಿಜಿಟಲೀಕರಿಸಿದ ಕನ್ನಡ ಪುಸ್ತಕಗಳ ಪ್ರದರ್ಶನ.",
+  "checked": true
+ },
+ "sanchaya-github-io-gandhisanchaya": {
+  "en": "Gandhian books, letters, audio, film, photographs and stamps in one place, gathered from Internet Archive, Wikipedia, Wikisource, Wikimedia Commons and Gandhian organisations.",
+  "kn": "ಗಾಂಧಿ ಕುರಿತ ಪುಸ್ತಕಗಳು, ಪತ್ರಗಳು, ಧ್ವನಿ, ಚಲನಚಿತ್ರ, ಚಿತ್ರಗಳು ಮತ್ತು ಅಂಚೆಚೀಟಿಗಳು ಒಂದೇ ಕಡೆ: ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್, ವಿಕಿಪೀಡಿಯ, ವಿಕಿಸೋರ್ಸ್, ವಿಕಿಮೀಡಿಯ ಕಾಮನ್ಸ್ ಮತ್ತು ಗಾಂಧಿ ಸಂಸ್ಥೆಗಳಿಂದ.",
+  "checked": true
+ },
+ "janna-sanchaya-net": {
+  "en": "The poetry of Janna, with research by keyword and a glossary. The site is marked as an early version.",
+  "kn": "ಜನ್ನನ ಕಾವ್ಯ, ಕೀಲಿಪದ ಸಂಶೋಧನೆ ಮತ್ತು ಪದಕೋಶದೊಂದಿಗೆ. ತಾಣ ಇನ್ನೂ ಆರಂಭಿಕ ಆವೃತ್ತಿಯಲ್ಲಿದೆ.",
+  "checked": true
+ },
+ "ranna-sanchaya-net": {
+  "en": "Ranna's poetry, with a portion of it for each day.",
+  "kn": "ರನ್ನನ ಕಾವ್ಯ, ದಿನಕ್ಕೊಂದು ಭಾಗದೊಂದಿಗೆ.",
+  "checked": true
+ },
+ "kaviraja-sanchaya-net": {
+  "en": "Passages of Srivijaya's Kavirajamarga, with a portion for each day, sections by part, research by keyword and a glossary.",
+  "kn": "ಶ್ರೀವಿಜಯನ ಕವಿರಾಜಮಾರ್ಗದ ಭಾಗಗಳು: ದಿನಕ್ಕೊಂದು ಭಾಗ, ಪರಿಚ್ಛೇದವಾರು ಪದ್ಯಗಳು, ಕೀಲಿಪದ ಸಂಶೋಧನೆ ಮತ್ತು ಪದಕೋಶ.",
+  "checked": true
+ },
+ "daasa-sanchaya-net": {
+  "en": "About 13,900 keertanes of the Haridasas. Browse by letter, search the full text, or go by poet.",
+  "kn": "ಹರಿದಾಸರ ಸುಮಾರು ೧೩,೯೦೦ ಕೀರ್ತನೆಗಳು. ಅಕ್ಷರದ ಪ್ರಕಾರ ನೋಡಿ, ಪೂರ್ಣ ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ ಅಥವಾ ದಾಸರ ಹೆಸರಿನ ಮೂಲಕ ಹೋಗಿ.",
+  "checked": true
+ },
+ "sarvajna-sanchaya-net": {
+  "en": "Sarvajna's vachanas, with one for each day.",
+  "kn": "ಸರ್ವಜ್ಞನ ವಚನಗಳು, ದಿನಕ್ಕೊಂದು ವಚನದೊಂದಿಗೆ.",
+  "checked": true
+ },
+ "vaddaradhane-sanchaya-net": {
+  "en": "The stories of Vaddaradhane, the earliest Kannada prose work, about great figures of the Jain tradition, starting with the story of Sukumaraswamy.",
+  "kn": "ಕನ್ನಡದ ಮೊದಲ ಗದ್ಯ ಕೃತಿ ವಡ್ಡಾರಾಧನೆಯ ಕಥೆಗಳು: ಜೈನ ಮಹಾಪುರುಷರ ಕಥೆಗಳು, ಸುಕುಮಾರಸ್ವಾಮಿಯ ಕಥೆಯಿಂದ ಆರಂಭ.",
+  "checked": true
+ },
+ "apmalathi-sanchaya-net": {
+  "en": "A. P. Malathi's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The page says she has written short stories, novels, biographies and essays for six decades. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಎ. ಪಿ. ಮಾಲತಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಅವರು ಆರು ದಶಕಗಳಿಂದ ಸಣ್ಣ ಕಥೆ, ಕಾದಂಬರಿ, ಜೀವನ ಚರಿತ್ರೆ ಮತ್ತು ವಿಚಾರ ಸಾಹಿತ್ಯ ಬರೆಯುತ್ತಾ ಬಂದಿದ್ದಾರೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "basavarajaswamy-sanchaya-net": {
+  "en": "Basavaraja Swamy's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಬಸವರಾಜ ಸ್ವಾಮಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "bhshridhar-sanchaya-net": {
+  "en": "B. H. Shridhar's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. His collected Kannada writings are released under a Creative Commons licence. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಬಿ. ಎಚ್. ಶ್ರೀಧರ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಅವರ ಸಮಗ್ರ ಕನ್ನಡ ಸಾಹಿತ್ಯ ಕ್ರಿಯೇಟಿವ್ ಕಾಮನ್ಸ್ ಪರವಾನಗಿಯಲ್ಲಿ ಬಿಡುಗಡೆಯಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "cpnagaraj-sanchaya-net": {
+  "en": "C. P. Nagaraj's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಿ. ಪಿ. ನಾಗರಾಜ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "dsn-sanchaya-net": {
+  "en": "D. S. Nagabhushana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಡಿ. ಎಸ್. ನಾಗಭೂಷಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "galaganatha-sanchaya-net": {
+  "en": "Galaganatha's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. Galaganatha, the pen name of Venkatesha Tirako Kulkarni, wrote from 1898 to 1942; his first novel was Padmanayanege Bahumana. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಗಳಗನಾಥ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಗಳಗನಾಥ (ವೆಂಕಟೇಶ ತಿರಕೋ ಕುಲಕರ್ಣಿ) ೧೮೯೮ರಿಂದ ೧೯೪೨ರವರೆಗೆ ಬರೆದರು. ಅವರ ಮೊದಲ ಕಾದಂಬರಿ ‘ಪದ್ಮನಯನೆಗೆ ಬಹುಮಾನ’. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "gamakashankara-sanchaya-net": {
+  "en": "Gamaki R. Shankaranarayana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಗಮಕಿ ಆರ್. ಶಂಕರನಾರಾಯಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "gkrishnappa-sanchaya-net": {
+  "en": "G. Krishnappa's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. Known as 'Bendre Krishnappa', he is a critic and a leading interpreter of Bendre's writing. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಜಿ. ಕೃಷ್ಣಪ್ಪ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ‘ಬೇಂದ್ರೆ ಕೃಷ್ಣಪ್ಪ’ ಎಂದೇ ಪರಿಚಿತರಾದ ಅವರು ವಿಮರ್ಶಕರು ಮತ್ತು ಬೇಂದ್ರೆ ಸಾಹಿತ್ಯದ ಪ್ರಮುಖ ಪರಿಚಾರಕರು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "gtn-sanchaya-net": {
+  "en": "G. T. Narayana Rao's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಜಿ. ಟಿ. ನಾರಾಯಣರಾವ್ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "havanur-sanchaya-net": {
+  "en": "Srinivasa Havanur's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. His family made his collected works free for readers. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಶ್ರೀನಿವಾಸ ಹಾವನೂರ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಅವರ ಕುಟುಂಬದವರು ಅವರ ಸಮಗ್ರ ಸಾಹಿತ್ಯವನ್ನು ಓದುಗರಿಗೆ ಮುಕ್ತಗೊಳಿಸಿದ್ದಾರೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "hdc-sanchaya-net": {
+  "en": "H. D. Chandrappa Gowda's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಎಚ್. ಡಿ. ಚಂದ್ರಪ್ಪ ಗೌಡ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kadanakuppe-sanchaya-net": {
+  "en": "Shivaramu Kadanakuppe's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online.",
+  "kn": "ಶಿವರಾಮು ಕಾಡನಕುಪ್ಪೆ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ.",
+  "checked": true
+ },
+ "kaikini-sanchaya-net": {
+  "en": "Gowreesh Kaikini's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online.",
+  "kn": "ಗೌರೀಶ ಕಾಯ್ಕಿಣಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ.",
+  "checked": true
+ },
+ "kamat-sanchaya-net": {
+  "en": "Krishnananda Kamat and Jyotsna Kamat's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online.",
+  "kn": "ಕೃಷ್ಣಾನಂದ ಕಾಮತ್ ಮತ್ತು ಜೋತ್ಸ್ನಾ ಕಾಮತ್ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ.",
+  "checked": true
+ },
+ "kanavi-sanchaya-net": {
+  "en": "Chennaveera Kanavi and Shantadevi Kanavi's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಚೆನ್ನವೀರ ಕಣವಿ ಮತ್ತು ಶಾಂತಾದೇವಿ ಕಣವಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "ksk-sanchaya-net": {
+  "en": "Keshava Sharma K.'s books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕೇಶವ ಶರ್ಮ ಕೆ. ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kvn-sanchaya-net": {
+  "en": "K. V. Narayana Sanchaya's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕೆ. ವಿ. ನಾರಾಯಣ ಸಂಚಯ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kvsubbanna-sanchaya-net": {
+  "en": "K. V. Subbanna's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. Sanchi Foundation digitised them with the support of Akshara Prakashana. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕೆ. ವಿ. ಸುಬ್ಬಣ್ಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಅಕ್ಷರ ಪ್ರಕಾಶನದ ಬೆಂಬಲದೊಂದಿಗೆ ಸಂಚಿ ಫೌಂಡೇಶನ್ ಇವನ್ನು ಡಿಜಿಟಲೀಕರಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "marakini-sanchaya-net": {
+  "en": "Sabitha Marakini and M. B. Marakini's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಬಿತಾ ಮರಕಿಣಿ ಮತ್ತು ಎಂ. ಬಿ. ಮರಕಿಣಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "mvenkataswamy-sanchaya-net": {
+  "en": "M. Venkataswamy's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online.",
+  "kn": "ಎಂ. ವೆಂಕಟಸ್ವಾಮಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ.",
+  "checked": true
+ },
+ "niranjana-sanchaya-net": {
+  "en": "Niranjana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ನಿರಂಜನ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "oln-sanchaya-net": {
+  "en": "O. L. Nagabhushana Swamy's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಓ. ಎಲ್. ನಾಗಭೂಷಣ ಸ್ವಾಮಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "padmashreedhar-sanchaya-net": {
+  "en": "Padma Shreedhar's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಪದ್ಮಾ ಶ್ರೀಧರ್ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "pavem-sanchaya-net": {
+  "en": "Pa. Vem. Acharya's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಪಾ. ವೆಂ. ಆಚಾರ್ಯ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "pvn-sanchaya-net": {
+  "en": "P. V. Narayana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಪಿ. ವಿ. ನಾರಾಯಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "ramjandarga-sanchaya-net": {
+  "en": "Ramjan Darga's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ರಂಜಾನ್ ದರ್ಗಾ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "rlakshminarayana-sanchaya-net": {
+  "en": "R. Lakshminarayana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಆರ್. ಲಕ್ಷ್ಮೀನಾರಾಯಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "rvbhandari-sanchaya-net": {
+  "en": "R. V. Bhandari's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The books were digitised at the Indian Academy of Sciences, Bengaluru; Vittal Bhandari provided them. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಆರ್. ವಿ. ಭಂಡಾರಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ವಿಠಲ್ ಭಂಡಾರಿ ಅವರು ಒದಗಿಸಿದ ಈ ಪುಸ್ತಕಗಳನ್ನು ಬೆಂಗಳೂರಿನ ಇಂಡಿಯನ್ ಅಕಾಡೆಮಿ ಆಫ್ ಸೈನ್ಸಸ್‌ನಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "savitha-sanchaya-net": {
+  "en": "Savitha Nagabhushana's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. She provided the books herself, and they were digitised at Gandhi Bhavan, Bengaluru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸವಿತಾ ನಾಗಭೂಷಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಅವರೇ ಒದಗಿಸಿದ ಈ ಪುಸ್ತಕಗಳನ್ನು ಬೆಂಗಳೂರಿನ ಗಾಂಧಿ ಭವನದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "shantanaik-sanchaya-net": {
+  "en": "Shiraganahalli Shantanaik's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The books were digitised at Gandhi Bhavan, Bengaluru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಶಿರಗಾನಹಳ್ಳಿ ಶಾಂತನಾಯ್ಕ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಪುಸ್ತಕಗಳನ್ನು ಬೆಂಗಳೂರಿನ ಗಾಂಧಿ ಭವನದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "shirahatti-sanchaya-net": {
+  "en": "Lakkappa A. Shirahatti's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The books were digitised at Gandhi Bhavan, Bengaluru, with the help of Shashidhara Shirahatti and family. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಲಕ್ಕಪ್ಪ ಅ. ಶಿರಹಟ್ಟಿ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಶಶಿಧರ ಶಿರಹಟ್ಟಿ ಮತ್ತು ಕುಟುಂಬದವರ ನೆರವಿನಿಂದ ಬೆಂಗಳೂರಿನ ಗಾಂಧಿ ಭವನದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "tranantharamu-sanchaya-net": {
+  "en": "T. R. Anantharamu's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. Science books on geology, earthquakes, the Himalayas, Darwin and metals, which he released under Creative Commons; digitised at the Indian Academy of Sciences, Bengaluru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಟಿ. ಆರ್. ಅನಂತರಾಮು ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಭೂವಿಜ್ಞಾನ, ಭೂಕಂಪ, ಹಿಮಾಲಯ, ಡಾರ್ವಿನ್ ಮತ್ತು ಲೋಹಗಳ ಕುರಿತ ವಿಜ್ಞಾನ ಪುಸ್ತಕಗಳು. ಅವರು ಕ್ರಿಯೇಟಿವ್ ಕಾಮನ್ಸ್ ಪರವಾನಗಿಯಲ್ಲಿ ಬಿಡುಗಡೆ ಮಾಡಿದ ಇವನ್ನು ಬೆಂಗಳೂರಿನ ಇಂಡಿಯನ್ ಅಕಾಡೆಮಿ ಆಫ್ ಸೈನ್ಸಸ್‌ನಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "vijayasubbaraj-sanchaya-net": {
+  "en": "Vijaya Subbaraj's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ವಿಜಯ ಸುಬ್ಬರಾಜ್ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "woodeypkrishna-sanchaya-net": {
+  "en": "Woodey P. Krishna's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ವೂಡೇ ಪಿ. ಕೃಷ್ಣ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "jayashrisukale-sanchaya-net": {
+  "en": "Jayashree Sukale's books, gathered by Kannada Sanchaya into one digital collection so they are easy to find and read online.",
+  "kn": "ಜಯಶ್ರೀ ಸುಕಾಲೆ ಅವರ ಪುಸ್ತಕಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಕನ್ನಡ ಸಂಚಯ ಒಂದೇ ಡಿಜಿಟಲ್ ಸಂಚಯದಲ್ಲಿ ಒಟ್ಟುಗೂಡಿಸಿದೆ.",
+  "checked": false
+ },
+ "achala-sanchaya-net": {
+  "en": "Digital issues of Achala, a Kannada monthly, gathered so they are easy to find and read online. It was published by the Jagruti women's studies centre from 1985 to 2007. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಅಚಲ (ತಿಂಗಳ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಜಾಗೃತಿ ಮಹಿಳಾ ಅಧ್ಯಯನ ಕೇಂದ್ರ ೧೯೮೫ರಿಂದ ೨೦೦೭ರವರೆಗೆ ಇದನ್ನು ಪ್ರಕಟಿಸಿತು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "antaranga-sanchaya-net": {
+  "en": "Digital issues of Antaranga, a Kannada weekly, gathered so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಅಂತರಂಗ (ವಾರಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "arthamag-sanchaya-net": {
+  "en": "Digital issues of Artha, a Kannada economics monthly, gathered so they are easy to find and read online. It explains economic matters simply and clearly. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಅರ್ಥ (ಅರ್ಥಶಾಸ್ತ್ರದ ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಆರ್ಥಿಕ ವಿಷಯಗಳನ್ನು ಸರಳವಾಗಿ, ಸ್ಪಷ್ಟವಾಗಿ ವಿಶ್ಲೇಷಿಸುತ್ತದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "bhavana-sanchaya-net": {
+  "en": "Digital issues of Bhavana, a Kannada monthly, gathered so they are easy to find and read online. It was edited by Jayant Kaikini. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಭಾವನಾ (ಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಜಯಂತ ಕಾಯ್ಕಿಣಿ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "bisilabadhuku-sanchaya-net": {
+  "en": "Digital issues of Bisila Baduku, a Kannada monthly, gathered so they are easy to find and read online. It was edited by Chandrakanth Vaddu. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಬಿಸಿಲ ಬದುಕು (ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಚಂದ್ರಕಾಂತ ವಡ್ಡು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "deevatige-sanchaya-net": {
+  "en": "Digital issues of Deevatige, a Kannada newspaper, gathered so they are easy to find and read online. It was edited by Sirimane Nagaraj. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ದೀವಟಿಗೆ (ವಾರ್ತಾಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಸಿರಿಮನೆ ನಾಗರಾಜ್. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "gaurilankesh-sanchaya-net": {
+  "en": "Digital issues of Gauri Lankesh Patrike, a Kannada weekly, gathered so they are easy to find and read online. The Gauri Lankesh Patrike Trust was the lead partner in digitising it. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಗೌರಿ ಲಂಕೇಶ್ ಪತ್ರಿಕೆ (ವಾರಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಗೌರಿ ಲಂಕೇಶ್ ಪತ್ರಿಕೆ ಟ್ರಸ್ಟ್ ಇದರ ಡಿಜಿಟಲೀಕರಣದ ಪ್ರಮುಖ ಸಹಯೋಗಿ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "honganasu-sanchaya-net": {
+  "en": "Digital issues of Honganasu, a Kannada newsletter of the B. M. Shri Foundation, gathered so they are easy to find and read online. It is the newsletter of the B. M. Shri Foundation. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಹೊಂಗನಸು (ಬಿ. ಎಂ. ಶ್ರೀ ಪ್ರತಿಷ್ಠಾನದ ವಾರ್ತಾಪತ್ರ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ಬಿ. ಎಂ. ಶ್ರೀ ಪ್ರತಿಷ್ಠಾನದ ವಾರ್ತಾಪತ್ರ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "hosamanushya-sanchaya-net": {
+  "en": "Digital issues of Hosa Manushya, a Kannada monthly, gathered so they are easy to find and read online. It was edited by D. S. Nagabhushana. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಹೊಸ ಮನುಷ್ಯ (ಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಡಿ. ಎಸ್. ನಾಗಭೂಷಣ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "hosatu-sanchaya-net": {
+  "en": "Digital issues of Hosatu, a Kannada monthly, gathered so they are easy to find and read online. It comes from Navakarnataka Publications. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಹೊಸತು (ಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ನವಕರ್ನಾಟಕ ಪಬ್ಲಿಕೇಷನ್ಸ್‌ನ ಪತ್ರಿಕೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "janapadavichara-sanchaya-net": {
+  "en": "Digital issues of Janapada Vichara, a Kannada monthly, gathered so they are easy to find and read online. It is published by the Janapada Seva Trust, led by Surendra Koulagi. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಜನಪದ ವಿಚಾರ (ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಸುರೇಂದ್ರ ಕೌಲಗಿ ಅವರ ನೇತೃತ್ವದ ಜನಪದ ಸೇವಾ ಟ್ರಸ್ಟ್ ಇದನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kaanana-sanchaya-net": {
+  "en": "Digital issues of Kaanana, a Kannada wildlife science e-magazine, gathered so they are easy to find and read online. It is the only Kannada e-monthly on wildlife science, about nature, wildlife and the environment. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕಾನನ (ವನ್ಯವಿಜ್ಞಾನದ ಇ-ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಪ್ರಕೃತಿ, ವನ್ಯಜೀವಿ ಮತ್ತು ಪರಿಸರ ಕುರಿತ ಕನ್ನಡದ ಏಕೈಕ ವನ್ಯವಿಜ್ಞಾನ ಇ-ಮಾಸಪತ್ರಿಕೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kanaka-sanchaya-net": {
+  "en": "Digital issues of Kanaka, a Kannada science magazine, gathered so they are easy to find and read online. Kannada Janamana of Mysuru published it in 2014.",
+  "kn": "ಕನಕ (ವಿಜ್ಞಾನ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಮೈಸೂರಿನ ಕನ್ನಡ ಜನಮನ ಇದನ್ನು ೨೦೧೪ರಲ್ಲಿ ಪ್ರಕಟಿಸಿತು.",
+  "checked": true
+ },
+ "karmaveera-sanchaya-net": {
+  "en": "Digital issues of Karmaveera, a Kannada weekly, gathered so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕರ್ಮವೀರ (ವಾರಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kasturi-sanchaya-net": {
+  "en": "Digital issues of Kasturi, a Kannada monthly, gathered so they are easy to find and read online. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕಸ್ತೂರಿ (ಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kutuhali-sanchaya-net": {
+  "en": "Digital issues of Kutuhali, a Kannada science magazine, gathered so they are easy to find and read online. The issues run from 2021 to 2024. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕುತೂಹಲಿ (ವಿಜ್ಞಾನ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ೨೦೨೧ರಿಂದ ೨೦೨೪ರವರೆಗಿನ ಸಂಚಿಕೆಗಳು ಇಲ್ಲಿವೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "lochana-sanchaya-net": {
+  "en": "Digital issues of Karnataka Lochana, a Kannada half-yearly research journal, gathered so they are easy to find and read online. It is a journal of the B. M. Shri Foundation. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕರ್ನಾಟಕ ಲೋಚನ (ಷಾಣ್ಮಾಸಿಕ ವಿದ್ವತ್ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ಬಿ. ಎಂ. ಶ್ರೀ ಪ್ರತಿಷ್ಠಾನದ ಪತ್ರಿಕೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "maathukathe-sanchaya-net": {
+  "en": "Digital issues of Maathukathe, a Kannada magazine of the Ninasam theatre school, gathered so they are easy to find and read online. It is the magazine of the Ninasam theatre school. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಮಾತುಕತೆ (ನೀನಾಸಂ ರಂಗಶಿಕ್ಷಣ ಕೇಂದ್ರದ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ನೀನಾಸಂ ರಂಗಶಿಕ್ಷಣ ಕೇಂದ್ರದ ಸಂಪರ್ಕ ಪತ್ರಿಕೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "mungaru-sanchaya-net": {
+  "en": "Digital issues of Mungaru, a Kannada newspaper, gathered so they are easy to find and read online. It was edited and published by Vaddarse Raghurama. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಮುಂಗಾರು (ದಿನಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಮತ್ತು ಪ್ರಕಾಶಕರು ವಡ್ಡರ್ಸೆ ರಘುರಾಮ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "munjavu-sanchaya-net": {
+  "en": "Digital issues of Munjavu, a Kannada newspaper, gathered so they are easy to find and read online. It was edited by Sirimane Nagaraj. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಮುಂಜಾವು (ವಾರ್ತಾಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಸಿರಿಮನೆ ನಾಗರಾಜ್. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "naguvananda-sanchaya-net": {
+  "en": "Digital issues of Naguva Nanda, a Kannada weekly, gathered so they are easy to find and read online. It was edited by B. Ranganatha Rao and published by Subodha Prakatanalaya. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ನಗುವ ನಂದ (ವಾರಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಬಿ. ರಂಗನಾಥರಾವ್ ಸಂಪಾದಕತ್ವದಲ್ಲಿ ಸುಬೋಧ ಪ್ರಕಟಣಾಲಯ ಇದನ್ನು ಪ್ರಕಟಿಸುತ್ತಿತ್ತು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "nammamanasa-sanchaya-net": {
+  "en": "Digital issues of Namma Manasa, a Kannada monthly, gathered so they are easy to find and read online. It started in 1986 as part of the women's organisation Manasa, and was digitised at Gandhi Bhavan, Bengaluru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ನಮ್ಮ ಮಾನಸ (ತಿಂಗಳ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಸ್ವಾಯತ್ತ ಮಹಿಳಾ ಸಂಸ್ಥೆ ಮಾನಸದ ಭಾಗವಾಗಿ ೧೯೮೬ರಲ್ಲಿ ಆರಂಭವಾದ ಪತ್ರಿಕೆ. ಬೆಂಗಳೂರಿನ ಗಾಂಧಿ ಭವನದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "panchama-sanchaya-net": {
+  "en": "Digital issues of Panchama, a Kannada journal of the Karnataka Sahitya Academy, gathered so they are easy to find and read online. It is the journal of the Karnataka Sahitya Academy, digitised with the Academy. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಪಂಚಮ (ಕರ್ನಾಟಕ ಸಾಹಿತ್ಯ ಅಕಾಡೆಮಿಯ ಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ಕರ್ನಾಟಕ ಸಾಹಿತ್ಯ ಅಕಾಡೆಮಿಯ ಪತ್ರಿಕೆ. ಅಕಾಡೆಮಿಯ ಸಹಭಾಗಿತ್ವದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "samvaada-sanchaya-net": {
+  "en": "Digital issues of Samvaada, a Kannada monthly, gathered so they are easy to find and read online. It was edited by Indudhara Honnapura, and the issues run from 2002 to 2012. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಂವಾದ (ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದರ ಸಂಪಾದಕರು ಇಂದೂಧರ ಹೊನ್ನಾಪುರ. ೨೦೦೨ರಿಂದ ೨೦೧೨ರವರೆಗಿನ ಸಂಚಿಕೆಗಳು ಇಲ್ಲಿವೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "sankula-sanchaya-net": {
+  "en": "Digital issues of Sankula, a Kannada arts bimonthly, gathered so they are easy to find and read online. It is a bimonthly on the creative arts. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಂಕುಲ (ಸೃಜನಶೀಲ ಕಲೆಗಳ ದ್ವೈಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ಸೃಜನಶೀಲ ಕಲೆಗಳ ದ್ವೈಮಾಸಿಕ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "siddhaganga-sanchaya-net": {
+  "en": "Digital issues of Siddhaganga, a Kannada quarterly, gathered so they are easy to find and read online. It is published by the old students' association of Siddhaganga Kshetra, Tumakuru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಿದ್ಧಗಂಗಾ (ತ್ರೈಮಾಸಿಕ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ತುಮಕೂರಿನ ಸಿದ್ಧಗಂಗಾ ಕ್ಷೇತ್ರದ ಹಳೆಯ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಘ ಇದನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "sutra-sanchaya-net": {
+  "en": "Digital issues of Sutra, a Kannada science and maths monthly, gathered so they are easy to find and read online. It comes from the Dr. T. R. Anantharamu Science Foundation. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸೂತ್ರ (ವಿಜ್ಞಾನ ಮತ್ತು ಗಣಿತದ ಮಾಸಪತ್ರಿಕೆ): ಇದರ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳನ್ನು ಸುಲಭವಾಗಿ ಹುಡುಕಿ ಓದಲು ಒಂದೇ ಕಡೆ ಒಟ್ಟುಗೂಡಿಸಲಾಗಿದೆ. ಇದು ಡಾ. ಟಿ. ಆರ್. ಅನಂತರಾಮು ವಿಜ್ಞಾನ ಪ್ರತಿಷ್ಠಾನದ ಪತ್ರಿಕೆ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "digital-kaananamag-in": {
+  "en": "Kaanana's own site, with digital issues of the magazine. It is the only Kannada e-monthly on wildlife science, about nature, wildlife and the environment.",
+  "kn": "ಕಾನನ ಪತ್ರಿಕೆಯ ತನ್ನದೇ ತಾಣ, ಪತ್ರಿಕೆಯ ಡಿಜಿಟಲ್ ಸಂಚಿಕೆಗಳೊಂದಿಗೆ. ಪ್ರಕೃತಿ, ವನ್ಯಜೀವಿ ಮತ್ತು ಪರಿಸರ ಕುರಿತ ಕನ್ನಡದ ಏಕೈಕ ವನ್ಯವಿಜ್ಞಾನ ಇ-ಮಾಸಪತ್ರಿಕೆ.",
+  "checked": true
+ },
+ "archaeology-sanchaya-net": {
+  "en": "Volumes of the Vijayanagara Adhyayana (Vijayanagara Studies) series, published by the Directorate of Archaeology and Museums, Mysuru. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಮೈಸೂರಿನ ಪ್ರಾಚ್ಯವಸ್ತು ಮತ್ತು ಸಂಗ್ರಹಾಲಯಗಳ ನಿರ್ದೇಶನಾಲಯ ಪ್ರಕಟಿಸಿದ ‘ವಿಜಯನಗರ ಅಧ್ಯಯನ’ ಸರಣಿಯ ಸಂಪುಟಗಳು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "ithihasadarshana-sanchaya-net": {
+  "en": "Digital volumes of the Itihasa Darshana series, published by the Karnataka Itihasa Academy. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಅಕಾದೆಮಿ ಪ್ರಕಟಿಸಿದ ‘ಇತಿಹಾಸ ದರ್ಶನ’ ಸರಣಿಯ ಡಿಜಿಟಲ್ ಸಂಪುಟಗಳು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "kuh-sanchaya-net": {
+  "en": "Digitised books of Kannada University, Hampi.",
+  "kn": "ಕನ್ನಡ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಹಂಪಿಯ ಪುಸ್ತಕಗಳ ಡಿಜಿಟಲ್ ಆವೃತ್ತಿಗಳು.",
+  "checked": true
+ },
+ "lalitakale-sanchaya-net": {
+  "en": "Publications of the Karnataka Lalitakala Academy, which was set up in Bengaluru in 1961. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "೧೯೬೧ರಲ್ಲಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಆರಂಭವಾದ ಕರ್ನಾಟಕ ಲಲಿತಕಲಾ ಅಕಾಡೆಮಿಯ ಪ್ರಕಟಣೆಗಳು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "shilpakale-sanchaya-net": {
+  "en": "Publications of the Karnataka Shilpakala Academy. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕರ್ನಾಟಕ ಶಿಲ್ಪಕಲಾ ಅಕಾಡೆಮಿಯ ಪ್ರಕಟಣೆಗಳು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "arebashe-sanchaya-net": {
+  "en": "Books of the Karnataka Arebhashe Culture and Literature Academy, digitised by Sanchi Foundation under the Academy's digitisation project.",
+  "kn": "ಕರ್ನಾಟಕ ಅರೆಭಾಷೆ ಸಂಸ್ಕೃತಿ ಮತ್ತು ಸಾಹಿತ್ಯ ಅಕಾಡೆಮಿಯ ಪುಸ್ತಕಗಳು, ಅಕಾಡೆಮಿಯ ಡಿಜಿಟಲೀಕರಣ ಯೋಜನೆಯಡಿ ಸಂಚಿ ಫೌಂಡೇಶನ್ ಡಿಜಿಟಲೀಕರಿಸಿದವು.",
+  "checked": true
+ },
+ "ondanemaale-sanchaya-net": {
+  "en": "Books of the Ondane Maale series. The page tells of the late Kudpi Vasudeva Shenoy, a Mangaluru journalist, playwright and humorist.",
+  "kn": "ಒಂದಾಣೆ ಮಾಲೆಯ ಪ್ರಕಟಣೆಗಳು. ಮಂಗಳೂರಿನ ಪತ್ರಕರ್ತ, ನಾಟಕಕಾರ ಮತ್ತು ಹಾಸ್ಯ ಲೇಖಕರಾಗಿದ್ದ ದಿವಂಗತ ಕುಡ್ಪಿ ವಾಸುದೇವ ಶೆಣೈ ಅವರ ಪರಿಚಯವೂ ಇದೆ.",
+  "checked": true
+ },
+ "kannadasahityaranga-sanchaya-net": {
+  "en": "Books published by Kannada Sahitya Ranga, USA, gathered for Kannada readers around the world. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕನ್ನಡ ಸಾಹಿತ್ಯ ರಂಗ, ಅಮೆರಿಕ ಪ್ರಕಟಿಸಿದ ಪುಸ್ತಕಗಳು, ವಿಶ್ವದ ಕನ್ನಡ ಓದುಗರಿಗಾಗಿ. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "dharmathadka-sanchaya-net": {
+  "en": "Books from a village library started in 1976 at Dharmathadka, Manjeshwar taluk, Kasaragod district, Kerala. The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಕೇರಳದ ಕಾಸರಗೋಡು ಜಿಲ್ಲೆಯ ಮಂಜೇಶ್ವರ ತಾಲೂಕಿನ ಧರ್ಮತ್ತಡ್ಕದಲ್ಲಿ ೧೯೭೬ರಲ್ಲಿ ಆರಂಭವಾದ ಗ್ರಾಮ ಗ್ರಂಥಾಲಯದ ಪುಸ್ತಕಗಳು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "ssacc-sanchaya-net": {
+  "en": "Valuable Kannada books from the library of Shri Shankar Arts and Commerce College, Navalgund.",
+  "kn": "ನವಲಗುಂದದ ಶ್ರೀ ಶಂಕರ ಆರ್ಟ್ಸ್ ಮತ್ತು ಕಾಮರ್ಸ್ ಕಾಲೇಜು ಗ್ರಂಥಾಲಯದ ಅಮೂಲ್ಯ ಕನ್ನಡ ಪುಸ್ತಕಗಳು.",
+  "checked": true
+ },
+ "cftri-sanchaya-net": {
+  "en": "Books weeded out of the library of CSIR–Central Food Technological Research Institute, digitised so they stay easy to reach.",
+  "kn": "ಸಿಎಸ್‌ಐಆರ್–ಕೇಂದ್ರೀಯ ಆಹಾರ ತಂತ್ರಜ್ಞಾನ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆಯ ಗ್ರಂಥಾಲಯದಿಂದ ಹೊರತೆಗೆದ ಪುಸ್ತಕಗಳು, ಸುಲಭವಾಗಿ ಸಿಗುವಂತೆ ಡಿಜಿಟಲೀಕರಿಸಿದವು.",
+  "checked": true
+ },
+ "sochara-sanchaya-net": {
+  "en": "Community health resources, digitised together with the Society for Community Health Awareness, Research and Action (SOCHARA). The collection is published by Sanchaya and Sanchi Foundation with Servants of Knowledge (SOK).",
+  "kn": "ಸಮುದಾಯ ಆರೋಗ್ಯ ಸಂಪನ್ಮೂಲಗಳು, ಸೋಚಾರ (SOCHARA) ಸಂಸ್ಥೆಯ ಸಹಯೋಗದಲ್ಲಿ ಡಿಜಿಟಲೀಕರಿಸಿದವು. ಈ ಸಂಚಯವನ್ನು ಸಂಚಯ ಮತ್ತು ಸಂಚಿ ಫೌಂಡೇಶನ್, ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ (SOK) ಸಹಯೋಗದಲ್ಲಿ ಪ್ರಕಟಿಸಿವೆ.",
+  "checked": true
+ },
+ "konkani-sanchaya-net": {
+  "en": "A showcase of digital Konkani books.",
+  "kn": "ಡಿಜಿಟಲ್ ಕೊಂಕಣಿ ಪುಸ್ತಕಗಳ ಪ್ರದರ್ಶನ.",
+  "checked": false
+ },
+ "tulu-sanchaya-net": {
+  "en": "Digital Tulu books, gathered in one place.",
+  "kn": "ಡಿಜಿಟಲ್ ತುಳು ಪುಸ್ತಕಗಳು, ಒಂದೇ ಕಡೆ.",
+  "checked": false
+ },
+ "odia-sanchaya-net": {
+  "en": "Odia books from Internet Archive, gathered in one place.",
+  "kn": "ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್‌ನಲ್ಲಿರುವ ಒಡಿಯಾ ಪುಸ್ತಕಗಳು, ಒಂದೇ ಕಡೆ.",
+  "checked": true
+ },
+ "sindhi-sanchaya-net": {
+  "en": "Digitised Sindhi books, gathered for research and education.",
+  "kn": "ಸಂಶೋಧನೆ ಮತ್ತು ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಒಟ್ಟುಗೂಡಿಸಿದ ಡಿಜಿಟಲ್ ಸಿಂಧಿ ಪುಸ್ತಕಗಳು.",
+  "checked": true
+ },
+ "radio-sanchaya-net": {
+  "en": "Listen to Kannada and Karnataka radio stations in your browser.",
+  "kn": "ಕನ್ನಡ ಮತ್ತು ಕರ್ನಾಟಕದ ರೇಡಿಯೋ ಕೇಂದ್ರಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಆಲಿಸಿ.",
+  "checked": true
+ },
+ "podcast-sanchaya-net": {
+  "en": "Kannada podcasts first, then India's favourites.",
+  "kn": "ಮೊದಲು ಕನ್ನಡ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು, ನಂತರ ಭಾರತದ ಜನಪ್ರಿಯ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು.",
+  "checked": true
+ },
+ "tv-sanchaya-net": {
+  "en": "Watch free Kannada TV channels live, then channels from India and the world.",
+  "kn": "ಉಚಿತ ಕನ್ನಡ ಟಿವಿ ವಾಹಿನಿಗಳನ್ನು ನೇರವಾಗಿ ನೋಡಿ, ನಂತರ ಭಾರತ ಮತ್ತು ಜಗತ್ತಿನ ವಾಹಿನಿಗಳು.",
+  "checked": true
+ },
+ "cinema-sanchaya-net": {
+  "en": "Watch Kannada films free: official uploads from rights holders' YouTube channels and public-domain classics on Internet Archive, and no pirated copies.",
+  "kn": "ಕನ್ನಡ ಚಲನಚಿತ್ರಗಳನ್ನು ಉಚಿತವಾಗಿ ನೋಡಿ: ಹಕ್ಕುದಾರರ ಅಧಿಕೃತ ಯೂಟ್ಯೂಬ್ ವಾಹಿನಿಗಳ ಚಿತ್ರಗಳು ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್‌ನಲ್ಲಿರುವ ಸಾರ್ವಜನಿಕ ಸ್ವತ್ತಿನ ಹಳೆಯ ಚಿತ್ರಗಳು ಮಾತ್ರ.",
+  "checked": true
+ },
+ "news-sanchaya-net": {
+  "en": "The latest Kannada news headlines in one place, from Prajavani, Vijay Karnataka, Kannada Prabha, TV9, Public TV and more, each linking to the original story.",
+  "kn": "ಪ್ರಜಾವಾಣಿ, ವಿಜಯ ಕರ್ನಾಟಕ, ಕನ್ನಡಪ್ರಭ, ಟಿವಿ೯, ಪಬ್ಲಿಕ್ ಟಿವಿ ಮೊದಲಾದವುಗಳ ಇತ್ತೀಚಿನ ಕನ್ನಡ ಸುದ್ದಿ ಶೀರ್ಷಿಕೆಗಳು ಒಂದೇ ಕಡೆ. ಪ್ರತಿ ಸುದ್ದಿಯೂ ಮೂಲ ವರದಿಗೆ ಕೊಂಡಿ ಹೊಂದಿದೆ.",
+  "checked": true
+ }
+}
