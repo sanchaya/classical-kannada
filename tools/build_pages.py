@@ -414,15 +414,15 @@ def project_pages(v, groups, cols, d):
                    'inLanguage': LANG, 'about': thing, 'primaryImageOfPage': SITE + img,
                    'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}},
                   {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-                      {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + P + '/'},
+                      {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + '/'},
                       {'@type': 'ListItem', 'position': 2, 'name': listname, 'item': SITE + P + '/sanchaya/'},
                       {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}]
             h = head(ttl, desc, path, v, ld, image=img,
                      alt=L('%s: ಸಂಚಯ ಯೋಜನೆ' % it['kn'], '%s: a Sanchaya project' % it['en'])) + topbar('sanchaya')
             fb = '/img/sp/%s.webp' % s
             body = ['<main id="main" class="wpage ppage" style="--era:%s">' % cols[gi % len(cols)],
-                    '<nav class="crumbs" aria-label="%s"><a href="%s/">%s</a> › <a href="%s/sanchaya/">%s</a> › <span>%s</span></nav>' % (
-                        B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), P, B('ಮುಖಪುಟ', 'Home'), P, e(listname), e(name)),
+                    '<nav class="crumbs" aria-label="%s"><a href="/">%s</a> › <a href="%s/sanchaya/">%s</a> › <span>%s</span></nav>' % (
+                        B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), B('ಮುಖಪುಟ', 'Home'), P, e(listname), e(name)),
                     '<article class="work proj"><h1>%s</h1>' % e(name)]
             if line and line != intro:
                 body.append('<p class="tagline">%s</p>' % e(line))
@@ -517,12 +517,12 @@ def about_page(d, v):
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': LANG, 'mainEntity': [
               {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-              {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + P + '/'},
+              {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + '/'},
               {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]}]
     h = head(ttl, desc, ABOUT, v, ld, 'article') + topbar('about')
     body = ['<main id="main" class="wpage apage">',
-            '<nav class="crumbs" aria-label="%s"><a href="%s/">%s</a> › <span>%s</span></nav>' % (
-                B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), P, B('ಮುಖಪುಟ', 'Home'), e(h1)),
+            '<nav class="crumbs" aria-label="%s"><a href="/">%s</a> › <span>%s</span></nav>' % (
+                B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), B('ಮುಖಪುಟ', 'Home'), e(h1)),
             '<h1>%s</h1><p class="tagline">%s</p>' % (e(h1), e(tag))]
     if LANG == 'kn':
         body += ['<p class="lead">ಕನ್ನಡಕ್ಕೆ ಒಂದೂವರೆ ಸಾವಿರ ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚಿನ ಬರಹದ ಇತಿಹಾಸವಿದೆ. ಕಲ್ಲಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಶಾಸನಗಳಿಂದ ಆರಂಭವಾಗಿ, '

@@ -441,6 +441,18 @@
       render(); surprise(); q.focus();
     });
     $('#shuffle').addEventListener('click', surprise);
+    // The Sanchaya logo and the name in the top bar take you back to the start of the home page, search cleared.
+    Array.prototype.forEach.call(document.querySelectorAll('.brand a'), function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        var dlg = $('#detail'); if (dlg.open && dlg.close) dlg.close();
+        allMode = false; q.value = ''; state = { q: '', period: 'any', type: 'any', status: 'any', shown: PAGE };
+        render();
+        if (location.hash && location.hash !== '#home') location.hash = '#home'; else route();
+        window.scrollTo(0, 0);
+      });
+    });
     document.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-id],[data-place]') : null;
       if (!b) return;
