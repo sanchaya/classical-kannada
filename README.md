@@ -81,3 +81,10 @@ The site is an installable app (`manifest.webmanifest`, `sw.js`, `js/pwa.js`).
 The site reads in Kannada or English. `js/i18n.js` picks the language (from `?lang=kn` or `?lang=en`, then the reader's saved choice, then the browser's languages) and draws the language switch in the top bar. Page text is written in both languages, as `<span data-l="kn">` and `<span data-l="en">`, and the stylesheet shows the reader's one. Kannada forms of the poets' names, dates, genres and status come from `i18n.json` in the data folder; `tools/build_data.py` adds them to `js/data.js`.
 
 Each work has two pages, one per language, so search engines see plain HTML in one language: Kannada at `/works/<id>/` and English at `/en/works/<id>/` (the works list too, at `/works/` and `/en/works/`). `tools/build_pages.py` writes both, each with its own title and description, a canonical link, hreflang links to the other language, Open Graph and Twitter tags, and schema.org data (the work as a Book or CreativeWork, the page, and its breadcrumbs). On these pages the language switch opens the other page. `sitemap.xml` lists both pages with hreflang alternates; its `lastmod` is the day a page's content last changed, kept in `tools/lastmod.json`, so commit that file with the pages.
+
+## Automatic rebuild
+
+On every push to `main`, the workflow in `.github/workflows/build.yml` runs
+`tools/build_pages.py` and commits the regenerated pages, `sitemap.xml`,
+link-preview images and `sw.js` if anything changed. It can also be run by
+hand from the Actions tab ("Build pages and sitemap", Run workflow).
