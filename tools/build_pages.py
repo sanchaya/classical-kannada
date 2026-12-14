@@ -107,7 +107,8 @@ def topbar(cur):
 
 def foot(v):
     return ['<footer>',
-            '<p class="about">%s</p>' % B('ಅಭಿಜಾತ ಕನ್ನಡ ಅಥವಾ ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಮುಖ್ಯ ಕೃತಿಗಳ ತಾಣ.', 'Abhijata Kannada, also called Shastriya Kannada: the core portal of classical Kannada literary works.'),
+            '<p class="about">%s <a href="%s/abhijata-kannada/">%s</a></p>' % (B('ಅಭಿಜಾತ ಕನ್ನಡ ಅಥವಾ ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಮುಖ್ಯ ಕೃತಿಗಳ ತಾಣ.', 'Abhijata Kannada, also called Shastriya Kannada: the core portal of classical Kannada literary works.'),
+                pre(), B('ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಪರಿಚಯ', 'About classical Kannada literature')),
             '<p class="credit">%s</p>' % B('ಪರಿಕಲ್ಪನೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿ: ಓಂಶಿವಪ್ರಕಾಶ್ ಎಚ್ ಎಲ್', 'Ideation and development: Omshivaprakash H L'),
             '<p class="credit">' + B('ಪರವಾನಗಿ: ', 'License: ') + '<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>',
             '<p class="credit orglinks"><a href="https://sanchaya.org" target="_blank" rel="noopener">ಕನ್ನಡ ಸಂಚಯ</a> · <a href="https://sanchifoundation.org" target="_blank" rel="noopener">Sanchi Foundation</a></p>',
@@ -293,6 +294,7 @@ def build(d, v):
     h = head(ttl, desc, '/works/', v, ld) + topbar('works')
     body = ['<main id="main" class="wpage"><h1>%s</h1><p class="tagline">%s</p>' % (
         B('ಎಲ್ಲ ಕೃತಿಗಳು', 'All works'), B('%s ದಾಖಲೆಗಳು, ಕಾಲದ ಪ್ರಕಾರ' % str(n).translate(KD), '%d records, by period' % n))]
+    body.append('<p class="tagline"><a href="%s/abhijata-kannada/">%s</a></p>' % (P, B('ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯ ಎಂದರೇನು?', 'What is classical Kannada literature?')))
     for pv in cfg['periods']:
         ws = by_period.get(pv['value'], [])
         if not ws: continue
@@ -448,6 +450,135 @@ def project_pages(v, groups, cols, d):
     return hashes
 
 
+ABOUT = '/abhijata-kannada/'
+
+
+def about_page(d, v):
+    """/abhijata-kannada/ and /en/abhijata-kannada/: what classical (ಅಭಿಜಾತ, ಶಾಸ್ತ್ರೀಯ) Kannada means,
+    the periods of its literature and the works whose text is on the site. Returns {path: content hash}."""
+    cfg, rows = d['cfg'], d['rows']
+    P = pre()
+    per_en = cfg.get('i18n', {}).get('periods', {})
+    pen = lambda pv, f, kn: (per_en.get(pv, {}).get(f) or kn)
+    anchor = lambda pv: re.sub(r'\W+', '-', pv).strip('-').lower()
+    num = lambda n: str(n).translate(KD) if LANG == 'kn' else str(n)
+    byid = {w['id']: w for w in rows}
+    texts = [byid[i] for i in text_ids() if i in byid]
+    order = {p['value']: k for k, p in enumerate(cfg['periods'])}
+    texts.sort(key=lambda w: (order.get(w['period'], 99), w['id']))
+    n_rows, n_texts = len(rows), len(texts)
+    count = {}
+    for w in rows:
+        count[w['period']] = count.get(w['period'], 0) + 1
+    url = SITE + P + ABOUT
+    if LANG == 'kn':
+        ttl = 'ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯ: ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡದ ಪರಿಚಯ, ಕಾಲಗಳು ಮತ್ತು ಕೃತಿಗಳು | ' + NAME
+        desc = ('ಅಭಿಜಾತ ಕನ್ನಡ ಅಥವಾ ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಎಂದರೇನು, ಕನ್ನಡಕ್ಕೆ ಅಭಿಜಾತ ಭಾಷೆಯ ಸ್ಥಾನ ಏಕೆ ಸಿಕ್ಕಿತು, '
+                'ಹಲ್ಮಿಡಿ ಶಾಸನದಿಂದ ಹರಿದಾಸರವರೆಗಿನ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಕಾಲಗಳು ಮತ್ತು ಈ ತಾಣದಲ್ಲಿ ಓದಬಹುದಾದ ಕೃತಿಗಳು.')
+        h1 = 'ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯ'
+        tag = 'ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡದ ಒಂದು ಪರಿಚಯ'
+    else:
+        ttl = 'Classical Kannada literature (Abhijata Kannada, Shastriya Kannada): an introduction | ' + NAME_EN
+        desc = ('What classical Kannada (Abhijata Kannada, Shastriya Kannada) means, why Kannada is a classical language of India, '
+                'the periods of its literature from the Halmidi inscription to the Haridasas, and the works you can read here.')
+        h1 = 'Classical Kannada literature'
+        tag = 'An introduction to Abhijata Kannada, also called Shastriya Kannada'
+
+    # (question, answer) pairs, shown on the page and given to search engines as FAQ data
+    if LANG == 'kn':
+        faq = [
+            ('ಅಭಿಜಾತ ಕನ್ನಡ ಮತ್ತು ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಒಂದೇ ಅರ್ಥವೇ?',
+             'ಹೌದು. ಎರಡೂ ಇಂಗ್ಲಿಷಿನ classical ಎಂಬ ಪದಕ್ಕೆ ಬಳಸುವ ಕನ್ನಡ ಪದಗಳು. ಅಭಿಜಾತ ಎಂದರೆ ಉತ್ತಮ ಮನೆತನದಲ್ಲಿ ಹುಟ್ಟಿದ್ದು, ಶಾಸ್ತ್ರೀಯ ಎಂದರೆ ಶಾಸ್ತ್ರಕ್ಕೆ, ಪರಂಪರೆಗೆ ಸೇರಿದ್ದು. ಎರಡೂ ಕನ್ನಡದ ಹಳೆಯ, ಮಾದರಿಯಾದ ಸಾಹಿತ್ಯವನ್ನು ಸೂಚಿಸುತ್ತವೆ.'),
+            ('ಕನ್ನಡಕ್ಕೆ ಅಭಿಜಾತ ಭಾಷೆಯ ಸ್ಥಾನ ಸಿಕ್ಕಿದ್ದು ಯಾವಾಗ?',
+             'ಭಾರತ ಸರ್ಕಾರ ೨೦೦೮ರ ಅಕ್ಟೋಬರ್ ೩೧ರಂದು ಕನ್ನಡವನ್ನು (ತೆಲುಗಿನೊಂದಿಗೆ) ಅಭಿಜಾತ ಭಾಷೆ ಎಂದು ಘೋಷಿಸಿತು. ಅದಕ್ಕೂ ಮೊದಲು ತಮಿಳು ಮತ್ತು ಸಂಸ್ಕೃತಕ್ಕೆ ಈ ಸ್ಥಾನ ಸಿಕ್ಕಿತ್ತು.'),
+            ('ಕನ್ನಡದ ಮೊದಲ ಶಾಸನ ಮತ್ತು ಮೊದಲ ಕೃತಿ ಯಾವುವು?',
+             'ಪೂರ್ತಿ ಕನ್ನಡದಲ್ಲಿರುವ ಅತ್ಯಂತ ಹಳೆಯ ಶಾಸನ ಎಂದು ಹಲ್ಮಿಡಿ ಶಾಸನವನ್ನು (ಕ್ರಿ.ಶ. ೫ನೇ–೬ನೇ ಶತಮಾನ, ಅಂದಾಜು) ಗುರುತಿಸಲಾಗುತ್ತದೆ. ಈಗ ಉಳಿದಿರುವ ಮೊದಲ ಕನ್ನಡ ಕೃತಿ ಕವಿರಾಜಮಾರ್ಗ (ಸು. ೮೫೦), ಅದೊಂದು ಕಾವ್ಯಮೀಮಾಂಸೆಯ ಗ್ರಂಥ. ಅದಕ್ಕೂ ಹಿಂದಿನ ಕವಿಗಳ ಹೆಸರುಗಳನ್ನು ಅದೇ ಕೃತಿ ನೆನೆಯುತ್ತದೆ.'),
+            ('ಈ ತಾಣದಲ್ಲಿ ಏನೇನಿದೆ?',
+             'ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯದ %s ಕೃತಿಗಳು ಮತ್ತು ದಾಖಲೆಗಳ ಪಟ್ಟಿ, ಒಂದೇ ಹುಡುಕಾಟ, ಕಾಲರೇಖೆ ಮತ್ತು ನಕ್ಷೆ. ಇವುಗಳಲ್ಲಿ %s ಕೃತಿಗಳ ಪೂರ್ಣ ಪಠ್ಯವನ್ನು ಇಲ್ಲೇ ಓದಬಹುದು, ಛಂದಸ್ಸು, ಪದಾರ್ಥ ಮತ್ತು ಓದಿ ಹೇಳುವ ಸೌಲಭ್ಯಗಳೊಂದಿಗೆ.' % (num(n_rows), num(n_texts))),
+        ]
+    else:
+        faq = [
+            ('Are Abhijata Kannada and Shastriya Kannada the same thing?',
+             'Yes. Both are Kannada words for "classical". Abhijata means well born, of a noble line; Shastriya means belonging to the learned tradition. Both point to the old, model literature of Kannada.'),
+            ('When did Kannada become a classical language?',
+             'The Government of India declared Kannada a classical language on 31 October 2008, together with Telugu. Tamil and Sanskrit had been given the status before.'),
+            ('What are the first Kannada inscription and the first Kannada work?',
+             'The Halmidi inscription (5th–6th century CE, approximately) is taken to be the oldest inscription wholly in Kannada. The oldest Kannada work that survives is the Kavirajamarga (c. 850), a book on poetics, which itself names poets who wrote before it.'),
+            ('What is on this site?',
+             'A list of %d works and records of classical Kannada literature, with one search, a timeline and a map. The full text of %d of these works can be read here, with metre marks, word meanings and read-aloud.' % (n_rows, n_texts)),
+        ]
+
+    ld = [{'@context': 'https://schema.org', '@type': 'Article', '@id': url, 'url': url, 'headline': h1, 'name': ttl,
+           'description': desc, 'inLanguage': LANG, 'license': LICENSE, 'image': SITE + L('/img/og.png', '/img/og-en.png'),
+           'about': [{'@type': 'Thing', 'name': 'ಅಭಿಜಾತ ಕನ್ನಡ'}, {'@type': 'Thing', 'name': 'ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ'},
+                     {'@type': 'Thing', 'name': 'Classical Kannada literature'}],
+           'publisher': {'@type': 'Organization', 'name': 'Sanchaya', 'url': 'https://sanchaya.org'},
+           'isPartOf': {'@type': 'WebSite', 'name': L(NAME, NAME_EN), 'url': SITE + '/'}},
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': LANG, 'mainEntity': [
+              {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': L(NAME, NAME_EN), 'item': SITE + P + '/'},
+              {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]}]
+    h = head(ttl, desc, ABOUT, v, ld, 'article') + topbar('about')
+    body = ['<main id="main" class="wpage apage">',
+            '<nav class="crumbs" aria-label="%s"><a href="%s/">%s</a> › <span>%s</span></nav>' % (
+                B('ಎಲ್ಲಿದ್ದೀರಿ', 'Breadcrumb'), P, B('ಮುಖಪುಟ', 'Home'), e(h1)),
+            '<h1>%s</h1><p class="tagline">%s</p>' % (e(h1), e(tag))]
+    if LANG == 'kn':
+        body += ['<p class="lead">ಕನ್ನಡಕ್ಕೆ ಒಂದೂವರೆ ಸಾವಿರ ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚಿನ ಬರಹದ ಇತಿಹಾಸವಿದೆ. ಕಲ್ಲಿನ ಮೇಲೆ ಕೆತ್ತಿದ ಶಾಸನಗಳಿಂದ ಆರಂಭವಾಗಿ, '
+                 'ಚಂಪೂ ಕಾವ್ಯ, ವಚನ, ಷಟ್ಪದಿ, ಸಾಂಗತ್ಯ ಮತ್ತು ಹರಿದಾಸರ ಪದಗಳವರೆಗೆ ಬೆಳೆದ ಈ ಹಳೆಯ ಸಾಹಿತ್ಯವನ್ನೇ ನಾವು <strong>ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯ</strong> '
+                 'ಅಥವಾ <strong>ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಸಾಹಿತ್ಯ</strong> ಎನ್ನುತ್ತೇವೆ. ಈ ತಾಣ ಆ ಕೃತಿಗಳನ್ನು ಒಂದೇ ಕಡೆ ಹುಡುಕಲು, ಕಾಲದ ಪ್ರಕಾರ ನೋಡಲು ಮತ್ತು ಸಾಧ್ಯವಾದಲ್ಲಿ ಓದಲು ನೆರವಾಗುತ್ತದೆ.</p>',
+                 '<section><h2>ಅಭಿಜಾತ ಭಾಷೆ ಎಂಬ ಸ್ಥಾನಮಾನ</h2>',
+                 '<p>ಭಾರತ ಸರ್ಕಾರ ೨೦೦೮ರಲ್ಲಿ ಕನ್ನಡವನ್ನು ಅಭಿಜಾತ ಭಾಷೆ (ಶಾಸ್ತ್ರೀಯ ಭಾಷೆ) ಎಂದು ಘೋಷಿಸಿತು. ಒಂದು ಭಾಷೆಗೆ ಈ ಸ್ಥಾನ ಸಿಗಬೇಕಾದರೆ ಅದರ ಬರಹಕ್ಕೆ '
+                 'ಬಹಳ ಹಳೆಯ ದಾಖಲಿತ ಇತಿಹಾಸ ಇರಬೇಕು, ತಲೆಮಾರುಗಳು ತಮ್ಮ ಪರಂಪರೆ ಎಂದು ಕಾಪಾಡಿಕೊಂಡು ಬಂದ ಪ್ರಾಚೀನ ಸಾಹಿತ್ಯ ಇರಬೇಕು, ಆ ಸಾಹಿತ್ಯ ಪರಂಪರೆ ಬೇರೊಂದರಿಂದ ಎರವಲು ಪಡೆದದ್ದಾಗಿರದೆ '
+                 'ತನ್ನದೇ ಆಗಿರಬೇಕು ಎಂಬುದು ಮುಖ್ಯ ಅಳತೆಗೋಲುಗಳು. ಹಲ್ಮಿಡಿ ಶಾಸನ, ಸಾವಿರಾರು ಶಾಸನಗಳು ಮತ್ತು ಕವಿರಾಜಮಾರ್ಗದಿಂದ ಮುಂದಿನ ಅಖಂಡ ಸಾಹಿತ್ಯ ಪರಂಪರೆ ಕನ್ನಡದ ಪರವಾಗಿ ನಿಂತವು.</p>',
+                 '<p>ಈ ಸ್ಥಾನದಿಂದ ಹಳಗನ್ನಡ ಮತ್ತು ನಡುಗನ್ನಡ ಸಾಹಿತ್ಯದ ಅಧ್ಯಯನ, ಹಸ್ತಪ್ರತಿ ಮತ್ತು ಶಾಸನಗಳ ಸಂರಕ್ಷಣೆ, ಅನುವಾದ ಮತ್ತು ಸಂಶೋಧನೆಗೆ ಬೆಂಬಲ ಸಿಗುತ್ತದೆ. '
+                 'ಮೈಸೂರಿನ ಭಾರತೀಯ ಭಾಷಾ ಸಂಸ್ಥಾನದಲ್ಲಿ ಶಾಸ್ತ್ರೀಯ ಕನ್ನಡ ಅಧ್ಯಯನದ ಶ್ರೇಷ್ಠತಾ ಕೇಂದ್ರ ಈ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ. ಆದರೆ ಪಠ್ಯಗಳು ಎಲ್ಲರಿಗೂ ಸುಲಭವಾಗಿ ಸಿಗದಿದ್ದರೆ '
+                 'ಸ್ಥಾನಮಾನ ಕಾಗದದ ಮೇಲೆಯೇ ಉಳಿಯುತ್ತದೆ. ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ ಆ ಕೊರತೆಯನ್ನು ತುಂಬುವ ಒಂದು ಸಮುದಾಯದ ಪ್ರಯತ್ನ.</p></section>']
+    else:
+        body += ['<p class="lead">Kannada has a written history of more than fifteen hundred years. Beginning with inscriptions cut in stone, '
+                 'it grew through champu poetry, the vachanas, the shatpadi and sangatya metres and the songs of the Haridasas. This old literature is what we call '
+                 '<strong>classical Kannada literature</strong>: <strong>Abhijata Kannada</strong> or <strong>Shastriya Kannada</strong> in Kannada. '
+                 'This site helps you find those works in one place, see them by period and, where the text is here, read them.</p>',
+                 '<section><h2>What classical status means</h2>',
+                 '<p>The Government of India declared Kannada a classical language in 2008. For a language to get this status, its writing must have a very old recorded history, '
+                 'an ancient literature that generations have kept as their heritage, and a literary tradition of its own rather than one borrowed from another language. '
+                 'The Halmidi inscription, thousands of later inscriptions and the unbroken line of literature from the Kavirajamarga onwards made the case for Kannada.</p>',
+                 '<p>The status supports the study of Old and Middle Kannada (Halegannada and Nadugannada) literature, the care of manuscripts and inscriptions, translation and research, '
+                 'carried out by the Centre of Excellence for Studies in Classical Kannada at the Central Institute of Indian Languages, Mysuru. But status stays on paper unless the texts are '
+                 'easy for everyone to reach. Classical Kannada Sanchaya is a community effort to close that gap.</p></section>']
+
+    body.append('<section><h2>%s</h2><p>%s</p>' % (B('ಅಭಿಜಾತ ಕನ್ನಡ ಸಾಹಿತ್ಯದ ಕಾಲಗಳು', 'The periods of classical Kannada literature'),
+        B('ಈ ತಾಣದ ಕೃತಿಗಳನ್ನು ಆರು ಕಾಲಗಳಾಗಿ ವಿಂಗಡಿಸಲಾಗಿದೆ. ಪ್ರತಿ ಕಾಲದ ಕೃತಿಗಳ ಪಟ್ಟಿಗೆ ಅದರ ಹೆಸರನ್ನು ಒತ್ತಿ.',
+          'The works on this site are grouped in six periods. Tap a period to see its works.')))
+    for pv in cfg['periods']:
+        c = count.get(pv['value'], 0)
+        body.append('<div class="wl aper" style="--era:%s"><h3><a href="%s/works/#%s">%s</a> <small>%s · %s</small></h3><p>%s</p></div>' % (
+            pv['color'], P, e(anchor(pv['value'])), B(pv.get('name') or pv['kn'], pen(pv['value'], 'name', pv['value'])),
+            B(pv.get('years', ''), pen(pv['value'], 'years', '')), B('%s ದಾಖಲೆಗಳು' % num(c), '%d records' % c),
+            B(pv.get('desc', ''), pen(pv['value'], 'desc', ''))))
+    body.append('<p><a href="/#timeline">%s →</a></p></section>' % B('ಕಾಲರೇಖೆಯಲ್ಲಿ ನೋಡಿ', 'See them on the timeline'))
+
+    if texts:
+        body.append('<section class="rel"><h2>%s</h2><p>%s</p><ul>%s</ul></section>' % (
+            B('ಇಲ್ಲೇ ಓದಬಹುದಾದ ಅಭಿಜಾತ ಕನ್ನಡ ಕೃತಿಗಳು', 'Classical Kannada works you can read here'),
+            B('ಈ %s ಕೃತಿಗಳ ಪೂರ್ಣ ಪಠ್ಯ ಈ ತಾಣದಲ್ಲಿದೆ. ಉಳಿದವು ಸಿದ್ಧವಾದಂತೆ ಸೇರುತ್ತವೆ.' % num(n_texts),
+              'The full text of these %d works is on this site. More will be added as they are ready.' % n_texts),
+            ''.join('<li><a href="%s/works/%s/">%s</a></li>' % (P, slug(w['id']), e(L(
+                (w['title_kannada'] or w['title_roman']) + (' – ' + (w.get('author_kn') or w['author_or_attribution']) if w['author_or_attribution'] else ''),
+                (w['title_roman'] or w['title_kannada']) + (' by ' + w['author_or_attribution'] if w['author_or_attribution'] else '')))) for w in texts)))
+
+    body.append('<section class="faq"><h2>%s</h2>%s</section>' % (B('ಹಲವರು ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು', 'Common questions'),
+        ''.join('<h3>%s</h3><p>%s</p>' % (e(q), e(a)) for q, a in faq)))
+    body.append('<p class="pall2"><a href="%s/works/">%s →</a> · <a href="/">%s →</a></p>' % (
+        P, B('ಎಲ್ಲ ಕೃತಿಗಳ ಪಟ್ಟಿ', 'All works'), B('ಹುಡುಕಾಟಕ್ಕೆ', 'Search the works')))
+    body.append('</main>')
+    out = os.path.join(ROOT, P.strip('/'), ABOUT.strip('/')) if P else os.path.join(ROOT, ABOUT.strip('/'))
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write('\n'.join(h + body + foot(v)))
+    return {P + ABOUT: hashlib.sha1('\n'.join(body).encode('utf-8')).hexdigest()}
+
+
 def showcase():
     """The home page's link to the Sanchaya projects page, between <!--projects--> and <!--/projects--> in index.html."""
     allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
@@ -484,6 +615,7 @@ def main():
     for LANG in ('kn', 'en'):
         hashes.update(build(d, v))
         hashes.update(all_projects(v))
+        hashes.update(about_page(d, v))
     LANG = 'kn'
 
     # The day each page's content last changed, so the sitemap's lastmod means something.
@@ -499,7 +631,7 @@ def main():
     open(lm_path, 'w', encoding='utf-8').write('{\n' + ',\n'.join('%s: %s' % (json.dumps(k), json.dumps(lm[k])) for k in sorted(lm)) + '\n}\n')
 
     # sitemap: both languages of each page, each listing the other as an alternate
-    paths = ['/works/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
+    paths = [ABOUT, '/works/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
     allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
     if os.path.exists(allp):
         paths += ['/sanchaya/%s/' % sp_slug(it['url']) for g in json.load(open(allp, encoding='utf-8')) for it in g['items']]
@@ -519,7 +651,7 @@ def main():
         'window.CK_TEXTS=' + json.dumps({i: 1 for i in text_ids()}, separators=(',', ':')) + ';\n')
 
     # service worker
-    shell = ['/', '/works/', '/en/works/', '/sanchaya/', '/en/sanchaya/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
+    shell = ['/', ABOUT, '/en' + ABOUT, '/works/', '/en/works/', '/sanchaya/', '/en/sanchaya/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'hscroll', 'pwa')]

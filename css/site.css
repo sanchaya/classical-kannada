@@ -277,8 +277,10 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
 
 /* Link to the Sanchaya projects page (home page) */
 .projsec { max-width: 820px; margin: 26px auto 0; }
+.aboutsec + .projsec { margin-top: 12px; }
 @media (max-width: 759px) {
   #intro .projsec { order: 6; }
+  #intro .aboutsec { order: 6; }
 }
 
 /* Home: one link to the Sanchaya projects page */

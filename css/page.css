@@ -50,3 +50,15 @@
 .proj .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--ink, #1a1a1a); color: #fff; text-decoration: none; font-weight: 600; }
 .proj .btn:hover, .proj .btn:focus-visible { background: var(--era); }
 .pall2 { margin-top: 18px; }
+/* the page on classical Kannada (/abhijata-kannada/) */
+.apage section { margin-top: 26px; }
+.apage h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.apage p { line-height: 1.75; }
+.apage .lead { font-size: 1.05rem; margin-top: 18px; }
+.apage .aper { margin: 14px 0; }
+.apage .aper h3 { font-size: 1rem; margin: 0; }
+.apage .aper h3 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
+.apage .aper p { margin: 4px 0 0; color: var(--ink); }
+.apage .rel p { margin: 0 0 8px; }
+.apage .faq h3 { font-size: 1rem; margin: 16px 0 4px; }
+.apage .faq p { margin: 0; }
