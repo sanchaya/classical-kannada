@@ -71,10 +71,11 @@
     });
     return loading[name];
   }
-  function getJSON(u) { return fetch(u + '?v=' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  // fresh (1): new recordings are added without a new site version, so ask for a new copy each day.
+  function getJSON(u, fresh) { return fetch(u + '?v=' + V + (fresh ? '-' + new Date().toISOString().slice(0, 10) : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   var audioIdx = null, audioReq = null;
   function loadAudioIdx() {
-    if (!audioReq) audioReq = getJSON('/audio/index.json').then(function (j) { audioIdx = j; return j; }, function () { audioIdx = {}; return {}; });
+    if (!audioReq) audioReq = getJSON('/audio/index.json', 1).then(function (j) { audioIdx = j; return j; }, function () { audioIdx = {}; return {}; });
     return audioReq;
   }
 

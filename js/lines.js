@@ -71,10 +71,11 @@
     });
     return loading[name];
   }
-  function getJSON(u) { return fetch(u + '?v=' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  // fresh (1): new recordings are added without a new site version, so ask for a new copy each day.
+  function getJSON(u, fresh) { return fetch(u + '?v=' + V + (fresh ? '-' + new Date().toISOString().slice(0, 10) : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   var audioIdx = null, audioReq = null;
   function loadAudioIdx() {
-    if (!audioReq) audioReq = getJSON('/audio/index.json').then(function (j) { audioIdx = j; return j; }, function () { audioIdx = {}; return {}; });
+    if (!audioReq) audioReq = getJSON('/audio/index.json', 1).then(function (j) { audioIdx = j; return j; }, function () { audioIdx = {}; return {}; });
     return audioReq;
   }
 
@@ -265,7 +266,7 @@
   }
   if (st.metre) need('chandas', 'Chandas').then(function () { drawLines(); }, function () {});
   if (window.speechSynthesis && speechSynthesis.getVoices) try { speechSynthesis.getVoices(); } catch (e) {}
-  setTimeout(loadAudioIdx, 1500);
+  setTimeout(loadAudioIdx, 300);
   var d = new Date();
   var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   // 20800 is 13 Dec 2026, the first day; the list then goes in order, one a day.

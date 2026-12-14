@@ -246,7 +246,8 @@
     });
     return loading[name];
   }
-  function getJSON(u) { return fetch(u + '?v=' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  // fresh (1): new recordings are added without a new site version, so ask for a new copy each day.
+  function getJSON(u, fresh) { return fetch(u + '?v=' + V + (fresh ? '-' + new Date().toISOString().slice(0, 10) : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   function copyText(t, b) {
     function ok() { if (b) { var o = b.textContent; b.textContent = L('copied'); setTimeout(function () { b.textContent = o; }, 1400); } say(L('copied')); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
@@ -866,7 +867,7 @@
     var WID = (/\/works\/(kn-\d+)\//i.exec(PATH) || [])[1], recs = null;
     function recsReady() {
       if (recs) return Promise.resolve(recs);
-      return getJSON('/audio/index.json').then(function (j) { recs = j; return j; }, function () { recs = {}; return recs; });
+      return getJSON('/audio/index.json', 1).then(function (j) { recs = j; return j; }, function () { recs = {}; return recs; });
     }
     function recKey(b) { return WID && b && !b.h ? WID.toUpperCase() + '/' + b.id.slice(1) : null; }
     function recOf(b) { var k = recKey(b); return k && recs && recs[k] ? k : null; }
