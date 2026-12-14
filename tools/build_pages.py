@@ -95,6 +95,9 @@ def topbar(cur):
     tabs = [('/#home', 'home', 'ಮುಖಪುಟ', 'Home'), ('/#timeline', 'timeline', 'ಕಾಲರೇಖೆ', 'Timeline'),
             ('/#map', 'map', 'ನಕ್ಷೆ', 'Map'), (pre() + '/works/', 'works', 'ಕೃತಿಗಳು', 'Works')]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', B(t, te)) for h, k, t, te in tabs)
+    # Other Sanchaya projects: the full name on wide screens, a short one on phones.
+    nav += '<a href="%s/sanchaya/"%s><span class="pn-full">%s</span><span class="pn-short">%s</span></a>' % (
+        pre(), ' aria-current="page"' if cur == 'sanchaya' else '', B('ಸಂಚಯ ಯೋಜನೆಗಳು', 'Sanchaya projects'), B('ಯೋಜನೆಗಳು', 'Projects'))
     return ['<div class="stick"><div class="stick-in"><header class="top"><div class="brand">'
             '<a class="logo" href="/" aria-label="%s"><img src="/img/logo.png" alt="%s" height="40"></a>'
             '<a class="projname" href="/"><span class="pn-full">%s</span><span class="pn-short">%s</span></a></div></header>' % (B('ಮುಖಪುಟ', 'Home'), B('ಸಂಚಯ', 'Sanchaya'), B(NAME, NAME_EN), B('ಅಭಿಜಾತ ಕನ್ನಡ', 'Classical Kannada')),

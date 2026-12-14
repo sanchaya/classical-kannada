@@ -18,10 +18,17 @@ body { font-family: "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", "
   .stick .logo img { height: 36px; }
   .tabs { padding: 8px 0; }
 }
-@media (max-width: 380px) { .projname { font-size: .95rem; } .tabs a { padding: 6px 12px; } }
+@media (max-width: 380px) { .projname { font-size: .95rem; } }
 .tabs a { text-decoration: none; padding: 6px 18px; border-radius: 999px; color: var(--mute); font-weight: 600; font-size: .95rem; }
 .tabs a:hover { color: var(--ink); background: var(--soft); }
-.tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+.tabs a[aria-current="page"], .tabs a[aria-current="page"]:hover { background: var(--ink); color: #fff; }
+.tabs a { white-space: nowrap; }
+@media (max-width: 759px) {
+  .tabs { gap: 2px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { padding: 6px 11px; font-size: .9rem; flex: none; }
+}
+@media (max-width: 380px) { .tabs a { padding: 6px 8px; font-size: .86rem; } }
 
 /* Hero */
 .hero { padding: 26px 0 8px; position: relative; }
