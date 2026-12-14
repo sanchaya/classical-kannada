@@ -60,7 +60,8 @@
     w_more: ['ಪದ ಸಂಚಯದಲ್ಲಿ ನೋಡಿ', 'More in Pada Sanchaya'],
     w_lost: ['/?/ ಇರುವಲ್ಲಿ ನಿಘಂಟಿನ ಡಿಜಿಟಲ್ ಪ್ರತಿಯಲ್ಲಿ ಱ ಅಥವಾ ೞ ಕಳೆದುಹೋಗಿದೆ.', 'Where /?/ appears, the digital copy of the dictionary lost a ಱ or ೞ.'],
     w_all: ['ಪೂರ್ತಿ ನೋಡಿ', 'Show all'], w_load: ['ತೆರೆಯುತ್ತಿದೆ…', 'Loading\u2026'], w_fail: ['ನಿಘಂಟು ತೆರೆಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', 'The dictionary did not load. Please try again.'],
-    nv_ios: ['ಐಫೋನ್, ಐಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿರಬಹುದು.', 'iPhone and iPad may not offer a Kannada voice yet.']
+    nv_ios: ['ಐಫೋನ್, ಐಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿರಬಹುದು.', 'iPhone and iPad may not offer a Kannada voice yet.'],
+    norec: ['ಈ ಪದ್ಯಕ್ಕೆ ಇನ್ನೂ ಧ್ವನಿಮುದ್ರಣ ಇಲ್ಲ, ಮತ್ತು ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ. ಧ್ವನಿಮುದ್ರಣ ಇರುವ ಪದ್ಯಗಳನ್ನು ಯಾವ ಸಾಧನದಲ್ಲೂ ಕೇಳಬಹುದು.', 'This stanza has no recording yet, and this device has no Kannada voice. Stanzas that have a recording can be heard on any device.']
   };
   function L(k) { var s = S[k]; return s ? s[EN ? 1 : 0] : k; }
   function num(n) { return window.CK ? CK.num(n) : String(n); }
@@ -860,7 +861,16 @@
     }
 
     // ---------- read aloud, with the device's own Kannada voice ----------
-    var tts = { i: -1, playing: false, voice: null, seq: 0, chunks: [], j: 0, node: null };
+    var tts = { i: -1, playing: false, voice: null, seq: 0, chunks: [], j: 0, node: null, a: null, ready: false };
+    // Recordings made ahead of time (audio/index.json) play on any device; other stanzas use the device's Kannada voice.
+    var WID = (/\/works\/(kn-\d+)\//i.exec(PATH) || [])[1], recs = null;
+    function recsReady() {
+      if (recs) return Promise.resolve(recs);
+      return getJSON('/audio/index.json').then(function (j) { recs = j; return j; }, function () { recs = {}; return recs; });
+    }
+    function recKey(b) { return WID && b && !b.h ? WID.toUpperCase() + '/' + b.id.slice(1) : null; }
+    function recOf(b) { var k = recKey(b); return k && recs && recs[k] ? k : null; }
+    function workHasRecs() { var p = WID ? WID.toUpperCase() + '/' : '-'; for (var k in recs || {}) if (k.indexOf(p) === 0) return true; return false; }
     var RATES = [0.75, 1, 1.25, 1.5];
     var rate = +get('ck-tts-rate', 1); if (RATES.indexOf(rate) < 0) rate = 1;
     function knVoice() {
@@ -909,7 +919,7 @@
       var st = el('span', { 'class': 'rd-tts-st', lang: 'kn', 'aria-live': 'off', text: tts.i >= 0 ? ttsLabel(blocks[tts.i]) + (tts.playing ? '' : ' · ' + L('paused')) : L('listen') });
       var sel = el('select', { 'aria-label': L('speed'), 'class': 'rd-tts-sp' });
       RATES.forEach(function (r) { var o = el('option', { value: String(r), text: (EN ? String(r) : num(r)) + '×' }); if (r === rate) o.selected = true; sel.appendChild(o); });
-      sel.addEventListener('change', function () { rate = +sel.value; put('ck-tts-rate', rate); if (tts.playing) { tts.seq++; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(function () { speakChunk(); }, 60); } });
+      sel.addEventListener('change', function () { rate = +sel.value; put('ck-tts-rate', rate); if (tts.a) { try { tts.a.playbackRate = rate; } catch (e) {} return; } if (tts.playing) { tts.seq++; try { speechSynthesis.cancel(); } catch (e) {} setTimeout(function () { speakChunk(); }, 60); } });
       ttsBar.appendChild(pb); ttsBar.appendChild(st);
       ttsBar.appendChild(el('label', { 'class': 'rd-tts-sl' }, [el('span', { 'class': 'rd-tts-sw', text: L('speed') }), sel]));
       ttsBar.appendChild(btn(L('close'), { 'class': 'rd-ib', onclick: ttsClose }, [el('span', { 'aria-hidden': 'true', text: '✕' })]));
@@ -921,11 +931,14 @@
       relayout(tts.playing && tts.i >= 0 ? blocks[tts.i].id : anchor);
     }
     function ttsOpen(from) {
-      findVoice(function (v, err) {
-        tts.voice = v;
-        if (err) { ttsDraw(err); ttsShow(true); say(L(err)); return; }
-        ttsShow(true);
-        ttsPlay(from);
+      recsReady().then(function () {
+        findVoice(function (v, err) {
+          tts.voice = v;
+          if (err && !workHasRecs()) { ttsDraw(err); ttsShow(true); say(L(err)); return; }
+          tts.ready = true;
+          ttsShow(true);
+          ttsPlay(from);
+        });
       });
     }
     function ttsClose() { ttsPause(true); ttsMark(null); tts.i = -1; ttsShow(false); ttsBtn.focus(); }
@@ -937,7 +950,7 @@
       var f = firstOnPage(); return f ? byId[f.getAttribute('data-id')].i : 0;
     }
     function ttsPlay(from) {
-      if (!tts.voice) return ttsOpen(from);
+      if (!tts.ready) return ttsOpen(from);
       tts.playing = true;
       var i = typeof from === 'number' ? from : ttsStartIndex();
       ttsBlock(i);
@@ -945,6 +958,7 @@
     function ttsPause(quiet) {
       var was = tts.playing; tts.playing = false; tts.seq++;
       try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      if (tts.a) { try { tts.a.pause(); } catch (e) {} tts.a = null; }
       if (!quiet && was) ttsDraw();
     }
     function ttsBlock(i) {
@@ -958,8 +972,32 @@
       ttsDraw();
       if (!tts.chunks.length) return ttsBlock(i + 1);
       tts.seq++;
-      try { speechSynthesis.cancel(); } catch (e) {}
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      if (tts.a) { try { tts.a.pause(); } catch (e) {} tts.a = null; }
+      var rk = recOf(b);
+      if (rk) return playRec(rk, b);
+      if (!tts.voice) {
+        ttsPause(true); ttsDraw();
+        var nst = ttsBar.querySelector('.rd-tts-st'); if (nst) nst.textContent = L('norec');
+        say(L('norec')); return;
+      }
       setTimeout(speakChunk, 30);
+    }
+    // One audio element for the whole session: once a tap has started it, iPhones let it play the next stanzas too.
+    function playRec(key, b) {
+      var my = tts.seq;
+      if (!tts.el) {
+        tts.el = new Audio();
+        tts.el.addEventListener('ended', function () { if (tts.el.my === tts.seq && tts.playing && tts.a) ttsBlock(tts.el.b.i + 1); });
+        tts.el.addEventListener('error', function () {
+          if (tts.el.my !== tts.seq || !tts.a) return;
+          ttsPause(true); ttsDraw(); var st = ttsBar.querySelector('.rd-tts-st'); if (st) st.textContent = L('t_err');
+        });
+      }
+      var a = tts.el; a.my = my; a.b = b; tts.a = a;
+      a.src = '/audio/' + key + '.mp3?v=' + V;
+      try { a.playbackRate = rate; } catch (e) {}
+      var p = a.play(); if (p && p.catch) p.catch(function () { if (my === tts.seq) { ttsPause(true); ttsDraw(); } });
     }
     function speakChunk() {
       if (!tts.playing) return;
@@ -995,6 +1033,7 @@
         if (toc) showContents();
       });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!rd.hidden) relayout(); });
+      recsReady();
       if (cfg.metre === 'on' && !window.Chandas) need('chandas', 'Chandas').then(function () {
         if (rd.hidden) return;
         var f = firstOnPage(), a = f && f.getAttribute('data-id');
