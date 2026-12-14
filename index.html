@@ -30,10 +30,10 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./img/ico/favicon-32x32.png">
 <link rel="apple-touch-icon" href="./img/ico/android-chrome-192x192.png">
-<script src="./js/i18n.js?v=202612142520"></script>
-<link rel="stylesheet" href="./css/fonts.css?v=202612142520">
-<link rel="stylesheet" href="./css/portal.css?v=202612142520">
-<link rel="stylesheet" href="./css/site.css?v=202612142520">
+<script src="./js/i18n.js?v=202612142530"></script>
+<link rel="stylesheet" href="./css/fonts.css?v=202612142530">
+<link rel="stylesheet" href="./css/portal.css?v=202612142530">
+<link rel="stylesheet" href="./css/site.css?v=202612142530">
 </head>
 <body>
 <a class="skip" href="#main"><span data-l="kn">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</span><span data-l="en" lang="en">Skip to the main content</span></a>
@@ -109,8 +109,10 @@
     <h1><span data-l="kn">ನಕ್ಷೆ</span><span data-l="en" lang="en">Map</span></h1>
     <p class="tagline"><span data-l="kn">ಕೃತಿಗಳನ್ನು ಇಂದಿಗೂ ನೋಡಬಹುದಾದ ಮತ್ತು ಅವು ರಚನೆಯಾದ ಸ್ಥಳಗಳು. ಚುಕ್ಕೆಯನ್ನು ಒತ್ತಿ.</span><span data-l="en" lang="en">Where the works can be seen today, and where they were composed. Tap a dot.</span></p>
   </div>
-  <div class="pills" id="mapkinds" aria-label="ಸ್ಥಳದ ಬಗೆ" data-i18n-attr="aria-label:placekind"></div>
-  <div class="pills" id="mapperiods" aria-label="ಕಾಲ" data-i18n-attr="aria-label:period"></div>
+  <div class="mapfilters">
+    <div class="seg" id="mapkinds" role="group" aria-label="ಸ್ಥಳದ ಬಗೆ" data-i18n-attr="aria-label:placekind"></div>
+    <label class="persel"><span class="pdot" aria-hidden="true"></span><select id="mapperiod" aria-label="ಕಾಲ" data-i18n-attr="aria-label:period"></select></label>
+  </div>
   <div class="mapwrap">
     <div class="mapbox"><svg id="mapsvg" role="img" aria-label="ಕರ್ನಾಟಕ ಮತ್ತು ನೆರೆಯ ರಾಜ್ಯಗಳ ನಕ್ಷೆ" data-i18n-attr="aria-label:map_label"></svg></div>
     <aside class="mapside" id="mapside" aria-live="polite"></aside>
@@ -135,13 +137,13 @@
 </footer>
 <div class="supportbar" role="complementary" aria-label="ಬೆಂಬಲ" data-i18n-attr="aria-label:support"><span class="sb-msg"><span data-l="kn">ಇದು ಸಮುದಾಯದ ಪ್ರಯತ್ನ. ನಿಮಗೆ ಸರಿ ಎನಿಸುವ ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ ಬೆಂಬಲಿಸಿ.</span><span data-l="en" lang="en">This is a community effort. Support it in any way that suits you.</span></span><a class="sb-go" href="https://sanchaya.org/support-us/" target="_blank" rel="noopener"><span data-l="kn">ಬೆಂಬಲಿಸಿ</span><span data-l="en" lang="en">Support</span></a><button type="button" class="sb-install" hidden><span data-l="kn">ಆ್ಯಪ್ ಆಗಿ ಸೇರಿಸಿ</span><span data-l="en" lang="en">Install the app</span></button></div>
 
-<script src="./js/search.js?v=202612142520"></script>
-<script src="./js/data.js?v=202612142520"></script>
-<script src="./js/texts.js?v=202612142520"></script>
-<script src="./js/app.js?v=202612142520"></script>
-<script src="./js/hscroll.js?v=202612142520"></script>
-<script src="./js/fulltext.js?v=202612142520"></script>
-<script src="./js/lines.js?v=202612142520"></script>
-<script src="./js/pwa.js?v=202612142520"></script>
+<script src="./js/search.js?v=202612142530"></script>
+<script src="./js/data.js?v=202612142530"></script>
+<script src="./js/texts.js?v=202612142530"></script>
+<script src="./js/app.js?v=202612142530"></script>
+<script src="./js/hscroll.js?v=202612142530"></script>
+<script src="./js/fulltext.js?v=202612142530"></script>
+<script src="./js/lines.js?v=202612142530"></script>
+<script src="./js/pwa.js?v=202612142530"></script>
 </body>
 </html>

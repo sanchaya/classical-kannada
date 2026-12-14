@@ -300,6 +300,17 @@
   function proj(lat, lon) { return [(lon - MAP.lon0) * MAP.k * MAP.cos, (MAP.lat1 - lat) * MAP.k]; }
   var KINDCOL = { seen: '#8B4513', created: '#2E4057', home: '#CD5C5C' };
 
+  // Size the map and the places list to the room left above the pinned support bar, so neither runs under it.
+  function fitMap() {
+    var wrap = $('.mapwrap'); if (!wrap || $('#view-map').hidden) return;
+    var bar = document.querySelector('.supportbar'), head = document.querySelector('.stick');
+    var bh = bar ? bar.offsetHeight : 0, hh = head ? head.offsetHeight : 0, vh = window.innerHeight;
+    var h = vh - (wrap.getBoundingClientRect().top + window.pageYOffset) - bh - 16;
+    if (h < 380) h = vh - hh - bh - 24;
+    wrap.style.setProperty('--maph', Math.max(280, Math.round(h)) + 'px');
+  }
+  window.addEventListener('resize', fitMap); window.addEventListener('load', fitMap);
+
   function buildMap(rows) {
     var svg = $('#mapsvg');
     svg.setAttribute('viewBox', '0 0 ' + MAP.width + ' ' + MAP.height);
@@ -309,9 +320,18 @@
     svg.appendChild(sv('g', { id: 'dots' }));
     pillRow($('#mapkinds'), [{ k: 'any', label: T('all_places') }].concat(Object.keys(PL.kinds).map(function (k) { return { k: k, label: kindL(k), color: KINDCOL[k] }; })), mapState, 'kind', drawDots);
     var per = {}; rows.forEach(function (r) { per[r.period] = 1; });
-    pillRow($('#mapperiods'), [{ k: 'any', label: T('all_periods') }].concat(CFG.periods.filter(function (p) { return per[p.value] && p.value !== 'Research references'; })
-      .map(function (p) { return { k: p.value, label: perLabel(p), color: p.color }; })), mapState, 'period', drawDots);
     Array.prototype.forEach.call($('#mapkinds').children, function (b) { if (b.getAttribute('data-k') !== 'any') b.classList.add('swatch'); });
+    // Periods: one small dropdown; the dot beside it shows the chosen period's colour.
+    var sel = $('#mapperiod'), cols = {};
+    sel.appendChild(el('option', { value: 'any' }, T('all_periods')));
+    CFG.periods.filter(function (p) { return per[p.value] && p.value !== 'Research references'; }).forEach(function (p) {
+      cols[p.value] = p.color; sel.appendChild(el('option', { value: p.value }, perLabel(p)));
+    });
+    function perDot() { sel.parentNode.style.setProperty('--era', cols[sel.value] || 'transparent'); sel.parentNode.classList.toggle('on', sel.value !== 'any'); }
+    sel.addEventListener('change', function () { mapState.period = sel.value; perDot(); drawDots(); });
+    sel.resetPeriod = function () { sel.value = 'any'; perDot(); };
+    perDot();
+    fitMap();
     drawDots();
   }
   function mapGroups() {
@@ -388,6 +408,7 @@
     var tab = (location.hash || '#home').slice(1);
     if (['home', 'timeline', 'map'].indexOf(tab) < 0) tab = 'home';
     ['home', 'timeline', 'map'].forEach(function (t) { $('#view-' + t).hidden = t !== tab; });
+    if (tab === 'map') fitMap();
     Array.prototype.forEach.call(document.querySelectorAll('.tabs a'), function (a) {
       if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -425,7 +446,7 @@
       if (!b) return;
       if (b.hasAttribute('data-place')) {
         var dlg = $('#detail'); if (dlg.open && dlg.close) dlg.close();
-        if (!b.closest('#view-map')) { mapState.kind = 'any'; mapState.period = 'any'; syncPills($('#mapkinds'), 'any'); syncPills($('#mapperiods'), 'any'); }
+        if (!b.closest('#view-map')) { mapState.kind = 'any'; mapState.period = 'any'; syncPills($('#mapkinds'), 'any'); $('#mapperiod').resetPeriod(); }
         if (location.hash !== '#map') location.hash = '#map';
         pickPlace(b.getAttribute('data-place'));
       } else openDetail(b.getAttribute('data-id'));

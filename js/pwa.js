@@ -17,7 +17,7 @@
 /* Keep the page clear of the support bar: pad the bottom by its real height. */
 (function () {
   var bar = document.querySelector('.supportbar'); if (!bar) return;
-  function fit() { document.body.style.paddingBottom = (bar.offsetHeight + 8) + 'px'; }
+  function fit() { document.body.style.paddingBottom = (bar.offsetHeight + 8) + 'px'; document.documentElement.style.setProperty('--sbh', bar.offsetHeight + 'px'); }
   fit(); window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
 })();
