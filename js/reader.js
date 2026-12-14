@@ -863,13 +863,27 @@
 
     // ---------- read aloud, with the device's own Kannada voice ----------
     var tts = { i: -1, playing: false, voice: null, seq: 0, chunks: [], j: 0, node: null, a: null, ready: false };
-    // Recordings made ahead of time (audio/index.json) play on any device; other stanzas use the device's Kannada voice.
-    var WID = (/\/works\/(kn-\d+)\//i.exec(PATH) || [])[1], recs = null;
+    // Recordings made ahead of time play on any device; other stanzas use the device's Kannada voice.
+    // audio/index.json: the home page's lines, kept on the site. audio/<work>/index.json: whole works,
+    // kept on the Internet Archive ({u: where the files are, r: timings}), files named 0001.mp3 and on.
+    var WID = (/\/works\/(kn-\d+)\//i.exec(PATH) || [])[1], recs = null, recUrl = {}, recsReq = null;
     function recsReady() {
       if (recs) return Promise.resolve(recs);
-      return getJSON('/audio/index.json', 1).then(function (j) { recs = j; return j; }, function () { recs = {}; return recs; });
+      if (recsReq) return recsReq;
+      function soft(p) { return p.then(null, function () { return {}; }); }
+      var W = WID ? WID.toUpperCase() : '';
+      recsReq = Promise.all([soft(getJSON('/audio/index.json', 1)), W ? soft(getJSON('/audio/' + W + '/index.json', 1)) : {}]).then(function (r) {
+        var all = {}, k, home = r[0] || {}, work = r[1] || {};
+        if (work.u && work.r) for (k in work.r) {
+          all[k] = work.r[k];
+          var t = k.split('/')[1]; recUrl[k] = work.u + ('0000' + t).slice(-Math.max(4, t.length)) + '.mp3';
+        }
+        for (k in home) { all[k] = home[k]; recUrl[k] = '/audio/' + k + '.mp3?v=' + V; }
+        recs = all; return all;
+      });
+      return recsReq;
     }
-    function recKey(b) { return WID && b && !b.h ? WID.toUpperCase() + '/' + b.id.slice(1) : null; }
+    function recKey(b) { return WID && b ? WID.toUpperCase() + '/' + b.id.slice(1) : null; }
     function recOf(b) { var k = recKey(b); return k && recs && recs[k] ? k : null; }
     function workHasRecs() { var p = WID ? WID.toUpperCase() + '/' : '-'; for (var k in recs || {}) if (k.indexOf(p) === 0) return true; return false; }
     var RATES = [0.75, 1, 1.25, 1.5];
@@ -978,6 +992,7 @@
       var rk = recOf(b);
       if (rk) return playRec(rk, b);
       if (!tts.voice) {
+        if (b.h) return ttsBlock(i + 1);   // a heading with no recording: go on to the text
         ttsPause(true); ttsDraw();
         var nst = ttsBar.querySelector('.rd-tts-st'); if (nst) nst.textContent = L('norec');
         say(L('norec')); return;
@@ -996,7 +1011,7 @@
         });
       }
       var a = tts.el; a.my = my; a.b = b; tts.a = a;
-      a.src = '/audio/' + key + '.mp3?v=' + V;
+      a.src = recUrl[key] || '/audio/' + key + '.mp3?v=' + V;
       try { a.playbackRate = rate; } catch (e) {}
       var p = a.play(); if (p && p.catch) p.catch(function () { if (my === tts.seq) { ttsPause(true); ttsDraw(); } });
     }

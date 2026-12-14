@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Make read-aloud audio for the home page's lines from the classics (tools/lines-src.json).
+"""Make read-aloud audio for the home page's lines from the classics (tools/lines-src.json),
+or with --works, for every stanza and heading of whole works.
 
 Runs in the "Make read-aloud audio" GitHub Action, with the Kannada FastSpeech2 + HiFi-GAN
 voice from https://github.com/smtiitm/Fastspeech2_HS (IIT Madras, CC BY 4.0) checked out in
---tts. Writes audio/<work id>/<paragraph>.mp3 and audio/index.json, which gives each file's
-length and the time each line of the stanza starts, so the page can follow along.
+--tts. Writes audio/<work id>/<paragraph>.mp3 and an index giving each file's length and the
+time each line of the stanza starts, so the page can follow along: audio/index.json for the
+home page's lines, audio/<work id>/index.json for whole works.
 
   python tools/make_audio.py --tts ../fs2 [--voice female] [--only KN-0015/626]
+  python tools/make_audio.py --tts ../fs2 --works KN-0131 --from 1 --to 238 --out /tmp/kn-0131
+    (whole works: files named 0001.mp3, 0002.mp3 ... by paragraph, with title tags, and
+     <out>/index.json; these go to the Internet Archive, see tools/audio_ia.py)
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time, wave
 
@@ -25,7 +30,7 @@ def paras(wid):
 
 
 def clean(line):
-    s = line
+    s = re.sub(r'^\s*#+\s*', '', line)                    # headings
     s = re.sub(r'[|॥।]+\s*[ಪ೦-೯0-9]*\s*[|॥।]*', ' ', s)   # verse numbers and refrain marks
     s = s.replace('ಱ', 'ರ').replace('ೞ', 'ಳ').replace('ಽ', '')
     s = s.replace('‌', '').replace('‍', '')
@@ -79,6 +84,19 @@ def speech_lines(wid, text):
     return raw, said
 
 
+def work_tags(wid):
+    """Album and artist tags from the catalogue built into js/data.js."""
+    s = open(os.path.join(ROOT, 'js', 'data.js'), encoding='utf-8').read()
+    m = re.search(r'"id"\s*:\s*"%s"[^{}]*' % re.escape(wid), s)
+    rec = json.loads('{' + m.group(0).rstrip(',') + '}') if m else {}
+    kn, ro = rec.get('title_kannada', ''), rec.get('title_roman', '')
+    album = '%s (%s)' % (kn, ro) if kn and ro else (kn or ro or wid)
+    pk, pr = rec.get('author_kn', ''), rec.get('author_or_attribution', '')
+    artist = '%s (%s)' % (pk, pr) if pk and pr and pk != pr else (pk or pr)
+    return {'album': album, 'artist': artist, 'kn': kn, 'roman': ro, 'poet_kn': pk, 'poet': pr,
+            'genre': rec.get('genre', ''), 'date': rec.get('composition_date', '')}
+
+
 def load(tts, voice):
     sys.path.insert(0, tts)
     sys.path.insert(0, os.path.join(tts, 'hifigan'))
@@ -120,12 +138,30 @@ def main():
     ap.add_argument('--alpha', type=float, default=1.1, help='speed: higher is slower')
     ap.add_argument('--only', default='')
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--works', default='', help='a whole work, e.g. KN-0131')
+    ap.add_argument('--from', dest='a', type=int, default=1)
+    ap.add_argument('--to', dest='b', type=int, default=0)
+    ap.add_argument('--out', default='')
     a = ap.parse_args()
     tts = os.path.abspath(a.tts)
     import numpy as np
-    src = json.load(open(os.path.join(ROOT, 'tools', 'lines-src.json'), encoding='utf-8'))
-    idx_path = os.path.join(ROOT, 'audio', 'index.json')
-    idx = json.load(open(idx_path, encoding='utf-8')) if os.path.exists(idx_path) else {}
+    home_path = os.path.join(ROOT, 'audio', 'index.json')
+    home = json.load(open(home_path, encoding='utf-8')) if os.path.exists(home_path) else {}
+    works = [w.strip().upper() for w in a.works.split(',') if w.strip()]
+    if works:
+        if len(works) != 1:
+            sys.exit('one work at a time')
+        wid = works[0]
+        n = len(paras(wid))
+        src = [(wid, t, '') for t in range(max(1, a.a), min(n, a.b or n) + 1)]
+        outdir = os.path.abspath(a.out or os.path.join(ROOT, 'audio-out', wid))
+        os.makedirs(outdir, exist_ok=True)
+        idx_path = os.path.join(outdir, 'index.json')
+        idx = json.load(open(idx_path, encoding='utf-8')) if os.path.exists(idx_path) else {}
+        tags = work_tags(wid)
+    else:
+        src = json.load(open(os.path.join(ROOT, 'tools', 'lines-src.json'), encoding='utf-8'))
+        idx_path, idx, outdir, tags = home_path, home, None, None
     jobs = []
     for wid, t, _ in src:
         key = '%s/%d' % (wid, t)
@@ -158,19 +194,28 @@ def main():
         except Exception as e:
             print('FAILED', key, repr(e), flush=True); fails.append(key); continue
         audio = np.concatenate(pcm)
-        out = os.path.join(ROOT, 'audio', wid, '%d.mp3' % t)
+        meta = []
+        if outdir:
+            out = os.path.join(outdir, '%04d.mp3' % t)
+            first = re.sub(r'^\s*#+\s*', '', raw[0]) if raw else ''
+            first = re.sub(r'\s*[|॥।].*$', '', first).strip()[:90]
+            for k, v in (('title', first), ('album', tags['album']), ('artist', tags['artist']),
+                         ('track', str(t)), ('genre', 'Audiobook'), ('language', 'kan')):
+                meta += ['-metadata', '%s=%s' % (k, v)]
+        else:
+            out = os.path.join(ROOT, 'audio', wid, '%d.mp3' % t)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f:
             w = wave.open(f.name, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
             w.writeframes(audio.tobytes()); w.close()
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f.name, '-af', 'loudnorm=I=-18:TP=-1.5',
-                            '-ar', '22050', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '40k', out], check=True)
+                            '-ar', '22050', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '40k'] + meta + [out], check=True)
             os.unlink(f.name)
         idx[key] = {'d': round(pos, 2), 's': starts, 'v': a.voice}
         print('%d/%d %s %.1fs audio in %.1fs: %s' % (n, len(jobs), key, pos, time.time() - t0, ' | '.join(said)), flush=True)
         json.dump(dict(sorted(idx.items())), open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('done, failed:', fails)
-    if fails and len(fails) == len(jobs):
+    if fails and (outdir or len(fails) == len(jobs)):
         sys.exit(1)
 
 
