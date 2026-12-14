@@ -2,7 +2,8 @@
 # heard on any phone or computer, not only where the device has a Kannada voice.
 # Run it from the Actions tab after adding lines to tools/lines-src.json; only new lines
 # are made unless "remake" is ticked. The voice is the Kannada FastSpeech2 + HiFi-GAN
-# model from https://github.com/smtiitm/Fastspeech2_HS (IIT Madras, CC BY 4.0).
+# model from https://github.com/smtiitm/Fastspeech2_HS (IIT Madras, CC BY 4.0;
+# model files from https://huggingface.co/smtiitm/Fastspeech2_HS).
 name: Make read-aloud audio
 
 on:
@@ -43,9 +44,14 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg git-lfs
           git lfs install
+          # Code from GitHub; the Kannada model files from the same lab's Hugging Face copy
+          # (GitHub's large-file quota for that repository runs out).
           GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://github.com/smtiitm/Fastspeech2_HS "$RUNNER_TEMP/fs2"
-          cd "$RUNNER_TEMP/fs2" && git lfs pull --include="kannada/**"
-          ls -la kannada/*/model vocoder/*/dravidian/hifigan
+          GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://huggingface.co/smtiitm/Fastspeech2_HS "$RUNNER_TEMP/hf"
+          cd "$RUNNER_TEMP/hf" && git lfs pull --include="kannada/**" && ls -la kannada/*/model
+          cp -f kannada/female/model/* "$RUNNER_TEMP/fs2/kannada/female/model/"
+          cp -f kannada/male/model/* "$RUNNER_TEMP/fs2/kannada/male/model/"
+          ls -la "$RUNNER_TEMP/fs2/kannada/female/model" "$RUNNER_TEMP/fs2/vocoder/female/dravidian/hifigan"
 
       - name: Install
         run: |
