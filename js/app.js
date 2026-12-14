@@ -460,6 +460,35 @@
     route(); render();
   }
 
+  // ---------- Daily picks: the line from the classics and the work for today share one spot, as two tabs ----------
+  function dailyTabs() {
+    var intro = $('#intro'), tabs = $('#dailytabs'), work = $('#daily-work');
+    var line = intro && intro.querySelector('#intro > .ckline');
+    if (!tabs || !work || !line) return;
+    if (!line.id) line.id = 'daily-line';
+    line.setAttribute('role', 'tabpanel'); work.setAttribute('role', 'tabpanel'); work.setAttribute('aria-labelledby', 'dt-work');
+    $('#dt-line').setAttribute('aria-controls', line.id);
+    tabs.setAttribute('aria-label', EN ? 'Daily picks' : 'ದಿನದ ಆಯ್ಕೆ');
+    var btns = Array.prototype.slice.call(tabs.querySelectorAll('[role=tab]'));
+    function pick(k, focus) {
+      intro.setAttribute('data-daily', k);
+      btns.forEach(function (b) {
+        var on = b.getAttribute('data-daily') === k;
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      try { localStorage.setItem('ck-daily', k); } catch (e) {}
+    }
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('[role=tab]'); if (b) pick(b.getAttribute('data-daily')); });
+    tabs.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); pick(intro.getAttribute('data-daily') === 'line' ? 'work' : 'line', true);
+    });
+    var k = 'line'; try { k = localStorage.getItem('ck-daily') === 'work' ? 'work' : 'line'; } catch (e) {}
+    pick(k); tabs.hidden = false;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dailyTabs); else dailyTabs();
+
   function fail() { var e = $('#empty'); $('#results').hidden = false; e.hidden = false; e.textContent = T('fail'); }
   var D = window.PORTAL_DATA;
   if (D) start(D.cfg, D.rows || parseCSV(D.csv), D.places, D.map);

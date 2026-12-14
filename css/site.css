@@ -248,6 +248,7 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
   #intro > * { margin-left: 0; margin-right: 0; width: 100%; }
   #intro .ckline { order: 1; margin-top: 14px; }
   #intro .surprise:not(.ckline) { order: 2; }
+  #intro .dailytabs { order: 0; margin-top: 14px; }
   #intro .stats { order: 3; }
   #intro .sec { order: 4; }
   #intro .eras { order: 5; }
@@ -289,3 +290,22 @@ html[lang="en"] body { font-family: system-ui, -apple-system, "Segoe UI", "Noto 
 .projlink .plt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .projlink .plt span { font-size: .84rem; color: var(--mute, #666); line-height: 1.45; }
 .projlink .pla { margin-left: auto; font-size: 1.4rem; }
+
+/* Daily picks: two tabs, one panel shown; the panel's own "Another" button sits at the right end of the tab row */
+.dailytabs { max-width: 820px; margin: 18px auto 0; display: flex; align-items: center; gap: 4px; min-height: 40px; padding-right: 130px; box-sizing: border-box; }
+.dailytabs[hidden] { display: none; }
+.dailytabs button { font: inherit; font-weight: 600; font-size: .92rem; line-height: 1.2; border: 1px solid var(--line); background: #fff; color: var(--mute); border-radius: 999px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+.dailytabs button:hover { color: var(--ink); background: var(--soft); }
+.dailytabs button[aria-selected="true"], .dailytabs button[aria-selected="true"]:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.dailytabs button:focus-visible { outline: 2px solid var(--accent, #c0392b); outline-offset: 2px; }
+#intro[data-daily] > .surprise { margin-top: 0; }
+#intro[data-daily] > .surprise .shead { margin-top: -40px; min-height: 40px; justify-content: flex-end; pointer-events: none; }
+#intro[data-daily] > .surprise .shead .btn { pointer-events: auto; }
+#intro[data-daily] > .surprise .shead h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#intro[data-daily="line"] > #daily-work, #intro[data-daily="work"] > .ckline { display: none; }
+@media (max-width: 759px) { #intro[data-daily] > .surprise { margin-top: 0; } }
+@media (max-width: 440px) {
+  .dailytabs { padding-right: 52px; }
+  .dailytabs button { padding: 7px 11px; font-size: .88rem; }
+  #intro[data-daily] > .surprise .shead .btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
