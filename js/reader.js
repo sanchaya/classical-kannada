@@ -42,6 +42,9 @@
     exp: ['ರಫ್ತು', 'Export'], imp: ['ಆಮದು', 'Import'], imported: ['ಆಮದಾಯಿತು', 'Imported'], bad: ['ಈ ಕಡತವನ್ನು ಓದಲಾಗಲಿಲ್ಲ', 'That file could not be read'],
     stanza: ['ಪದ್ಯ', 'stanza'], keys: ['← → ಪುಟ ತಿರುಗಿಸಿ · Esc ಮುಚ್ಚಿ', '← → turn pages · Esc closes'],
     fmt: ['ರೂಪ', 'Style'], acc: ['ನೋಡಿದ ದಿನ', 'accessed'], site: ['ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ', 'Classical Kannada Sanchaya'],
+    parts_n: ['ಭಾಗಗಳು', 'parts'], stanzas_n: ['ಪದ್ಯಗಳು', 'stanzas'],
+    t_listen: ['ಕೇಳಿ', 'Listen'], t_scripts: ['ಲಿಪಿಗಳು', 'Scripts'], t_metre: ['ಛಂದಸ್ಸು', 'Metre'], t_look: ['ಓದುವ ನೋಟ', 'Text & colours'],
+    look: ['ನೋಟ', 'Look'],
     work: ['ಕೃತಿ', 'Work'], tools: ['ಓದುವ ಸಾಧನಗಳು', 'Reading tools'],
     listen: ['ಓದಿ ಕೇಳಿಸಿ', 'Read aloud'], play: ['ಓದು', 'Play'], pause: ['ತಡೆ', 'Pause'], speed: ['ವೇಗ', 'Speed'],
     from_here: ['ಇಲ್ಲಿಂದ ಕೇಳಿ', 'Listen from here'], paused: ['ನಿಂತಿದೆ', 'Paused'], t_end: ['ಕೃತಿ ಮುಗಿಯಿತು', 'End of the work'],
@@ -378,41 +381,68 @@
 
     // Parts: split at headings, and cut long runs so a part stays light to lay out.
     var MAXB = 120, MAXC = 24000, parts = [], cur = null, heading = '';
+    // A heading starts a new part only once the part has text, so a title heading never stands alone on a page.
     blocks.forEach(function (b, i) {
       var len = b.lines.join('').length;
-      if (b.h || !cur || cur.n >= MAXB || cur.c + len > MAXC) {
-        if (b.h) heading = b.lines.join(' ');
-        cur = { from: i, n: 0, c: 0, title: b.h ? heading : (heading ? heading + ' (' + num(parts.filter(function (p) { return p.head === heading; }).length + 1) + ')' : ''), head: heading };
+      if (b.h) heading = b.lines.join(' ');
+      if (!cur || cur.n >= MAXB || cur.c + len > MAXC || (b.h && cur.body)) {
+        cur = { from: i, n: 0, c: 0, body: 0, title: b.h ? heading : (heading ? heading + ' (' + num(parts.filter(function (p) { return p.head === heading; }).length + 1) + ')' : ''), head: heading };
         parts.push(cur);
-      }
-      b.part = parts.length - 1; cur.n++; cur.c += len;
+      } else if (b.h) { cur.title = heading; cur.head = heading; }
+      b.part = parts.length - 1; cur.n++; cur.c += len; if (!b.h) cur.body++;
     });
     parts.forEach(function (p, i) { p.to = p.from + p.n; if (!p.title) p.title = L('part') + ' ' + num(i + 1); });
     var byId = {}; blocks.forEach(function (b, i) { b.i = i; byId[b.id] = b; });
     // Stanza numbers within each heading, for citations.
     var sn = 0; blocks.forEach(function (b) { if (b.h) sn = 0; else b.n = ++sn; b.head = parts[b.part].head; });
 
-    // On the page: a short preview, then buttons. The whole text still prints.
-    var PREV = 3;
+    // On the page: one card that invites reading, with the reading tools as tiles. The whole text still prints.
     sec.classList.add('rd-on');
-    blocks.forEach(function (b, i) { if (i >= PREV) b.node.classList.add('rd-more'); });
+    blocks.forEach(function (b) { b.node.classList.add('rd-more'); });
     var posKey = 'ck-rd-pos:' + PATH;
-    var startBtn = btn(L(get(posKey, null) ? 'cont' : 'read'), { 'class': 'btn rd-go', onclick: function () { open(get(posKey, null)); } });
-    var favW = btn(L('save_work'), { 'class': 'btn', 'aria-pressed': savedFind(PATH) ? 'true' : 'false', onclick: function () {
-      if (savedFind(PATH)) { savedDel(PATH); favW.setAttribute('aria-pressed', 'false'); say(L('del')); }
-      else { savedPut({ id: PATH, title: TITLE, where: L('work'), at: Date.now() }); favW.setAttribute('aria-pressed', 'true'); say(L('saved')); }
-    } });
-    var bar = el('div', { 'class': 'rd-bar', role: 'group', 'aria-label': L('tools') }, [
-      startBtn,
-      btn(L('contents'), { 'class': 'btn', onclick: function () { open(null, true); } }),
-      btn(L('cite_work'), { 'class': 'btn', onclick: function () { cite(null); } }),
-      favW
+    var nSt = blocks.filter(function (b) { return !b.h; }).length;
+    var first = blocks.filter(function (b) { return !b.h; })[0] || blocks[0];
+    function lab(b) { return b.h ? b.lines.join(' ') : (b.head ? b.head + ' · ' : '') + L('stanza') + ' ' + num(b.n); }
+    var goTxt = el('span', { 'class': 'rd-cd-gt' }), goSub = el('small'), goBar = el('i');
+    var startBtn = el('button', { type: 'button', 'class': 'rd-cd-go', onclick: function () { open(get(posKey, null)); } }, [
+      el('span', { 'class': 'rd-cd-gi', 'aria-hidden': 'true', text: '📖' }), el('span', { 'class': 'rd-cd-gw' }, [goTxt, goSub]),
+      el('span', { 'class': 'rd-cd-pb', 'aria-hidden': 'true' }, [goBar])
     ]);
+    function refreshGo() {
+      var id = get(posKey, null), b = id && byId[id];
+      goTxt.textContent = L(b ? 'cont' : 'read');
+      goSub.textContent = b ? L('part') + ' ' + num(b.part + 1) + ' / ' + num(parts.length) : num(parts.length) + ' ' + L('parts_n') + ' · ' + num(nSt) + ' ' + L('stanzas_n');
+      goBar.style.width = b ? Math.max(3, Math.round(100 * (b.i + 1) / blocks.length)) + '%' : '0';
+      startBtn.classList.toggle('rd-cd-on', !!b);
+    }
+    function tile(icon, label, fn, attrs) {
+      return el('button', Object.assign({ type: 'button', 'class': 'rd-tile', onclick: fn }, attrs || {}), [el('span', { 'class': 'rd-ti', 'aria-hidden': 'true', text: icon }), el('span', { 'class': 'rd-tl2', text: label })]);
+    }
+    var favW = tile(savedFind(PATH) ? '★' : '☆', L(savedFind(PATH) ? 'saved' : 'save'), function () {
+      var on = !savedFind(PATH);
+      if (on) savedPut({ id: PATH, title: TITLE, where: L('work'), at: Date.now() }); else savedDel(PATH);
+      favW.setAttribute('aria-pressed', on ? 'true' : 'false'); favW.firstChild.textContent = on ? '★' : '☆'; favW.lastChild.textContent = L(on ? 'saved' : 'save');
+      say(L(on ? 'saved' : 'del'));
+    }, { 'aria-pressed': savedFind(PATH) ? 'true' : 'false', 'aria-label': L('save_work') });
+    var quote = el('blockquote', { lang: 'kn' });
+    first.lines.slice(0, 4).forEach(function (t, i) { if (i) quote.appendChild(el('br')); quote.appendChild(document.createTextNode(t)); });
+    var card = el('div', { 'class': 'rd-card' }, [
+      el('button', { type: 'button', 'class': 'rd-cd-q', 'aria-label': L('read') + ': ' + lab(first), onclick: function () { open(first.id); } }, [quote, el('span', { 'class': 'rd-cd-cap', text: lab(first) })]),
+      startBtn,
+      el('div', { 'class': 'rd-tiles', role: 'group', 'aria-label': L('tools') }, [
+        tile('🔊', L('t_listen'), function () { open(get(posKey, null)); ttsOpen(); }),
+        tile('☰', L('contents'), function () { open(null, true); }),
+        tile('अA', L('t_scripts'), function () { open(get(posKey, null)); showSettings('script'); }),
+        tile('U—', L('t_metre'), function () { if (cfg.metre !== 'on') { cfg.metre = 'on'; saveCfg(); } open(get(posKey, null)); }),
+        tile('📚', L('meanings'), function () { open(first.id); requestAnimationFrame(function () { meanings(first, lab(first)); }); }),
+        tile('Aa', L('t_look'), function () { open(get(posKey, null)); showSettings('look'); }),
+        tile('❝', L('cite'), function () { cite(null); }),
+        favW
+      ])
+    ]);
+    refreshGo();
     var h2 = sec.querySelector('h2');
-    (h2 ? h2.nextSibling : sec.firstChild) ? sec.insertBefore(bar, h2 ? h2.nextSibling : sec.firstChild) : sec.appendChild(bar);
-    var tail = el('div', { 'class': 'rd-tail' }, [btn(L('full'), { 'class': 'btn rd-go', onclick: function () { open(blocks[Math.min(PREV, blocks.length - 1)].id); } })]);
-    if (blocks.length > PREV) blocks[PREV - 1].node.after(tail);
-    else tail.remove();
+    (h2 ? h2.nextSibling : sec.firstChild) ? sec.insertBefore(card, h2 ? h2.nextSibling : sec.firstChild) : sec.appendChild(card);
 
     // ---------- citations ----------
     function cite(b) {
@@ -782,15 +812,21 @@
       return fs;
     }
     function scriptPicker(onSet) {
+      // Every script as a chip, written in itself, so the choice can be seen at a glance.
       var fs = el('fieldset', { 'class': 'rd-set' }, [el('legend', { text: L('script') })]);
-      var sel = el('select', { id: 'rd-script', 'aria-label': L('script') }, [el('option', { value: 'kn', text: 'ಕನ್ನಡ' + (EN ? ' · Kannada' : '') })]);
-      var g1 = el('optgroup', { label: L('g_latin') }), g2 = el('optgroup', { label: L('g_indian') });
-      LATIN.forEach(function (o) { g1.appendChild(el('option', { value: o[0], text: S[o[1]] ? L(o[1]) : o[1] })); });
-      INDIAN.forEach(function (o) { g2.appendChild(el('option', { value: o[0], text: o[2] + ' · ' + L(o[1]) })); });
-      sel.appendChild(g1); sel.appendChild(g2);
-      sel.value = cfg.script; if (sel.value !== cfg.script) { cfg.script = 'kn'; sel.value = 'kn'; }
-      sel.addEventListener('change', function () { cfg.script = sel.value; saveCfg(); onSet(); });
-      fs.appendChild(el('div', { 'class': 'rd-row' }, [sel]));
+      var grid = el('div', { 'class': 'rd-seg rd-scg' });
+      var opts = [['kn', 'ಕನ್ನಡ', 's_kn']].concat(LATIN.map(function (o) { return [o[0], o[0] === 'ipa' ? 'IPA' : o[1].replace(' 15919', ''), o[0] === 'ipa' ? 's_ipa' : o[1]]; }), INDIAN.map(function (o) { return [o[0], o[2], o[1]]; }));
+      if (!opts.some(function (o) { return o[0] === cfg.script; })) cfg.script = 'kn';
+      opts.forEach(function (o) {
+        var id = 'rd-script-' + o[0];
+        var inp = el('input', { type: 'radio', name: 'rd-script', id: id, value: o[0] });
+        if (cfg.script === o[0]) inp.checked = true;
+        inp.addEventListener('change', function () { cfg.script = o[0]; saveCfg(); onSet(); });
+        var sub = S[o[2]] ? L(o[2]) : o[2];
+        grid.appendChild(inp);
+        grid.appendChild(el('label', { 'for': id }, [el('b', { text: o[1] }), sub !== o[1] ? el('small', { text: sub.replace(/ \(.*\)$/, '') }) : null]));
+      });
+      fs.appendChild(grid);
       return fs;
     }
     function aboutScripts() {
@@ -817,7 +853,7 @@
       A.forEach(function (t) { d.appendChild(el('p', { text: t })); });
       return d;
     }
-    function showSettings() {
+    function showSettings(tab) {
       var anchor = firstOnPage() && firstOnPage().getAttribute('data-id');
       function lay() { applyCfg(); relayout(anchor); }
       function rerender() { applyCfg(); render(partNow); relayout(anchor); }
@@ -825,26 +861,55 @@
       bothSet.hidden = cfg.script === 'kn';
       var sizeOut = el('output', { text: num(cfg.size) + '%' });
       function setSize(d) { cfg.size = Math.max(80, Math.min(220, cfg.size + d)); sizeOut.textContent = num(cfg.size) + '%'; saveCfg(); lay(); }
-      var body = el('div', { 'class': 'rd-settings' }, [
-        el('fieldset', { 'class': 'rd-set' }, [el('legend', { text: L('size') }), el('div', { 'class': 'rd-row' }, [
-          btn(L('smaller'), { 'class': 'btn', onclick: function () { setSize(-10); } }, [el('span', { 'aria-hidden': 'true', text: 'A−' })]),
-          sizeOut,
-          btn(L('bigger'), { 'class': 'btn', autofocus: true, onclick: function () { setSize(10); } }, [el('span', { 'aria-hidden': 'true', text: 'A+' })])
-        ])]),
-        radios('spacing', 'lh', [['compact', 'compact'], ['normal', 'normal'], ['relaxed', 'relaxed']], lay),
-        radios('theme', 'theme', [['auto', 't_auto'], ['light', 't_light'], ['sepia', 't_sepia'], ['dark', 't_dark'], ['contrast', 't_contrast']], applyCfg),
-        radios('font', 'font', [['sans', 'f_sans'], ['serif', 'f_serif']], function () { applyCfg(); if (document.fonts && document.fonts.ready) document.fonts.load('1em "Noto Serif Kannada"', 'ಕ').then(function () { relayout(anchor); }, function () {}); relayout(anchor); }),
-        scriptPicker(function () { bothSet.hidden = cfg.script === 'kn'; rerender(); }),
-        bothSet,
-        aboutScripts(),
-        radios('layout', 'layout', [['pages', 'l_pages'], ['scroll', 'l_scroll']], lay),
-        radios('cols', 'cols', [['auto', 'c_auto'], ['1', 'c_1'], ['2', 'c_2']], lay),
-        radios('metre', 'metre', [['off', 'b_off'], ['on', 'm_on']], function () { blocks.forEach(function (x) { delete x.ch; }); if (cfg.metre === 'on') need('chandas', 'Chandas').then(rerender, function () {}); else rerender(); }),
-        el('p', { 'class': 'rd-note', text: L('m_note') }),
-        el('div', { 'class': 'rd-row' }, [btn(L('reset'), { 'class': 'btn', onclick: function () { cfg = Object.assign({}, DEF); saveCfg(); sh.close(); rerender(); showSettings(); } })])
-      ]);
+      var theme = radios('theme', 'theme', [['auto', 't_auto'], ['light', 't_light'], ['sepia', 't_sepia'], ['dark', 't_dark'], ['contrast', 't_contrast']], applyCfg);
+      theme.classList.add('rd-swatch');
+      // Three tabs, each short enough for one phone screen.
+      var P = {
+        look: [
+          el('fieldset', { 'class': 'rd-set' }, [el('legend', { text: L('size') }), el('div', { 'class': 'rd-row rd-size' }, [
+            btn(L('smaller'), { 'class': 'btn' }, [el('span', { 'aria-hidden': 'true', text: 'A−' })]),
+            sizeOut,
+            btn(L('bigger'), { 'class': 'btn' }, [el('span', { 'aria-hidden': 'true', text: 'A+' })])
+          ])]),
+          radios('spacing', 'lh', [['compact', 'compact'], ['normal', 'normal'], ['relaxed', 'relaxed']], lay),
+          theme,
+          radios('font', 'font', [['sans', 'f_sans'], ['serif', 'f_serif']], function () { applyCfg(); if (document.fonts && document.fonts.ready) document.fonts.load('1em "Noto Serif Kannada"', 'ಕ').then(function () { relayout(anchor); }, function () {}); relayout(anchor); })
+        ],
+        script: [scriptPicker(function () { bothSet.hidden = cfg.script === 'kn'; rerender(); }), bothSet, aboutScripts()],
+        page: [
+          radios('layout', 'layout', [['pages', 'l_pages'], ['scroll', 'l_scroll']], lay),
+          radios('cols', 'cols', [['auto', 'c_auto'], ['1', 'c_1'], ['2', 'c_2']], lay),
+          radios('metre', 'metre', [['off', 'b_off'], ['on', 'm_on']], function () { blocks.forEach(function (x) { delete x.ch; }); if (cfg.metre === 'on') need('chandas', 'Chandas').then(rerender, function () {}); else rerender(); }),
+          el('p', { 'class': 'rd-note', text: L('m_note') }),
+          el('div', { 'class': 'rd-row' }, [btn(L('reset'), { 'class': 'btn', onclick: function () { cfg = Object.assign({}, DEF); saveCfg(); sh.close(); rerender(); showSettings('look'); } })])
+        ]
+      };
+      var sizeBtns = P.look[0].querySelectorAll('button');
+      sizeBtns[0].addEventListener('click', function () { setSize(-10); });
+      sizeBtns[1].addEventListener('click', function () { setSize(10); });
+      var names = [['look', 'look', 'Aa'], ['script', 'script', 'अA'], ['page', 'page', '▤']];
+      if (typeof tab !== 'string' || !P[tab]) tab = get('ck-rd-tab', 'look'); if (!P[tab]) tab = 'look';
+      var list = el('div', { 'class': 'rd-tabs', role: 'tablist' }), panels = {}, tabs = {};
+      names.forEach(function (n) {
+        var k = n[0];
+        panels[k] = el('div', { 'class': 'rd-panel', role: 'tabpanel', id: 'rd-p-' + k, 'aria-labelledby': 'rd-tab-' + k }, P[k]);
+        tabs[k] = el('button', { type: 'button', role: 'tab', id: 'rd-tab-' + k, 'aria-controls': 'rd-p-' + k, onclick: function () { pickTab(k, true); } }, [el('span', { 'aria-hidden': 'true', text: n[2] }), document.createTextNode(' ' + L(n[1]))]);
+        list.appendChild(tabs[k]);
+      });
+      function pickTab(k, focus) {
+        names.forEach(function (n) { var on = n[0] === k; tabs[n[0]].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[n[0]].tabIndex = on ? 0 : -1; panels[n[0]].hidden = !on; });
+        put('ck-rd-tab', k); if (focus) tabs[k].focus();
+      }
+      list.addEventListener('keydown', function (e) {
+        var i = names.findIndex(function (n) { return tabs[n[0]] === document.activeElement; }); if (i < 0) return;
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? names.length - 1 : null;
+        if (j === null) return; e.preventDefault(); pickTab(names[(j + names.length) % names.length][0], true);
+      });
+      var body = el('div', { 'class': 'rd-settings' }, [list].concat(names.map(function (n) { return panels[n[0]]; })));
+      pickTab(tab);
+      tabs[tab].setAttribute('autofocus', '');
       var sh = sheet(L('settings'), body, rd);
-      sh.box.classList.add('rd-side');
+      sh.box.classList.add('rd-side', 'rd-setsheet');
     }
 
     // The site's own top bar (logo, name, language) and its bottom bar stay in view while reading.
@@ -1063,7 +1128,7 @@
       rd.hidden = true; closedAt = Date.now();
       siteBar(false);
       document.documentElement.classList.remove('rd-lock');
-      startBtn.textContent = L('cont');
+      refreshGo();
       if (fromPop !== true && history.state && history.state.rd) { try { history.back(); } catch (e) {} }
       if (opener && opener.focus && document.contains(opener)) opener.focus(); else startBtn.focus();
     }
