@@ -1,6 +1,6 @@
 // Built by tools/build_pages.py. Pages and the text index: network first, then the saved copy. Other files: saved copy first.
-var CACHE = 'cks-202612142530';
-var SHELL = ["/", "/works/", "/en/works/", "/sanchaya/", "/en/sanchaya/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612142530", "/css/portal.css?v=202612142530", "/css/site.css?v=202612142530", "/css/page.css?v=202612142530", "/js/i18n.js?v=202612142530", "/js/search.js?v=202612142530", "/js/data.js?v=202612142530", "/js/texts.js?v=202612142530", "/js/app.js?v=202612142530", "/js/hscroll.js?v=202612142530", "/js/pwa.js?v=202612142530", "/js/fulltext.js?v=202612142530", "/js/reader.js?v=202612142530", "/css/reader.css?v=202612142530"];
+var CACHE = 'cks-202612142531';
+var SHELL = ["/", "/works/", "/en/works/", "/sanchaya/", "/en/sanchaya/", "/manifest.webmanifest", "/img/logo.png", "/img/ico/android-chrome-192x192.png", "/fonts/noto-sans-kannada-kannada.woff2", "/fonts/noto-sans-kannada-latin.woff2", "/css/fonts.css?v=202612142531", "/css/portal.css?v=202612142531", "/css/site.css?v=202612142531", "/css/page.css?v=202612142531", "/js/i18n.js?v=202612142531", "/js/search.js?v=202612142531", "/js/data.js?v=202612142531", "/js/texts.js?v=202612142531", "/js/app.js?v=202612142531", "/js/hscroll.js?v=202612142531", "/js/pwa.js?v=202612142531", "/js/fulltext.js?v=202612142531", "/js/reader.js?v=202612142531", "/css/reader.css?v=202612142531"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });

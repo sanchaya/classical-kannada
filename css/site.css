@@ -130,7 +130,7 @@ dialog#detail form { padding: 6px 22px 16px; text-align: right; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 3px; gap: 2px; max-width: 100%; }
 .seg .pill { border: 0; border-radius: 999px; padding: 4px 12px; background: none; white-space: nowrap; }
 .seg .pill:hover { color: var(--ink); background: var(--soft); }
-.seg .pill[aria-pressed="true"] { color: #fff; }
+.seg .pill[aria-pressed="true"], .seg .pill[aria-pressed="true"]:hover { color: #fff; background: var(--era); }
 .persel { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 0 34px 0 14px; height: 36px; font-size: .85rem; color: var(--mute); --era: transparent; }
 .persel:focus-within { border-color: var(--ink); }
 .persel.on { border-color: var(--era); color: var(--ink); }
