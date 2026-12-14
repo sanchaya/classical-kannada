@@ -664,7 +664,7 @@
       actBar.appendChild(el('span', { 'class': 'rd-actl', text: label }));
       actBar.appendChild(star);
       actBar.appendChild(btn(L('from_here'), { 'class': 'rd-small', onclick: function () { unpick(); ttsOpen(b.i); } }, [el('span', { 'aria-hidden': 'true', text: '▶' }), document.createTextNode(' ' + L('from_here'))]));
-      if (!b.h) actBar.appendChild(btn(L('meanings'), { 'class': 'rd-small', onclick: function () { meanings(b, label); } }, [el('span', { 'aria-hidden': 'true', lang: 'kn', text: 'ಅ' }), document.createTextNode(' ' + L('meanings'))]));
+      if (!b.h) actBar.appendChild(btn(L('meanings'), { 'class': 'rd-small', onclick: function () { meanings(b, label); } }));
       actBar.appendChild(btn(L('note'), { 'class': 'rd-small', onclick: function () { noteFor(b, node, label); } }, [el('span', { 'aria-hidden': 'true', text: '✎' }), document.createTextNode(' ' + L('note'))]));
       actBar.appendChild(btn(L('cite'), { 'class': 'rd-small', onclick: function () { cite(b); } }));
       var lk = btn(L('link'), { 'class': 'rd-small', onclick: function () { copyText(BASE + PATH + '#' + b.id, lk); } });
