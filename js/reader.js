@@ -930,7 +930,8 @@
     var tts = { i: -1, playing: false, voice: null, seq: 0, chunks: [], j: 0, node: null, a: null, ready: false };
     // Recordings made ahead of time play on any device; other stanzas use the device's Kannada voice.
     // audio/index.json: the home page's lines, kept on the site. audio/<work>/index.json: whole works,
-    // kept on the Internet Archive ({u: where the files are, r: timings}), files named 0001.mp3 and on.
+    // kept on the Internet Archive ({u: where the files are, r: timings}): files named 0001.mp3 and on,
+    // or one file for each part of a long work, with each stanza's place in it.
     var WID = (/\/works\/(kn-\d+)\//i.exec(PATH) || [])[1], recs = null, recUrl = {}, recsReq = null;
     function recsReady() {
       if (recs) return Promise.resolve(recs);
@@ -941,7 +942,9 @@
         var all = {}, k, home = r[0] || {}, work = r[1] || {};
         if (work.u && work.r) for (k in work.r) {
           all[k] = work.r[k];
-          var t = k.split('/')[1]; recUrl[k] = work.u + ('0000' + t).slice(-Math.max(4, t.length)) + '.mp3';
+          var t = k.split('/')[1], e = work.r[k];
+          // a stanza is its own file (0001.mp3), or a stretch of a part's file (f, from o seconds, d long)
+          recUrl[k] = e.f ? { u: work.u + e.f, o: e.o, d: e.d } : work.u + ('0000' + t).slice(-Math.max(4, t.length)) + '.mp3';
         }
         for (k in home) { all[k] = home[k]; recUrl[k] = '/audio/' + k + '.mp3?v=' + V; }
         recs = all; return all;
@@ -1069,14 +1072,21 @@
       var my = tts.seq;
       if (!tts.el) {
         tts.el = new Audio();
-        tts.el.addEventListener('ended', function () { if (tts.el.my === tts.seq && tts.playing && tts.a) ttsBlock(tts.el.b.i + 1); });
+        var next = function () { tts.el.endAt = 0; if (tts.el.my === tts.seq && tts.playing && tts.a) ttsBlock(tts.el.b.i + 1); };
+        tts.el.addEventListener('ended', next);
+        tts.el.addEventListener('timeupdate', function () { if (tts.el.endAt && tts.el.currentTime >= tts.el.endAt - 0.05) next(); });
+        tts.el.addEventListener('loadedmetadata', function () { if (tts.el.seekTo) { tts.el.currentTime = tts.el.seekTo; tts.el.seekTo = 0; } });
         tts.el.addEventListener('error', function () {
+          tts.el.cur = '';
           if (tts.el.my !== tts.seq || !tts.a) return;
           ttsPause(true); ttsDraw(); var st = ttsBar.querySelector('.rd-tts-st'); if (st) st.textContent = L('t_err');
         });
       }
       var a = tts.el; a.my = my; a.b = b; tts.a = a;
-      a.src = recUrl[key] || '/audio/' + key + '.mp3?v=' + V;
+      var r = recUrl[key] || '/audio/' + key + '.mp3?v=' + V, url = r.u || r, o = r.u ? r.o : 0;
+      a.endAt = r.u ? o + r.d : 0;
+      if (a.cur !== url || !r.u) { a.cur = url; a.seekTo = o; a.src = url; }
+      else if (Math.abs(a.currentTime - o) > 0.5) a.currentTime = o;   // the next stanza of the same file just plays on
       try { a.playbackRate = rate; } catch (e) {}
       var p = a.play(); if (p && p.catch) p.catch(function () { if (my === tts.seq) { ttsPause(true); ttsDraw(); } });
     }

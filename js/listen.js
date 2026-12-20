@@ -18,11 +18,16 @@
     if (recs[id]) return Promise.resolve(recs[id]);
     return fetch('/audio/' + id + '/index.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) {
       var ns = Object.keys(j.r || {}).map(function (k) { return +k.split('/')[1]; }).sort(function (x, y) { return x - y; });
-      recs[id] = { u: j.u || W[w].u, n: ns }; return recs[id];
+      recs[id] = { u: j.u || W[w].u, n: ns, r: j.r || {} }; return recs[id];
     });
   }
   function partOf(w, t) { var ps = W[w].p; for (var j = ps.length - 1; j >= 0; j--) if (t >= ps[j][1]) return j; return 0; }
   function file(u, t) { var s = String(t); return u + ('0000' + s).slice(-Math.max(4, s.length)) + '.mp3'; }
+  // A stanza is its own file (0001.mp3), or a stretch of a part's file: f, from o seconds, d long.
+  function where(w, t) {
+    var R = recs[W[w].id], e = R.r[W[w].id + '/' + t] || {};
+    return e.f ? { u: R.u + e.f, o: e.o, end: e.o + e.d } : { u: file(R.u, t), o: 0, end: 0 };
+  }
   function label() {
     var w = W[cur.w], t = cur.q[cur.i], j = partOf(cur.w, t), p = w.p[j];
     var inPart = cur.q.filter(function (x) { return x >= p[1] && x <= p[2]; }), k = inPart.indexOf(t) + 1;
@@ -42,7 +47,10 @@
   function load(i) {
     if (i < 0 || i >= cur.q.length) { a.pause(); icons(); return; }
     cur.i = i;
-    a.src = file(recs[W[cur.w].id].u, cur.q[i]);
+    var x = where(cur.w, cur.q[i]);
+    a.endAt = x.end;
+    if (a.cur !== x.u || !x.end) { a.cur = x.u; a.seekTo = x.o; a.src = x.u; }
+    else if (Math.abs(a.currentTime - x.o) > 0.5) a.currentTime = x.o;   // the next stanza of the same file just plays on
     a.defaultPlaybackRate = a.playbackRate = rate;
     set('ck-listen-' + W[cur.w].id, cur.q[i]);
     label();
@@ -63,8 +71,10 @@
     a.pause(); icons();
     if (!bar.querySelector('.lerr')) { var m = document.createElement('p'); m.className = 'lerr'; m.textContent = T.err; bar.querySelector('.lnow').appendChild(m); }
   }
-  a.addEventListener('ended', function () { errs = 0; load(cur.i + 1); });
-  a.addEventListener('error', function () { if (++errs > 2) return fail(); load(cur.i + 1); });
+  a.addEventListener('ended', function () { errs = 0; a.endAt = 0; load(cur.i + 1); });
+  a.addEventListener('timeupdate', function () { if (a.endAt && a.currentTime >= a.endAt - 0.05) { a.endAt = 0; load(cur.i + 1); } });
+  a.addEventListener('loadedmetadata', function () { if (a.seekTo) { a.currentTime = a.seekTo; a.seekTo = 0; } });
+  a.addEventListener('error', function () { a.cur = ''; if (++errs > 2) return fail(); load(cur.i + 1); });
   a.addEventListener('play', icons); a.addEventListener('pause', icons);
   a.addEventListener('playing', function () { errs = 0; var m = bar.querySelector('.lerr'); if (m) m.remove(); });
   function toggle() { if (cur.w < 0) return start(0, 0, true); if (a.paused) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } else a.pause(); }

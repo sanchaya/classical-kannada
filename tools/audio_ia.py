@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Whole works read aloud, kept on the Internet Archive: one item per work, one mp3 per
-stanza or passage (0001.mp3, 0002.mp3 ... by paragraph), and the timings in index/*.json.
+"""Whole works read aloud, kept on the Internet Archive: one item per work, one mp3 for each
+part of the run (part-0001-0182.mp3 ...; the first works have one mp3 per stanza, 0001.mp3 ...),
+and the timings in index/*.json: for each stanza its file, where it starts and how long it is.
 The portal keeps only audio/<work id>/index.json, which says where the files are.
 
 Used by .github/workflows/audio-works.yml. Upload keys come from the IA_ACCESS_KEY and
@@ -74,9 +75,8 @@ def items(a):
                        [g.strip() for g in t['genre'].split(';') if g.strip()],
             'licenseurl': 'https://creativecommons.org/licenses/by-sa/4.0/',
             'description': (
-                '<p>%s, read aloud in full by a computer voice: one file for each stanza, passage or heading, '
-                'in the order of the text on <a href="%s">%s</a>.</p>'
-                '<p>%s, ಪೂರ್ಣ ಪಠ್ಯ, ಗಣಕ ಧ್ವನಿಯಲ್ಲಿ. ಪ್ರತಿ ಪದ್ಯಕ್ಕೂ ಒಂದು ಕಡತ, <a href="%s">ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ</a>ದ ಪಠ್ಯದ ಕ್ರಮದಲ್ಲಿ.</p>'
+                '<p>%s, read aloud in full by a computer voice, in the order of the text on <a href="%s">%s</a>.</p>'
+                '<p>%s, ಪೂರ್ಣ ಪಠ್ಯ, ಗಣಕ ಧ್ವನಿಯಲ್ಲಿ, <a href="%s">ಅಭಿಜಾತ ಕನ್ನಡ ಸಂಚಯ</a>ದ ಪಠ್ಯದ ಕ್ರಮದಲ್ಲಿ.</p>'
                 '<p>Part of Abhijata Kannada Sanchaya (classicalkannada.org). The text is in the public domain. '
                 'Voice: Kannada text-to-speech model Fastspeech2_HS from IIT Madras, CC BY 4.0. '
                 'These recordings are shared under CC BY-SA 4.0. A computer voice can mispronounce words '
@@ -128,53 +128,62 @@ def md5(path):
     return h.hexdigest()
 
 
+def pack(a, idx, keys):
+    """Join a part's stanza recordings into one mp3, so the archive takes one file for the
+    part instead of hundreds. Each stanza keeps its place in it: f (the file) and o (where it
+    starts, in seconds); d becomes its exact length there."""
+    import subprocess, tempfile, wave
+    rate, pcm, name = 22050, bytearray(), 'part-%04d-%04d.mp3' % (a.a, a.b)
+    for k in keys:
+        f = os.path.join(a.dir, '%04d.mp3' % int(k.split('/')[1]))
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(rate), '-'],
+                             capture_output=True, check=True).stdout
+        idx[k]['f'], idx[k]['o'], idx[k]['d'] = name, round(len(pcm) / 2 / rate, 3), round(len(raw) / 2 / rate, 3)
+        pcm += raw
+    t = work_tags(a.work)
+    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tmp:
+        w = wave.open(tmp.name, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(bytes(pcm)); w.close()
+    out = os.path.join(a.dir, name)
+    meta = []
+    for k, v in (('title', '%s %d-%d' % (t['album'], a.a, a.b)), ('album', t['album']), ('artist', t['artist']),
+                 ('genre', 'Audiobook'), ('language', 'kan')):
+        meta += ['-metadata', '%s=%s' % (k, v)]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp.name, '-codec:a', 'libmp3lame', '-b:a', '40k',
+                    '-ar', str(rate), '-ac', '1'] + meta + [out], check=True)
+    os.unlink(tmp.name)
+    print('%s: %d stanzas, %.1f minutes, %.1f MB' % (name, len(keys), len(pcm) / 2 / rate / 60,
+                                                     os.path.getsize(out) / 1e6), flush=True)
+    return name, out
+
+
 def push(a):
-    ses = session()
-    it = ses.get_item(ident(a.work))
-    idx = json.load(open(os.path.join(a.dir, 'index.json'), encoding='utf-8'))
-    files = {}
-    for k in idx:
-        t = int(k.split('/')[1])
-        f = os.path.join(a.dir, '%04d.mp3' % t)
-        if os.path.exists(f):
-            files['%04d.mp3' % t] = f
-    files[part_name(a.a, a.b)] = os.path.join(a.dir, 'index.json')
-    print('uploading %d files to %s' % (len(files), it.identifier), flush=True)
-    have = {f.get('name'): f.get('md5') for f in (it.files or [])}
-    # two files at a time (the archive takes one item's files in turn), and wait and try again when the archive is slow, so a busy
-    # moment does not throw away a part that took most of an hour to record
-    names = [n for n in sorted(files) if not (have.get(n) and have[n] == md5(files[n]))]
-    mp3s = [n for n in names if not n.endswith('.json')]
-
-    import threading
-    local = threading.local()
-
-    def one(n):
-        if not hasattr(local, 'item'):   # a connection of its own for each worker
-            local.item = session().get_item(it.identifier)
-        item = local.item
+    idx_path = os.path.join(a.dir, 'index.json')
+    idx = json.load(open(idx_path, encoding='utf-8'))
+    keys = sorted((k for k in idx if os.path.exists(os.path.join(a.dir, '%04d.mp3' % int(k.split('/')[1])))),
+                  key=lambda k: int(k.split('/')[1]))
+    if not keys:
+        print('nothing new to upload')
+        return
+    name, path = pack(a, idx, keys)
+    json.dump(dict(sorted(idx.items())), open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    it = session().get_item(ident(a.work))
+    # the recording first, then the timings that point at it; wait out a busy archive
+    for n, f in ((name, path), (part_name(a.a, a.b), idx_path)):
         for k in range(8):
             try:
-                rs = item.upload({n: files[n]}, retries=10, retries_sleep=30, checksum=False,
-                                 queue_derive=False, request_kwargs={'timeout': 600})
-                for r in rs:
+                for r in it.upload({n: f}, retries=10, retries_sleep=30, checksum=False, queue_derive=False,
+                                   request_kwargs={'timeout': 900}):
                     if r is not None and hasattr(r, 'raise_for_status'):
                         r.raise_for_status()
-                return None
+                print('uploaded', n, flush=True)
+                break
             except Exception as e:
                 wait = min(600, 30 * 2 ** k)
                 print('  %s: %r, trying again in %ds' % (n, e, wait), flush=True)
                 time.sleep(wait)
-        return n
-
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(2) as pool:
-        left = [n for n in pool.map(one, mp3s) if n]
-    if not left:   # the timings go last, and only when every recording is there
-        left = [n for n in names if n.endswith('.json') and one(n)]
-    print('not uploaded:', left, flush=True)
-    if left:
-        sys.exit(1)
+        else:
+            sys.exit('could not upload %s' % n)
 
 
 def merge(a):
