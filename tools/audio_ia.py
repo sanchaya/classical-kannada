@@ -141,29 +141,37 @@ def push(a):
     files[part_name(a.a, a.b)] = os.path.join(a.dir, 'index.json')
     print('uploading %d files to %s' % (len(files), it.identifier), flush=True)
     have = {f.get('name'): f.get('md5') for f in (it.files or [])}
-    # one file at a time, and wait and try again when the archive is slow, so a busy
+    # a few files at a time, and wait and try again when the archive is slow, so a busy
     # moment does not throw away a part that took most of an hour to record
-    names = sorted(files, key=lambda n: (n.endswith('.json'), n))   # the timings go last
-    left = []
-    for n in names:
-        if left and n.endswith('.json'):
-            break   # leave the timings out so the site does not point at missing files
-        if have.get(n) and have[n] == md5(files[n]):
-            continue
+    names = [n for n in sorted(files) if not (have.get(n) and have[n] == md5(files[n]))]
+    mp3s = [n for n in names if not n.endswith('.json')]
+
+    import threading
+    local = threading.local()
+
+    def one(n):
+        if not hasattr(local, 'item'):   # a connection of its own for each worker
+            local.item = session().get_item(it.identifier)
+        item = local.item
         for k in range(8):
             try:
-                rs = it.upload({n: files[n]}, retries=10, retries_sleep=30, checksum=False,
-                               queue_derive=False, request_kwargs={'timeout': 600})
+                rs = item.upload({n: files[n]}, retries=10, retries_sleep=30, checksum=False,
+                                 queue_derive=False, request_kwargs={'timeout': 600})
                 for r in rs:
                     if r is not None and hasattr(r, 'raise_for_status'):
                         r.raise_for_status()
-                break
+                return None
             except Exception as e:
                 wait = min(600, 30 * 2 ** k)
                 print('  %s: %r, trying again in %ds' % (n, e, wait), flush=True)
                 time.sleep(wait)
-        else:
-            left.append(n)
+        return n
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as pool:
+        left = [n for n in pool.map(one, mp3s) if n]
+    if not left:   # the timings go last, and only when every recording is there
+        left = [n for n in names if n.endswith('.json') and one(n)]
     print('not uploaded:', left, flush=True)
     if left:
         sys.exit(1)
