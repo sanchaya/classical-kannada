@@ -141,7 +141,7 @@ def push(a):
     files[part_name(a.a, a.b)] = os.path.join(a.dir, 'index.json')
     print('uploading %d files to %s' % (len(files), it.identifier), flush=True)
     have = {f.get('name'): f.get('md5') for f in (it.files or [])}
-    # a few files at a time, and wait and try again when the archive is slow, so a busy
+    # two files at a time (the archive takes one item's files in turn), and wait and try again when the archive is slow, so a busy
     # moment does not throw away a part that took most of an hour to record
     names = [n for n in sorted(files) if not (have.get(n) and have[n] == md5(files[n]))]
     mp3s = [n for n in names if not n.endswith('.json')]
@@ -168,7 +168,7 @@ def push(a):
         return n
 
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(2) as pool:
         left = [n for n in pool.map(one, mp3s) if n]
     if not left:   # the timings go last, and only when every recording is there
         left = [n for n in names if n.endswith('.json') and one(n)]
