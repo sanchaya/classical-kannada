@@ -838,7 +838,7 @@
         'IPA: a broad reading in the International Phonetic Alphabet, close to how the words are read today. It is a guide, not a record of how the poets spoke.',
         'Devanagari, Bengali, Telugu, Tamil, Malayalam, Gujarati and Gurmukhi follow each script\u2019s Unicode block.',
         'What is lost: Bengali, Gujarati and Gurmukhi have no short e and o, so ಎ and ಒ become long. They have no ಱ, written as r, and no ೞ, written as l or ḷ. Bengali also writes ಳ as l and ವ as b. Gurmukhi writes ಶ and ಷ alike. Tamil has no aspirated or voiced stops, so these carry small numbers: kha is க², ga is க³, gha is க⁴. Some phone fonts may not show Telugu ఴ.',
-        'English translation: none of our 18 works has an English translation that is free to share yet. When one is, it will sit beside the text here.'
+        'English translation: none of the works here has an English translation that is free to share yet. When one is, it will sit beside the text here.'
       ] : [
         'ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್ ಕನ್ನಡದಲ್ಲೇ ಇಡಲಾಗಿದೆ. ಉಳಿದ ಎಲ್ಲ ಲಿಪಿಗಳೂ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಅಕ್ಷರಕ್ಕೆ ಅಕ್ಷರವಾಗಿ ಮೂಡುತ್ತವೆ.',
         'ISO 15919: ಭಾರತೀಯ ಲಿಪಿಗಳನ್ನು ಲ್ಯಾಟಿನ್ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯುವ ಅಂತರರಾಷ್ಟ್ರೀಯ ಮಾನಕ. ಱ ṟ, ೞ ḻ ಸೇರಿ ಎಲ್ಲ ಕನ್ನಡ ಅಕ್ಷರಗಳನ್ನೂ ಬೇರೆಬೇರೆಯಾಗಿ ಉಳಿಸುತ್ತದೆ.',
@@ -847,7 +847,7 @@
         'IPA: ಅಂತರರಾಷ್ಟ್ರೀಯ ಧ್ವನಿಲಿಪಿಯಲ್ಲಿ ಇಂದಿನ ಓದಿಗೆ ಹತ್ತಿರವಾದ ಸ್ಥೂಲ ಉಚ್ಚಾರ. ಇದು ಓದಲು ನೆರವು ಮಾತ್ರ, ಕವಿಗಳ ಕಾಲದ ಉಚ್ಚಾರದ ದಾಖಲೆಯಲ್ಲ.',
         'ದೇವನಾಗರಿ, ಬಂಗಾಳಿ, ತೆಲುಗು, ತಮಿಳು, ಮಲಯಾಳಂ, ಗುಜರಾತಿ, ಗುರುಮುಖಿ ಲಿಪಿಗಳು ಆಯಾ ಯೂನಿಕೋಡ್ ವಿಭಾಗವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.',
         'ಏನು ಕಳೆದುಹೋಗುತ್ತದೆ: ಬಂಗಾಳಿ, ಗುಜರಾತಿ, ಗುರುಮುಖಿಗಳಲ್ಲಿ ಹ್ರಸ್ವ ಎ, ಒ ಇಲ್ಲ. ಅಲ್ಲಿ ಎ, ಒ ದೀರ್ಘವಾಗುತ್ತವೆ. ಱ ರ ಆಗುತ್ತದೆ, ೞ ಲ ಅಥವಾ ಳ ಆಗುತ್ತದೆ. ಬಂಗಾಳಿಯಲ್ಲಿ ಳ ಲ ಆಗುತ್ತದೆ, ವ ಬ ಆಗುತ್ತದೆ. ಗುರುಮುಖಿಯಲ್ಲಿ ಶ, ಷ ಒಂದೇ. ತಮಿಳಿನಲ್ಲಿ ಮಹಾಪ್ರಾಣ, ನಾದ ವ್ಯಂಜನಗಳಿಲ್ಲ. ಅವಕ್ಕೆ ಸಣ್ಣ ಅಂಕಿ ಸೇರುತ್ತದೆ: ಖ க², ಗ க³, ಘ க⁴. ಕೆಲವು ಫೋನ್ ಅಕ್ಷರಶೈಲಿಗಳಲ್ಲಿ ತೆಲುಗಿನ ఴ ಕಾಣದಿರಬಹುದು.',
-        'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ: ನಮ್ಮ ೧೮ ಕೃತಿಗಳಲ್ಲಿ ಯಾವುದಕ್ಕೂ ಮುಕ್ತವಾಗಿ ಹಂಚಬಹುದಾದ ಇಂಗ್ಲಿಷ್ ಅನುವಾದ ಇನ್ನೂ ಇಲ್ಲ. ಸಿಕ್ಕಾಗ ಇಲ್ಲೇ ಪಠ್ಯದ ಪಕ್ಕದಲ್ಲಿ ಬರುತ್ತದೆ.'
+        'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ: ಇಲ್ಲಿರುವ ಯಾವ ಕೃತಿಗೂ ಮುಕ್ತವಾಗಿ ಹಂಚಬಹುದಾದ ಇಂಗ್ಲಿಷ್ ಅನುವಾದ ಇನ್ನೂ ಇಲ್ಲ. ಸಿಕ್ಕಾಗ ಇಲ್ಲೇ ಪಠ್ಯದ ಪಕ್ಕದಲ್ಲಿ ಬರುತ್ತದೆ.'
       ];
       var d = el('details', { 'class': 'rd-about' }, [el('summary', { text: L('about') })]);
       A.forEach(function (t) { d.appendChild(el('p', { text: t })); });
