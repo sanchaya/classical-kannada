@@ -61,7 +61,7 @@
     w_as_note: ['ಪದದ ಕೊನೆಯನ್ನು ಬಿಟ್ಟು ಹುಡುಕಿದ ರೂಪ. ಅರ್ಥ ಹೊಂದದಿರಬಹುದು.', 'This is the word with its ending taken off, so the meaning may not fit.'],
     w_none: ['ಕಿಟ್ಟೆಲ್ ನಿಘಂಟಿನಲ್ಲಿ ಈ ಪದ ಸಿಗಲಿಲ್ಲ.', 'No entry for this word in Kittel\u2019s dictionary.'],
     w_more: ['ಪದ ಸಂಚಯದಲ್ಲಿ ನೋಡಿ', 'More in Pada Sanchaya'],
-    w_lost: ['/?/ ಇರುವಲ್ಲಿ ನಿಘಂಟಿನ ಡಿಜಿಟಲ್ ಪ್ರತಿಯಲ್ಲಿ ಱ ಅಥವಾ ೞ ಕಳೆದುಹೋಗಿದೆ.', 'Where /?/ appears, the digital copy of the dictionary lost a ಱ or ೞ.'],
+    w_lost: ['/?/ ಇರುವಲ್ಲಿ ನಿಘಂಟಿನ ಡಿಜಿಟಲ್ ಪ್ರತಿಯಲ್ಲಿ ಱ ಅಥವಾ ೞ ಇರುವ ಅಕ್ಷರ ಕಳೆದುಹೋಗಿದೆ.', 'Where /?/ appears, the digital copy of the dictionary lost a letter with ಱ or ೞ.'],
     w_all: ['ಪೂರ್ತಿ ನೋಡಿ', 'Show all'], w_load: ['ತೆರೆಯುತ್ತಿದೆ…', 'Loading\u2026'], w_fail: ['ನಿಘಂಟು ತೆರೆಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', 'The dictionary did not load. Please try again.'],
     nv_ios: ['ಐಫೋನ್, ಐಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಕನ್ನಡ ಧ್ವನಿ ಸಿಗದಿರಬಹುದು.', 'iPhone and iPad may not offer a Kannada voice yet.'],
     norec: ['ಈ ಪದ್ಯಕ್ಕೆ ಇನ್ನೂ ಧ್ವನಿಮುದ್ರಣ ಇಲ್ಲ, ಮತ್ತು ಈ ಸಾಧನದಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ. ಧ್ವನಿಮುದ್ರಣ ಇರುವ ಪದ್ಯಗಳನ್ನು ಯಾವ ಸಾಧನದಲ್ಲೂ ಕೇಳಬಹುದು.', 'This stanza has no recording yet, and this device has no Kannada voice. Stanzas that have a recording can be heard on any device.']

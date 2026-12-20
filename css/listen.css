@@ -1,0 +1,26 @@
+/* The Listen page: works with recordings, and a player bar above the support bar. */
+.lpage { padding-bottom: 96px; }
+.lworks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.lw { border: 1px solid var(--line, #e3e3e3); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.lw.on { border-color: #1a1a1a; box-shadow: 0 0 0 1px #1a1a1a inset; }
+.lwh { display: flex; align-items: center; gap: 12px; }
+.lwt { display: flex; flex-direction: column; min-width: 0; }
+.lwt a { font-weight: 700; text-decoration: none; color: inherit; }
+.lwt .meta, .lpart .meta { color: var(--mute, #666); font-size: .8rem; }
+.lplay { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1a1a1a; color: #fff; font-size: 1rem; cursor: pointer; }
+.lw details { margin: 8px 0 0 56px; }
+.lw summary { cursor: pointer; font-size: .9rem; color: var(--mute, #666); padding: 4px 0; }
+.lparts { list-style: none; margin: 4px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+.lpart { width: 100%; display: flex; align-items: baseline; gap: 8px; text-align: left; font: inherit; background: none; border: 0; border-top: 1px solid var(--line, #eee); padding: 9px 2px; cursor: pointer; color: inherit; }
+.lpart .lpt { flex: 1 1 auto; min-width: 0; }
+.lpart .lpi { font-size: .75rem; width: 1em; flex: none; }
+.lpart.on { font-weight: 700; }
+.lbar { position: fixed; left: 0; right: 0; bottom: var(--sbh, 48px); z-index: 14; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border-top: 1px solid #ddd; box-shadow: 0 -2px 8px rgba(0,0,0,.06); }
+.lbar[hidden] { display: none; }
+.lnow { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.lnow span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lnt { font-weight: 700; }
+.lctl { flex: none; display: flex; gap: 6px; }
+.lctl button { min-width: 40px; height: 40px; border-radius: 999px; border: 1px solid #ccc; background: #fff; font: inherit; cursor: pointer; color: #1a1a1a; }
+.lctl .lpp { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.lpage .lerr { color: #a33; font-size: .9rem; }
