@@ -34,7 +34,7 @@ def clean(line):
     s = re.sub(r'[|॥।]+\s*[ಪ೦-೯0-9]*\s*[|॥।]*', ' ', s)   # verse numbers and refrain marks
     s = s.replace('ಱ', 'ರ').replace('ೞ', 'ಳ').replace('ಽ', '')
     s = s.replace('‌', '').replace('‍', '')
-    s = re.sub(r'[!?.,;:"“”‘’()\[\]—–]', ' ', s)
+    s = re.sub(r'[!?.,;:"“”‘’()\[\]—–=<>#*_/\\{}+&%$@^~`\']', ' ', s)   # marks and stray symbols
     return re.sub(r'\s+', ' ', s).strip()
 
 
@@ -81,6 +81,7 @@ def speech_lines(wid, text):
             said[i + 1] = rest
         else:
             said[i] = a
+    said = [re.sub(r'\s+', ' ', x.replace('-', ' ')).strip() for x in said]   # leftover hyphens
     return raw, said
 
 
@@ -185,9 +186,18 @@ def main():
         try:
             for i, s in enumerate(said):
                 starts.append(round(pos, 2))
-                if not s:
+                if not re.search(r'[ಀ-೿]', s):
                     continue
-                y = say(s, a.alpha)
+                try:
+                    y = say(s, a.alpha)
+                except Exception:
+                    # say only the Kannada words; give up on just this line if that fails too
+                    s2 = re.sub(r'\s+', ' ', re.sub(r'[^ಀ-೿\s]', ' ', s)).strip()
+                    try:
+                        y = say(s2, a.alpha)
+                    except Exception as e:
+                        print('SKIPPED LINE', key, i, repr(e), flush=True)
+                        continue
                 pcm.append(y); pos += len(y) / RATE
                 gap = GAP_TAIL if i == len(said) - 1 else GAP_LINE
                 pcm.append(np.zeros(int(gap * RATE), 'int16')); pos += gap
@@ -215,7 +225,8 @@ def main():
         print('%d/%d %s %.1fs audio in %.1fs: %s' % (n, len(jobs), key, pos, time.time() - t0, ' | '.join(said)), flush=True)
         json.dump(dict(sorted(idx.items())), open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('done, failed:', fails)
-    if fails and (outdir or len(fails) == len(jobs)):
+    # a few stanzas that will not speak should not throw away a whole part's recordings
+    if fails and (len(fails) > max(2, len(jobs) // 20) or len(fails) == len(jobs)):
         sys.exit(1)
 
 

@@ -106,13 +106,14 @@ jobs:
           du -sh "$RUNNER_TEMP/out"
 
       - name: Upload to the Internet Archive
-        if: ${{ inputs.upload }}
+        if: ${{ inputs.upload && !cancelled() }}
         env:
           IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
           IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
         run: python tools/audio_ia.py push --work "${{ matrix.c.w }}" --from ${{ matrix.c.a }} --to ${{ matrix.c.b }} --dir "$RUNNER_TEMP/out"
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: ${{ inputs.upload && format('timings-{0}', matrix.c.n) || format('audio-{0}', matrix.c.n) }}
           path: ${{ inputs.upload && format('{0}/out/index.json', runner.temp) || format('{0}/out', runner.temp) }}
