@@ -12,7 +12,7 @@ IA_SECRET_KEY repository secrets.
   audio_ia.py push  --work KN-0131 --from 1 --to 238 --dir out
   audio_ia.py merge --parts parts/ --works '["KN-0131"]'
 """
-import argparse, glob, json, os, re, sys, urllib.request
+import argparse, glob, json, os, re, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -119,6 +119,15 @@ def fetch(a):
         print('no earlier timings (%s)' % e)
 
 
+def md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
 def push(a):
     ses = session()
     it = ses.get_item(ident(a.work))
@@ -131,12 +140,33 @@ def push(a):
             files['%04d.mp3' % t] = f
     files[part_name(a.a, a.b)] = os.path.join(a.dir, 'index.json')
     print('uploading %d files to %s' % (len(files), it.identifier), flush=True)
-    names = sorted(files)
-    for i in range(0, len(names), 200):
-        batch = {n: files[n] for n in names[i:i + 200]}
-        for r in it.upload(batch, retries=15, retries_sleep=40, checksum=True, queue_derive=False):
-            if r is not None and hasattr(r, 'raise_for_status'):
-                r.raise_for_status()
+    have = {f.get('name'): f.get('md5') for f in (it.files or [])}
+    # one file at a time, and wait and try again when the archive is slow, so a busy
+    # moment does not throw away a part that took most of an hour to record
+    names = sorted(files, key=lambda n: (n.endswith('.json'), n))   # the timings go last
+    left = []
+    for n in names:
+        if left and n.endswith('.json'):
+            break   # leave the timings out so the site does not point at missing files
+        if have.get(n) and have[n] == md5(files[n]):
+            continue
+        for k in range(8):
+            try:
+                rs = it.upload({n: files[n]}, retries=10, retries_sleep=30, checksum=False,
+                               queue_derive=False, request_kwargs={'timeout': 600})
+                for r in rs:
+                    if r is not None and hasattr(r, 'raise_for_status'):
+                        r.raise_for_status()
+                break
+            except Exception as e:
+                wait = min(600, 30 * 2 ** k)
+                print('  %s: %r, trying again in %ds' % (n, e, wait), flush=True)
+                time.sleep(wait)
+        else:
+            left.append(n)
+    print('not uploaded:', left, flush=True)
+    if left:
+        sys.exit(1)
 
 
 def merge(a):
