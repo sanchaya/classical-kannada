@@ -657,7 +657,9 @@ def main():
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'hscroll', 'pwa')]
     if os.path.exists(os.path.join(ROOT, 'js', 'fulltext.js')):
         shell.append('/js/fulltext.js?v=%s' % v)
-    for f in ('js/reader.js', 'css/reader.css'):
+    # The reader and the home page's line from the classics, with the metre and word-meaning helpers they load
+    # on demand and the list of words that have meanings, so these work offline too.
+    for f in ('js/reader.js', 'css/reader.css', 'js/lines.js', 'js/chandas.js', 'js/lex.js', 'texts/lex/keys.json'):
         if os.path.exists(os.path.join(ROOT, f)):
             shell.append('/%s?v=%s' % (f, v))
     sw = open(os.path.join(ROOT, 'tools', 'sw.template.js'), encoding='utf-8').read()
