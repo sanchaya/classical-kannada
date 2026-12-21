@@ -93,7 +93,7 @@ def head(title, desc, path, v, ld=None, kind='website', image=None, alt=None):
 
 def topbar(cur):
     tabs = [('/#home', 'home', 'ಮುಖಪುಟ', 'Home'), ('/#timeline', 'timeline', 'ಕಾಲರೇಖೆ', 'Timeline'),
-            ('/#map', 'map', 'ನಕ್ಷೆ', 'Map'), (pre() + '/works/', 'works', 'ಕೃತಿಗಳು', 'Works'), (pre() + '/listen/', 'listen', 'ಕೇಳಿ', 'Listen')]
+            ('/#map', 'map', 'ನಕ್ಷೆ', 'Map'), (pre() + '/works/', 'works', 'ಕೃತಿಗಳು', 'Works')]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', B(t, te)) for h, k, t, te in tabs)
     # Other Sanchaya projects: the full name on wide screens, a short one on phones.
     nav += '<a href="%s/sanchaya/"%s><span class="pn-full">%s</span><span class="pn-short">%s</span></a>' % (
@@ -616,8 +616,6 @@ def main():
         hashes.update(build(d, v))
         hashes.update(all_projects(v))
         hashes.update(about_page(d, v))
-        import build_listen
-        hashes.update(build_listen.page(sys.modules[__name__], d, v))
     LANG = 'kn'
 
     # The day each page's content last changed, so the sitemap's lastmod means something.
@@ -633,7 +631,7 @@ def main():
     open(lm_path, 'w', encoding='utf-8').write('{\n' + ',\n'.join('%s: %s' % (json.dumps(k), json.dumps(lm[k])) for k in sorted(lm)) + '\n}\n')
 
     # sitemap: both languages of each page, each listing the other as an alternate
-    paths = [ABOUT, '/works/', '/listen/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
+    paths = [ABOUT, '/works/', '/sanchaya/'] + ['/works/%s/' % slug(w['id']) for w in rows]
     allp = os.path.join(ROOT, 'tools', 'sanchaya_all.json')
     if os.path.exists(allp):
         paths += ['/sanchaya/%s/' % sp_slug(it['url']) for g in json.load(open(allp, encoding='utf-8')) for it in g['items']]
@@ -653,7 +651,7 @@ def main():
         'window.CK_TEXTS=' + json.dumps({i: 1 for i in text_ids()}, separators=(',', ':')) + ';\n')
 
     # service worker
-    shell = ['/', ABOUT, '/en' + ABOUT, '/works/', '/en/works/', '/listen/', '/en/listen/', '/sanchaya/', '/en/sanchaya/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
+    shell = ['/', ABOUT, '/en' + ABOUT, '/works/', '/en/works/', '/sanchaya/', '/en/sanchaya/', '/manifest.webmanifest', '/img/logo.png', '/img/ico/android-chrome-192x192.png',
              '/fonts/noto-sans-kannada-kannada.woff2', '/fonts/noto-sans-kannada-latin.woff2']
     shell += ['/css/%s.css?v=%s' % (c, v) for c in ('fonts', 'portal', 'site', 'page')]
     shell += ['/js/%s.js?v=%s' % (j, v) for j in ('i18n', 'search', 'data', 'texts', 'app', 'hscroll', 'pwa')]
@@ -661,7 +659,7 @@ def main():
         shell.append('/js/fulltext.js?v=%s' % v)
     # The reader and the home page's line from the classics, with the metre and word-meaning helpers they load
     # on demand and the list of words that have meanings, so these work offline too.
-    for f in ('js/reader.js', 'css/reader.css', 'js/listen.js', 'css/listen.css', 'js/lines.js', 'js/chandas.js', 'js/lex.js', 'texts/lex/keys.json'):
+    for f in ('js/reader.js', 'css/reader.css', 'js/lines.js', 'js/chandas.js', 'js/lex.js', 'texts/lex/keys.json'):
         if os.path.exists(os.path.join(ROOT, f)):
             shell.append('/%s?v=%s' % (f, v))
     sw = open(os.path.join(ROOT, 'tools', 'sw.template.js'), encoding='utf-8').read()
