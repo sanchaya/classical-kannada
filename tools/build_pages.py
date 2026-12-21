@@ -136,6 +136,16 @@ def text_ids():
     return sorted(f[:-4] for f in os.listdir(d) if f.endswith('.txt')) if os.path.isdir(d) else []
 
 
+def unproofread():
+    p = os.path.join(ROOT, 'texts', 'unproofread.json')
+    return set(json.load(open(p, encoding='utf-8'))) if os.path.exists(p) else set()
+
+
+DRAFT = (' (ಕರಡು: ಇನ್ನೂ ತಿದ್ದಿಲ್ಲ)', ' (draft, not yet proofread)')
+DRAFT_NOTE = ('ಇದು ಯಂತ್ರದಿಂದ ಓದಿದ ಕರಡು ಪಠ್ಯ. ಇನ್ನೂ ತಿದ್ದಿಲ್ಲ, ಹಾಗಾಗಿ ತಪ್ಪುಗಳಿರಬಹುದು.',
+              'This is a machine-read draft. It has not been proofread yet, so it may have mistakes.')
+
+
 def text_block(wid):
     p = os.path.join(ROOT, 'texts', wid + '.txt')
     if not os.path.exists(p):
@@ -150,7 +160,8 @@ def text_block(wid):
             body.append('<h3 id="t%d">%s</h3>' % (n, e(x[3:].strip())))
         else:
             body.append('<p id="t%d">%s</p>' % (n, '<br>'.join(e(l) for l in x.split('\n'))))
-    return ['<section class="wtext" id="text" lang="kn"><h2>%s</h2>%s</section>' % (B('ಪಠ್ಯ', 'Text'), ''.join(body))]
+    note = '<p class="dnote">%s</p>' % B(*DRAFT_NOTE) if wid in unproofread() else ''
+    return ['<section class="wtext" id="text" lang="kn"><h2>%s</h2>%s%s</section>' % (B('ಪಠ್ಯ', 'Text'), note, ''.join(body))]
 
 
 KD = str.maketrans('0123456789', '೦೧೨೩೪೫೬೭೮೯')
@@ -256,7 +267,8 @@ def build(d, v):
             if val[1]: dl.append('<dt>%s</dt><dd>%s</dd>' % (B(*lab), B(*val)))
         # Status follows what a reader can do here: read the text on this page, or wait for it.
         if has_text:
-            dl.append('<dt>%s</dt><dd><a href="#text">%s</a></dd>' % (B('ಸ್ಥಿತಿ', 'Status'), B('ಇಲ್ಲೇ ಓದಿ', 'Read here')))
+            dl.append('<dt>%s</dt><dd><a href="#text">%s</a>%s</dd>' % (B('ಸ್ಥಿತಿ', 'Status'), B('ಇಲ್ಲೇ ಓದಿ', 'Read here'),
+                      B(*DRAFT) if w['id'] in unproofread() else ''))
         elif extant(w):
             dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಸ್ಥಿತಿ', 'Status'), B('ಪಠ್ಯ ಶೀಘ್ರದಲ್ಲಿ', 'Text coming soon')))
         dl.append('<dt>%s</dt><dd>%s</dd>' % (B('ಕಾಲಘಟ್ಟ', 'Period'), e(period)))
